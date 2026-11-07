@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { createTrackingLink } from "@/lib/trackingLinkService";
-import { detectPlatform } from "@/lib/linkConversion";
+import { detectPlatform, extractCleanInputUrl } from "@/lib/linkConversion";
 
 export async function GET(req: NextRequest) {
   const session = await getSession();
@@ -47,12 +47,14 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Thiếu link gốc hoặc chưa chọn nền tảng" }, { status: 400 });
   }
 
-  if (originalUrl.length > 2000) {
+  if (originalUrl.length > 15000) {
     return NextResponse.json({ error: "Link quá dài, vui lòng kiểm tra lại" }, { status: 400 });
   }
 
+  const cleanedOriginalUrl = extractCleanInputUrl(originalUrl);
+
   try {
-    const parsedUrl = new URL(originalUrl.trim());
+    const parsedUrl = new URL(cleanedOriginalUrl);
     if (parsedUrl.protocol !== "http:" && parsedUrl.protocol !== "https:") {
       return NextResponse.json({ error: "Link không hợp lệ. URL phải bắt đầu bằng http:// hoặc https://" }, { status: 400 });
     }
@@ -83,7 +85,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Thiếu thông tin nền tảng" }, { status: 400 });
   }
 
-  const detected = detectPlatform(originalUrl);
+  const detected = detectPlatform(cleanedOriginalUrl);
   if (finalPlatformCode?.toUpperCase() === "SHOPEE" && detected !== "shopee") {
     return NextResponse.json({ error: "Link không thuộc hệ thống Shopee. Vui lòng dán đúng link sản phẩm Shopee." }, { status: 400 });
   }
@@ -101,7 +103,7 @@ export async function POST(req: NextRequest) {
 
   try {
     const result = await createTrackingLink({
-      originalUrl,
+      originalUrl: cleanedOriginalUrl,
       platformId,
       customerId,
       channelSource,

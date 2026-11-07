@@ -3,7 +3,9 @@ import {
   ACCESS_TOKEN_COOKIE,
   REFRESH_TOKEN_COOKIE,
   ACCESS_TOKEN_TTL_SECONDS,
+  REFRESH_TOKEN_TTL_SECONDS,
   createAccessToken,
+  createRefreshToken,
   verifyAccessToken,
   verifyRefreshToken,
 } from "./lib/session";
@@ -17,6 +19,7 @@ export async function middleware(req: NextRequest) {
 
   let session = await verifyAccessToken(req.cookies.get(ACCESS_TOKEN_COOKIE)?.value);
   let refreshedAccessToken: string | null = null;
+  let refreshedRefreshToken: string | null = null;
 
   // Access token hết hạn nhưng refresh token còn hiệu lực — tự cấp lại access
   // token mới ngay tại request này, đồng thời đưa vào request.headers để các
@@ -26,7 +29,9 @@ export async function middleware(req: NextRequest) {
     if (refreshPayload) {
       session = refreshPayload;
       refreshedAccessToken = await createAccessToken(refreshPayload);
+      refreshedRefreshToken = await createRefreshToken(refreshPayload);
       req.cookies.set(ACCESS_TOKEN_COOKIE, refreshedAccessToken);
+      req.cookies.set(REFRESH_TOKEN_COOKIE, refreshedRefreshToken);
     }
   }
 
@@ -68,6 +73,16 @@ export async function middleware(req: NextRequest) {
       secure: isHttps,
       path: "/",
       maxAge: ACCESS_TOKEN_TTL_SECONDS,
+    });
+  }
+
+  if (refreshedRefreshToken) {
+    response.cookies.set(REFRESH_TOKEN_COOKIE, refreshedRefreshToken, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: isHttps,
+      path: "/",
+      maxAge: REFRESH_TOKEN_TTL_SECONDS,
     });
   }
 

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { detectPlatform, resolveShortLink, normalizeUrl } from "@/lib/linkConversion";
+import { detectPlatform, resolveShortLink, normalizeUrl, extractCleanInputUrl } from "@/lib/linkConversion";
 import {
   fetchProductInfo,
   extractTikTokOgInfo,
@@ -20,7 +20,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Thiếu link sản phẩm" }, { status: 400 });
   }
 
-  const rawUrl = url.trim();
+  const rawUrl = extractCleanInputUrl(url);
   const platform = detectPlatform(rawUrl);
   if (platform === "unknown") {
     return NextResponse.json({ error: "Chỉ hỗ trợ link Shopee, TikTok Shop hoặc Lazada" }, { status: 400 });

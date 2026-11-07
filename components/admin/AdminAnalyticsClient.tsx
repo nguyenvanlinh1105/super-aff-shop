@@ -34,6 +34,8 @@ type RouteGroup = {
   uniqueVisitors: number;
   memberViews: number;
   guestViews: number;
+  uniqueMembers?: number;
+  uniqueGuests?: number;
 };
 
 type HourlyStat = {
@@ -65,6 +67,9 @@ interface Props {
   uniqueVisitors: number;
   memberViews: number;
   guestViews: number;
+  activeMembers: number;
+  totalRegisteredMembers: number;
+  uniqueGuests: number;
   topRoutes: RouteGroup[];
   hourlyDistribution: HourlyStat[];
   deviceBreakdown: { mobile: number; desktop: number; tablet: number };
@@ -92,6 +97,9 @@ export function AdminAnalyticsClient({
   uniqueVisitors,
   memberViews,
   guestViews,
+  activeMembers,
+  totalRegisteredMembers,
+  uniqueGuests,
   topRoutes,
   hourlyDistribution,
   deviceBreakdown,
@@ -111,11 +119,12 @@ export function AdminAnalyticsClient({
 
   // Thống kê thiết bị & trình duyệt động theo kỳ lọc (hoặc fallback về tổng quan)
   const { currentDeviceBreakdown, currentBrowserBreakdown, currentPeriodViews } = useMemo(() => {
-    if (periodFilteredLogs && periodFilteredLogs.length > 0) {
+    const sourceLogs = periodFilteredLogs !== null ? periodFilteredLogs : activityLogs;
+    if (sourceLogs.length > 0 || periodFilteredLogs !== null) {
       const dev = { mobile: 0, desktop: 0, tablet: 0 };
       const browserMap = new Map<string, number>();
 
-      for (const log of periodFilteredLogs) {
+      for (const log of sourceLogs) {
         if (log.deviceType === "mobile") dev.mobile += 1;
         else if (log.deviceType === "tablet") dev.tablet += 1;
         else dev.desktop += 1;
@@ -131,7 +140,7 @@ export function AdminAnalyticsClient({
       return {
         currentDeviceBreakdown: dev,
         currentBrowserBreakdown: browsers,
-        currentPeriodViews: periodFilteredLogs.length,
+        currentPeriodViews: sourceLogs.length,
       };
     }
 
@@ -140,7 +149,7 @@ export function AdminAnalyticsClient({
       currentBrowserBreakdown: browserBreakdown,
       currentPeriodViews: totalViews,
     };
-  }, [periodFilteredLogs, deviceBreakdown, browserBreakdown, totalViews]);
+  }, [periodFilteredLogs, activityLogs, deviceBreakdown, browserBreakdown, totalViews]);
 
   // Lọc nhật ký trực tiếp
   const filteredLogs = useMemo(() => {
@@ -183,8 +192,13 @@ export function AdminAnalyticsClient({
     setLogsPage(1);
   }, [searchTerm, roleFilter, deviceFilter]);
 
-  const memberPercent = totalViews > 0 ? Math.round((memberViews / totalViews) * 100) : 0;
-  const guestPercent = totalViews > 0 ? 100 - memberPercent : 0;
+  const totalPeople = activeMembers + uniqueGuests;
+  const memberPeoplePercent = totalPeople > 0 ? Math.round((activeMembers / totalPeople) * 100) : 0;
+  const guestPeoplePercent = totalPeople > 0 ? 100 - memberPeoplePercent : 0;
+  const memberActiveRatio =
+    totalRegisteredMembers > 0
+      ? Math.min(100, Math.round((activeMembers / totalRegisteredMembers) * 100))
+      : memberPeoplePercent;
 
   return (
     <div className="flex flex-col gap-5 sm:gap-6 fade-in pb-16">
@@ -243,7 +257,7 @@ export function AdminAnalyticsClient({
             </div>
             <p className="text-[10.5px] sm:text-[11.5px] text-rose-800/80 font-bold mt-1 truncate flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
-              Lượt tải trang người dùng
+              {memberViews.toLocaleString("vi-VN")} lượt TV • {guestViews.toLocaleString("vi-VN")} lượt khách
             </p>
           </div>
 
@@ -258,7 +272,7 @@ export function AdminAnalyticsClient({
 
           <div className="relative z-10 flex items-center justify-between gap-1.5">
             <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-indigo-800">
-              Khách Duy Nhất
+              Tổng Người Truy Cập
             </span>
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 text-white shadow-md shadow-indigo-500/25 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <Users size={15} strokeWidth={2.4} />
@@ -266,12 +280,15 @@ export function AdminAnalyticsClient({
           </div>
 
           <div className="relative z-10">
-            <div className="text-2xl sm:text-3xl font-black text-indigo-950 tabular-nums leading-tight">
-              {uniqueVisitors.toLocaleString("vi-VN")}
+            <div className="text-2xl sm:text-3xl font-black text-indigo-950 tabular-nums leading-tight flex items-baseline gap-1.5 flex-wrap">
+              <span>{uniqueVisitors.toLocaleString("vi-VN")}</span>
+              <span className="text-xs sm:text-sm font-black text-indigo-700">
+                người
+              </span>
             </div>
             <p className="text-[10.5px] sm:text-[11.5px] text-indigo-800/80 font-bold mt-1 truncate flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
-              Unique Visitors (theo máy)
+              {activeMembers} thành viên + {uniqueGuests} khách vãng lai
             </p>
           </div>
 
@@ -280,13 +297,13 @@ export function AdminAnalyticsClient({
           </div>
         </div>
 
-        {/* Card 3: Thành viên đã đăng nhập (Emerald Green Theme) */}
+        {/* Card 3: Thành viên hoạt động (Emerald Green Theme - Cách 2: Hiển thị trực tiếp số lượng người) */}
         <div className="group relative overflow-hidden bg-gradient-to-br from-emerald-100 via-emerald-50 to-teal-100/90 p-3.5 sm:p-4.5 rounded-2xl sm:rounded-3xl border border-emerald-300/80 shadow-xs hover:border-emerald-400 hover:shadow-md transition-all flex flex-col justify-between gap-3">
           <UserCheck className="pointer-events-none absolute -bottom-3 -right-3 h-20 w-20 text-emerald-500/[0.12] -rotate-12 transition-transform group-hover:scale-110" />
 
           <div className="relative z-10 flex items-center justify-between gap-1.5">
             <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-wider text-emerald-800">
-              Thành Viên
+              Thành Viên Hoạt Động
             </span>
             <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white shadow-md shadow-emerald-500/25 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
               <UserCheck size={15} strokeWidth={2.4} />
@@ -295,23 +312,23 @@ export function AdminAnalyticsClient({
 
           <div className="relative z-10">
             <div className="text-2xl sm:text-3xl font-black text-emerald-950 tabular-nums leading-tight flex items-baseline gap-1.5 flex-wrap">
-              <span>{memberViews.toLocaleString("vi-VN")}</span>
+              <span>{activeMembers.toLocaleString("vi-VN")}</span>
               <span className="text-xs sm:text-sm font-black text-emerald-700">
-                ({memberPercent}%)
+                / {totalRegisteredMembers.toLocaleString("vi-VN")} thành viên
               </span>
             </div>
             <p className="text-[10.5px] sm:text-[11.5px] text-emerald-800/80 font-bold mt-1 truncate flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-              Khách đã có tài khoản
+              Đã truy cập ({memberViews.toLocaleString("vi-VN")} lượt xem)
             </p>
           </div>
 
           <div className="w-full bg-emerald-200/90 rounded-full h-1.5 sm:h-2 overflow-hidden relative z-10 shadow-2xs">
-            <div className="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full" style={{ width: `${memberPercent}%` }} />
+            <div className="bg-gradient-to-r from-emerald-500 to-teal-500 h-full rounded-full" style={{ width: `${memberActiveRatio}%` }} />
           </div>
         </div>
 
-        {/* Card 4: Khách vãng lai (Amber Orange Theme) */}
+        {/* Card 4: Khách vãng lai (Amber Orange Theme - Cách 2: Hiển thị trực tiếp số lượng khách theo thiết bị/visitor) */}
         <div className="group relative overflow-hidden bg-gradient-to-br from-amber-100 via-amber-50 to-orange-100/90 p-3.5 sm:p-4.5 rounded-2xl sm:rounded-3xl border border-amber-300/80 shadow-xs hover:border-amber-400 hover:shadow-md transition-all flex flex-col justify-between gap-3">
           <UserX className="pointer-events-none absolute -bottom-3 -right-3 h-20 w-20 text-amber-500/[0.12] -rotate-12 transition-transform group-hover:scale-110" />
 
@@ -326,19 +343,19 @@ export function AdminAnalyticsClient({
 
           <div className="relative z-10">
             <div className="text-2xl sm:text-3xl font-black text-amber-950 tabular-nums leading-tight flex items-baseline gap-1.5 flex-wrap">
-              <span>{guestViews.toLocaleString("vi-VN")}</span>
+              <span>{uniqueGuests.toLocaleString("vi-VN")}</span>
               <span className="text-xs sm:text-sm font-black text-amber-700">
-                ({guestPercent}%)
+                khách ({guestPeoplePercent}%)
               </span>
             </div>
             <p className="text-[10.5px] sm:text-[11.5px] text-amber-800/80 font-bold mt-1 truncate flex items-center gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
-              Khách chưa đăng nhập
+              Thiết bị chưa ĐN ({guestViews.toLocaleString("vi-VN")} lượt xem)
             </p>
           </div>
 
           <div className="w-full bg-amber-200/90 rounded-full h-1.5 sm:h-2 overflow-hidden relative z-10 shadow-2xs">
-            <div className="bg-gradient-to-r from-amber-500 to-orange-500 h-full rounded-full" style={{ width: `${guestPercent}%` }} />
+            <div className="bg-gradient-to-r from-amber-500 to-orange-500 h-full rounded-full" style={{ width: `${guestPeoplePercent}%` }} />
           </div>
         </div>
       </div>
@@ -557,11 +574,11 @@ export function AdminAnalyticsClient({
                       <td className="py-3 px-3.5 text-center">
                         <div className="inline-flex items-center gap-1 text-[10.5px]">
                           <span className="px-1.5 py-0.2 rounded-md bg-emerald-50 text-emerald-700 font-bold border border-emerald-200">
-                            {r.memberViews} TV
+                            {r.uniqueMembers ?? r.memberViews} TV ({r.memberViews} lượt)
                           </span>
                           <span className="text-neutral-300">/</span>
                           <span className="px-1.5 py-0.2 rounded-md bg-amber-50 text-amber-700 font-bold border border-amber-200">
-                            {r.guestViews} Khách
+                            {r.uniqueGuests ?? r.guestViews} Khách ({r.guestViews} lượt)
                           </span>
                         </div>
                       </td>

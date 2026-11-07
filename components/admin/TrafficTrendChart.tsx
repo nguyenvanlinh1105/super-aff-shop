@@ -19,12 +19,29 @@ import { CustomSelect } from "@/components/ui/CustomSelect";
 
 export type ActivityLogStatItem = {
   path: string;
+  userId?: string | null;
+  customerId?: string | null;
   userRole: string; // 'customer' | 'guest'
+  userDisplayName?: string | null;
   visitorId: string;
   deviceType: string | null;
   browser: string | null;
   createdAt: string; // ISO string
 };
+
+function countUniquePeople(logs: ActivityLogStatItem[]) {
+  const memberSet = new Set<string>();
+  const guestSet = new Set<string>();
+  for (const l of logs) {
+    if (l.userRole === "guest") {
+      if (l.visitorId) guestSet.add(l.visitorId);
+    } else {
+      const key = l.customerId || l.userId || l.userDisplayName || l.visitorId;
+      if (key) memberSet.add(key);
+    }
+  }
+  return { uniqueMembers: memberSet.size, uniqueGuests: guestSet.size };
+}
 
 export type TrafficViewLevel = "day" | "week" | "month" | "quarter" | "year";
 
@@ -165,6 +182,8 @@ export function TrafficTrendChart({
       total: number;
       members: number;
       guests: number;
+      uniqueMembers?: number;
+      uniqueGuests?: number;
       canDrill?: boolean;
       onDrill?: () => void;
     }> = [];
@@ -204,6 +223,7 @@ export function TrafficTrendChart({
         const total = hLogs.length;
         const members = hLogs.filter((l) => l.userRole !== "guest").length;
         const guests = hLogs.filter((l) => l.userRole === "guest").length;
+        const { uniqueMembers, uniqueGuests } = countUniquePeople(hLogs);
 
         return {
           id: `h-${h}`,
@@ -215,6 +235,8 @@ export function TrafficTrendChart({
           total,
           members,
           guests,
+          uniqueMembers,
+          uniqueGuests,
         };
       });
 
@@ -276,6 +298,7 @@ export function TrafficTrendChart({
         const total = dayLogs.length;
         const members = dayLogs.filter((l) => l.userRole !== "guest").length;
         const guests = dayLogs.filter((l) => l.userRole === "guest").length;
+        const { uniqueMembers, uniqueGuests } = countUniquePeople(dayLogs);
 
         return {
           id: w.dateKey,
@@ -287,6 +310,8 @@ export function TrafficTrendChart({
           total,
           members,
           guests,
+          uniqueMembers,
+          uniqueGuests,
           canDrill: true,
           onDrill: () => {
             setSelectedDateKey(w.dateKey);
@@ -337,6 +362,7 @@ export function TrafficTrendChart({
         const total = dayLogs.length;
         const members = dayLogs.filter((l) => l.userRole !== "guest").length;
         const guests = dayLogs.filter((l) => l.userRole === "guest").length;
+        const { uniqueMembers, uniqueGuests } = countUniquePeople(dayLogs);
 
         const isTick =
           day === 1 ||
@@ -357,6 +383,8 @@ export function TrafficTrendChart({
           total,
           members,
           guests,
+          uniqueMembers,
+          uniqueGuests,
           canDrill: true,
           onDrill: () => {
             setSelectedDateKey(dateKey);
@@ -410,6 +438,7 @@ export function TrafficTrendChart({
           const total = mLogs.length;
           const members = mLogs.filter((l) => l.userRole !== "guest").length;
           const guests = mLogs.filter((l) => l.userRole === "guest").length;
+          const { uniqueMembers, uniqueGuests } = countUniquePeople(mLogs);
 
           return {
             id: `q-m-${m}`,
@@ -421,6 +450,8 @@ export function TrafficTrendChart({
             total,
             members,
             guests,
+            uniqueMembers,
+            uniqueGuests,
             canDrill: true,
             onDrill: () => {
               setSelectedMonth(m);
@@ -463,6 +494,7 @@ export function TrafficTrendChart({
           const total = qLogs.length;
           const members = qLogs.filter((l) => l.userRole !== "guest").length;
           const guests = qLogs.filter((l) => l.userRole === "guest").length;
+          const { uniqueMembers, uniqueGuests } = countUniquePeople(qLogs);
 
           return {
             id: `q-${q}`,
@@ -474,6 +506,8 @@ export function TrafficTrendChart({
             total,
             members,
             guests,
+            uniqueMembers,
+            uniqueGuests,
             canDrill: true,
             onDrill: () => {
               setSelectedQuarter(q);
@@ -512,6 +546,7 @@ export function TrafficTrendChart({
       const total = mLogs.length;
       const members = mLogs.filter((l) => l.userRole !== "guest").length;
       const guests = mLogs.filter((l) => l.userRole === "guest").length;
+      const { uniqueMembers, uniqueGuests } = countUniquePeople(mLogs);
 
       return {
         id: `y-m-${m}`,
@@ -523,6 +558,8 @@ export function TrafficTrendChart({
         total,
         members,
         guests,
+        uniqueMembers,
+        uniqueGuests,
         canDrill: true,
         onDrill: () => {
           setSelectedMonth(m);
@@ -1107,6 +1144,9 @@ export function TrafficTrendChart({
                 <span className="text-base sm:text-lg font-black text-rose-600 tabular-nums leading-tight mt-0.5">
                   {activePoint.total.toLocaleString("vi-VN")}
                 </span>
+                <span className="text-[10px] font-bold text-neutral-400 mt-0.5">
+                  {activePoint.members} TV • {activePoint.guests} Khách
+                </span>
               </div>
 
               <div className="bg-white rounded-xl p-2 sm:p-2.5 border border-emerald-100/90 shadow-2xs flex flex-col items-center justify-center text-center">
@@ -1115,17 +1155,25 @@ export function TrafficTrendChart({
                   <span>Thành viên</span>
                 </span>
                 <span className="text-base sm:text-lg font-black text-emerald-600 tabular-nums leading-tight mt-0.5">
-                  {activePoint.members.toLocaleString("vi-VN")}
+                  {(activePoint.uniqueMembers ?? activePoint.members).toLocaleString("vi-VN")}{" "}
+                  <span className="text-[11px] font-bold">người</span>
+                </span>
+                <span className="text-[10px] font-bold text-emerald-700/80 mt-0.5">
+                  {activePoint.members.toLocaleString("vi-VN")} lượt xem
                 </span>
               </div>
 
               <div className="bg-white rounded-xl p-2 sm:p-2.5 border border-amber-100/90 shadow-2xs flex flex-col items-center justify-center text-center">
                 <span className="text-[9.5px] sm:text-[10px] font-bold text-neutral-400 uppercase tracking-wider flex items-center justify-center gap-1 truncate">
                   <span className="w-1.5 h-1.5 rounded-full bg-amber-500 shrink-0" />
-                  <span>Khách</span>
+                  <span>Khách vãng lai</span>
                 </span>
                 <span className="text-base sm:text-lg font-black text-amber-600 tabular-nums leading-tight mt-0.5">
-                  {activePoint.guests.toLocaleString("vi-VN")}
+                  {(activePoint.uniqueGuests ?? activePoint.guests).toLocaleString("vi-VN")}{" "}
+                  <span className="text-[11px] font-bold">khách</span>
+                </span>
+                <span className="text-[10px] font-bold text-amber-700/80 mt-0.5">
+                  {activePoint.guests.toLocaleString("vi-VN")} lượt xem
                 </span>
               </div>
             </div>

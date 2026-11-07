@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSession } from "@/lib/auth";
-import { detectPlatform, resolveShortLink, normalizeUrl, buildAffiliateUrl } from "@/lib/linkConversion";
+import { detectPlatform, resolveShortLink, normalizeUrl, buildAffiliateUrl, extractCleanInputUrl } from "@/lib/linkConversion";
 import { generateShortCode, buildShortUrl } from "@/lib/shortLink";
-import { fetchProductInfo } from "@/lib/productInfo";
+import { fetchProductInfo, extractTikTokOgInfo, extractPriceFromTitle } from "@/lib/productInfo";
 
 // Tất cả params affiliate thường thấy của đối thủ
 const COMPETITOR_PARAMS = [
@@ -35,7 +35,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: "Thiếu link" }, { status: 400 });
   }
 
-  const resolved = await resolveShortLink(url.trim());
+  const rawInput = extractCleanInputUrl(url);
+  const resolved = await resolveShortLink(rawInput);
   const normalized = normalizeUrl(resolved);
   const cleanLink = stripCompetitorParams(normalized);
 
@@ -57,22 +58,32 @@ export async function POST(req: NextRequest) {
     console.warn("Không build được affiliate url trực tiếp, dùng link sạch:", err);
   }
 
-  // Lấy thêm thông tin chi tiết (giá, ảnh, tiêu đề) bằng fetchProductInfo
+  // Lấy thêm thông tin chi tiết (giá, ảnh, tiêu đề) bằng og_info (nếu là TikTok) hoặc fetchProductInfo
   let productTitle: string | null = null;
   let shopeeImageUrl: string | null = null;
   let productPrice: number | null = null;
 
   try {
-    const productInfo = await fetchProductInfo(cleanLink);
-    if (productInfo?.title) productTitle = productInfo.title;
-    if (productInfo?.image) shopeeImageUrl = productInfo.image;
-    if (productInfo?.price) productPrice = productInfo.price;
+    const tiktokOg =
+      platformType === "tiktok"
+        ? extractTikTokOgInfo(rawInput) || extractTikTokOgInfo(resolved)
+        : null;
+    if (tiktokOg?.title) productTitle = tiktokOg.title;
+    if (tiktokOg?.image) shopeeImageUrl = tiktokOg.image;
+    if (tiktokOg?.title) productPrice = extractPriceFromTitle(tiktokOg.title);
+
+    if (!productTitle || !shopeeImageUrl) {
+      const productInfo = await fetchProductInfo(cleanLink);
+      if (productInfo?.title && !productTitle) productTitle = productInfo.title;
+      if (productInfo?.image && !shopeeImageUrl) shopeeImageUrl = productInfo.image;
+      if (productInfo?.price && !productPrice) productPrice = productInfo.price;
+    }
   } catch (err) {
     console.warn("Lỗi scrape thông tin sản phẩm deal:", err);
   }
 
   return NextResponse.json({
-    rawInputLink: url.trim(),
+    rawInputLink: cleanLink,
     cleanLink,
     affiliateUrl,
     shortCode, // trả về để client giữ và truyền lên khi tạo deal

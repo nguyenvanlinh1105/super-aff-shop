@@ -130,13 +130,16 @@ export async function createTrackingLink(params: {
         }
       : await estimateCashback(productTitle, productPrice);
 
+  const storedOriginalUrl =
+    params.originalUrl.length > 500 ? normalizedUrl : params.originalUrl;
+
   const link = await prisma.trackingLink.create({
     data: {
       customerId: customer.id,
       platformId: platform.id,
       channelSource: params.channelSource,
       trackingCode,
-      originalUrl: params.originalUrl,
+      originalUrl: storedOriginalUrl,
       normalizedUrl,
       affiliateUrl,
       productTitle,

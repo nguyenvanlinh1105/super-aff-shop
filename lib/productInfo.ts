@@ -171,22 +171,24 @@ export function extractTikTokOgInfo(rawUrl: string): { title: string | null; ima
       }
     }
   } catch {
-    try {
-      const match = rawUrl.match(/[?&]og_info=([^&]+)/);
-      if (match) {
-        const decoded = decodeURIComponent(match[1]);
-        const parsed = JSON.parse(decoded);
-        if (parsed && typeof parsed === "object") {
-          const title = typeof parsed.title === "string" ? cleanTitle(parsed.title) : null;
-          const image = typeof parsed.image === "string" ? cleanImage(parsed.image) : null;
-          if (title || image) {
-            return { title, image };
-          }
+    // Fallback to regex extraction below
+  }
+
+  try {
+    const match = rawUrl.match(/[?&]og_info=([^&#\s]+)/);
+    if (match) {
+      const decoded = decodeURIComponent(match[1].replace(/\+/g, " "));
+      const parsed = JSON.parse(decoded);
+      if (parsed && typeof parsed === "object") {
+        const title = typeof parsed.title === "string" ? cleanTitle(parsed.title) : null;
+        const image = typeof parsed.image === "string" ? cleanImage(parsed.image) : null;
+        if (title || image) {
+          return { title, image };
         }
       }
-    } catch {
-      // ignore
     }
+  } catch {
+    // ignore
   }
   return null;
 }

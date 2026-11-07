@@ -31,15 +31,26 @@ export async function getSession(): Promise<SessionPayload | null> {
   if (!refreshPayload) return null;
 
   // Access token hết hạn nhưng refresh token còn hiệu lực — tự cấp lại access
-  // token mới để không bắt người dùng đăng nhập lại giữa chừng.
-  const newAccessToken = await createAccessToken(refreshPayload);
+  // token mới và gia hạn luôn refresh token (1 năm) để không bắt người dùng đăng nhập lại.
+  const [newAccessToken, newRefreshToken] = await Promise.all([
+    createAccessToken(refreshPayload),
+    createRefreshToken(refreshPayload),
+  ]);
+  const secure = isSecureRequest();
   try {
     cookies().set(ACCESS_TOKEN_COOKIE, newAccessToken, {
       httpOnly: true,
       sameSite: "lax",
-      secure: isSecureRequest(),
+      secure,
       path: "/",
       maxAge: ACCESS_TOKEN_TTL_SECONDS,
+    });
+    cookies().set(REFRESH_TOKEN_COOKIE, newRefreshToken, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure,
+      path: "/",
+      maxAge: REFRESH_TOKEN_TTL_SECONDS,
     });
   } catch {
     // Đang render trong Server Component (chỉ đọc được cookie, không set được)

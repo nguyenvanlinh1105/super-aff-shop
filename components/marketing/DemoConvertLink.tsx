@@ -184,7 +184,7 @@ export function DemoConvertLink({ customerRate = 80 }: { customerRate?: number }
           <div className="relative flex-1 min-w-0">
             <Link2 size={17} className="pointer-events-none absolute left-3.5 sm:left-4 top-1/2 -translate-y-1/2 text-neutral-400" />
             <input
-              type="url"
+              type="text"
               value={url}
               onChange={(e) => {
                 setUrl(e.target.value);

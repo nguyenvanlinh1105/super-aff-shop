@@ -24,6 +24,7 @@ export default async function AdminAnalyticsPage() {
     totalViews,
     memberViews,
     guestViews,
+    totalRegisteredMembers,
     topRouteGroups,
     recentRawLogs,
     logsForStats,
@@ -49,7 +50,14 @@ export default async function AdminAnalyticsPage() {
       },
     }),
 
-    // 4. Top Router được truy cập nhiều nhất bởi người dùng (lên đến 50 routes)
+    // 4. Tổng số thành viên thực tế đã đăng ký trong hệ thống
+    prisma.customer.count({
+      where: {
+        customerCode: { not: "SYSTEM" },
+      },
+    }),
+
+    // 5. Top Router được truy cập nhiều nhất bởi người dùng (lên đến 50 routes)
     prisma.userActivityLog.groupBy({
       where: userOnlyFilter,
       by: ["path"],
@@ -58,19 +66,22 @@ export default async function AdminAnalyticsPage() {
       take: 50,
     }),
 
-    // 5. 200 Nhật ký mới nhất của người dùng
+    // 6. 200 Nhật ký mới nhất của người dùng
     prisma.userActivityLog.findMany({
       where: userOnlyFilter,
       take: 200,
       orderBy: { createdAt: "desc" },
     }),
 
-    // 6. Dữ liệu hoạt động người dùng (lấy tối đa 10,000 records mới nhất) để vẽ biểu đồ và phân tích
+    // 7. Dữ liệu hoạt động người dùng (lấy tối đa 10,000 records mới nhất) để vẽ biểu đồ và phân tích
     prisma.userActivityLog.findMany({
       where: userOnlyFilter,
       select: {
         path: true,
+        userId: true,
+        customerId: true,
         userRole: true,
+        userDisplayName: true,
         visitorId: true,
         deviceType: true,
         browser: true,
@@ -81,17 +92,39 @@ export default async function AdminAnalyticsPage() {
     }),
   ]);
 
-  // Đếm số khách độc nhất (unique visitors)
-  const uniqueVisitorSet = new Set<string>();
-  for (const item of logsForStats) {
-    if (item.visitorId) uniqueVisitorSet.add(item.visitorId);
-  }
-  const uniqueVisitors = uniqueVisitorSet.size || Math.min(totalViews, 1);
+  // Đếm số lượng người thực tế (Cách 2):
+  // - Thành viên hoạt động: số tài khoản thành viên thực tế có phát sinh lượt xem
+  // - Khách vãng lai: số thiết bị / visitorId chưa đăng nhập
+  const activeMemberSet = new Set<string>();
+  const uniqueGuestSet = new Set<string>();
+  const uniqueDeviceSet = new Set<string>();
 
-  // Tính chi tiết cho Top 15 Router
+  for (const item of logsForStats) {
+    if (item.visitorId) uniqueDeviceSet.add(item.visitorId);
+    if (item.userRole === "guest") {
+      if (item.visitorId) uniqueGuestSet.add(item.visitorId);
+    } else {
+      const memberKey = item.customerId || item.userId || item.userDisplayName || item.visitorId;
+      if (memberKey) activeMemberSet.add(memberKey);
+    }
+  }
+
+  const activeMembers = activeMemberSet.size;
+  const uniqueGuests = uniqueGuestSet.size;
+  const uniqueVisitors = activeMembers + uniqueGuests || uniqueDeviceSet.size || Math.min(totalViews, 1);
+
+  // Tính chi tiết cho Top Router
   const topRoutes = topRouteGroups.map((g) => {
     const routeLogs = logsForStats.filter((l) => l.path === g.path);
-    const uniqueV = new Set(routeLogs.map((l) => l.visitorId)).size;
+    const routeMemberSet = new Set(
+      routeLogs
+        .filter((l) => l.userRole !== "guest")
+        .map((l) => l.customerId || l.userId || l.userDisplayName || l.visitorId)
+    );
+    const routeGuestSet = new Set(
+      routeLogs.filter((l) => l.userRole === "guest").map((l) => l.visitorId)
+    );
+    const uniqueV = routeMemberSet.size + routeGuestSet.size || new Set(routeLogs.map((l) => l.visitorId)).size;
     const members = routeLogs.filter((l) => l.userRole !== "guest").length;
     const guests = routeLogs.filter((l) => l.userRole === "guest").length;
 
@@ -101,6 +134,8 @@ export default async function AdminAnalyticsPage() {
       uniqueVisitors: uniqueV || 1,
       memberViews: members,
       guestViews: guests,
+      uniqueMembers: routeMemberSet.size,
+      uniqueGuests: routeGuestSet.size,
     };
   });
 
@@ -189,7 +224,10 @@ export default async function AdminAnalyticsPage() {
   // Toàn bộ dữ liệu log đã serialize để client lọc động theo Ngày, Tuần, Tháng, Quý, Năm
   const activityLogs: ActivityLogStatItem[] = logsForStats.map((l) => ({
     path: l.path,
+    userId: l.userId,
+    customerId: l.customerId,
     userRole: l.userRole,
+    userDisplayName: l.userDisplayName,
     visitorId: l.visitorId,
     deviceType: l.deviceType,
     browser: l.browser,
@@ -202,6 +240,9 @@ export default async function AdminAnalyticsPage() {
       uniqueVisitors={uniqueVisitors}
       memberViews={memberViews}
       guestViews={guestViews}
+      activeMembers={activeMembers}
+      totalRegisteredMembers={totalRegisteredMembers}
+      uniqueGuests={uniqueGuests}
       topRoutes={topRoutes}
       hourlyDistribution={hourlyDistribution}
       deviceBreakdown={deviceBreakdown}

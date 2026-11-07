@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
-import { resolveShortLink, normalizeUrl } from "@/lib/linkConversion";
-import { fetchProductInfo } from "@/lib/productInfo";
+import { resolveShortLink, normalizeUrl, extractCleanInputUrl } from "@/lib/linkConversion";
+import { fetchProductInfo, extractTikTokOgInfo } from "@/lib/productInfo";
 
 export async function GET() {
   const vouchers = await prisma.voucher.findMany({
@@ -50,12 +50,18 @@ export async function POST(req: NextRequest) {
 
   if (voucherUrl) {
     try {
-      const resolved = await resolveShortLink(voucherUrl);
+      const cleanedVoucherUrl = extractCleanInputUrl(voucherUrl);
+      const resolved = await resolveShortLink(cleanedVoucherUrl);
       const normalized = normalizeUrl(resolved);
       voucherUrlToStore = normalized;
-      const info = await fetchProductInfo(normalized);
-      if (info?.title && !resolvedTitle) resolvedTitle = info.title;
-      if (info?.image && !productImage) productImage = info.image;
+      const tiktokOg = extractTikTokOgInfo(cleanedVoucherUrl) || extractTikTokOgInfo(resolved);
+      if (tiktokOg?.title && !resolvedTitle) resolvedTitle = tiktokOg.title;
+      if (tiktokOg?.image && !productImage) productImage = tiktokOg.image;
+      if (!resolvedTitle || !productImage) {
+        const info = await fetchProductInfo(normalized);
+        if (info?.title && !resolvedTitle) resolvedTitle = info.title;
+        if (info?.image && !productImage) productImage = info.image;
+      }
     } catch {
       // Neu lay thong tin that bai van cho dang voucher voi link goc
     }

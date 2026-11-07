@@ -26,8 +26,14 @@ export type TikTokAffiliateBuildResult = {
   rawProduct?: RioHubProduct | null;
 };
 
+export function extractCleanInputUrl(rawInput: string): string {
+  const trimmed = rawInput.trim();
+  const match = trimmed.match(/https?:\/\/[^\s"'<>]+/i);
+  return match ? match[0].trim() : trimmed;
+}
+
 export function detectPlatform(rawUrl: string): DetectedPlatform {
-  const url = rawUrl.toLowerCase();
+  const url = extractCleanInputUrl(rawUrl).toLowerCase();
   // shp.ee la domain rut gon chinh thuc cua Shopee (vn.shp.ee, s.shopee.vn...),
   // khong chua chuoi "shopee." nen phai kiem tra rieng.
   if (url.includes("shopee.") || url.includes("shp.ee")) return "shopee";
@@ -66,14 +72,15 @@ function isShortLinkHost(hostname: string): boolean {
  * het han va giup lay duoc thong tin/anh san pham chinh xac hon.
  */
 export async function resolveShortLink(rawUrl: string): Promise<string> {
+  const cleanedUrl = extractCleanInputUrl(rawUrl);
   let parsed: URL;
   try {
-    parsed = new URL(rawUrl.trim());
+    parsed = new URL(cleanedUrl);
   } catch {
-    return rawUrl;
+    return cleanedUrl;
   }
 
-  if (!isShortLinkHost(parsed.hostname)) return rawUrl;
+  if (!isShortLinkHost(parsed.hostname)) return cleanedUrl;
 
   try {
     const controller = new AbortController();
@@ -88,15 +95,16 @@ export async function resolveShortLink(rawUrl: string): Promise<string> {
       },
     });
     clearTimeout(timeout);
-    return res.url || rawUrl;
+    return res.url || cleanedUrl;
   } catch {
-    return rawUrl;
+    return cleanedUrl;
   }
 }
 
 export function normalizeUrl(rawUrl: string): string {
+  const cleanedUrl = extractCleanInputUrl(rawUrl);
   try {
-    let target = extractNestedShopeeUrl(rawUrl.trim()) ?? rawUrl.trim();
+    let target = extractNestedShopeeUrl(cleanedUrl) ?? cleanedUrl;
 
     // Nếu link Shopee là dạng redirect trung gian từ app (/opaanlp/shopId/itemId),
     // chuẩn hoá thành link sản phẩm tiêu chuẩn (/product/shopId/itemId)
@@ -111,7 +119,14 @@ export function normalizeUrl(rawUrl: string): string {
       "utm_source",
       "utm_medium",
       "utm_campaign",
+      "utm_content",
+      "utm_term",
       "sub_id",
+      "sub_id1",
+      "sub_id2",
+      "sub_id3",
+      "sub_id4",
+      "sub_id5",
       "click_id",
       "sp_atk",
       "xptdk",
@@ -125,17 +140,50 @@ export function normalizeUrl(rawUrl: string): string {
       "af_sub_siteid",
       "pid",
       "cns",
+      // Các tham số tracking/share dài từ TikTok Web & App
+      "_d",
+      "_svg",
+      "chain_key",
+      "checksum",
+      "crm_scenario",
+      "crm_type",
+      "ec_search_share_params",
+      "encode_params",
+      "og_info",
+      "panel_source_v2",
+      "sec_user_id",
+      "share_app_id",
+      "share_enter_from",
+      "share_link_id",
+      "share_region",
+      "social_share_type",
+      "timestamp",
+      "trackParams",
+      "tt_from",
+      "u_code",
+      "ug_btm",
+      "unique_id",
+      "user_id",
+      "enter_from",
+      "enter_method",
+      "r_logid",
     ].forEach((p) => url.searchParams.delete(p));
 
-    if (detectPlatform(rawUrl) === "shopee") {
+    const platform = detectPlatform(cleanedUrl);
+    if (platform === "shopee") {
       // Link Shopee copy từ app/web thường kèm token phiên như `sp_atk`, `xptdk`
       // hoặc các tham số state tạm thời. Với affiliate redirect, chỉ cần URL công khai.
       url.search = "";
+    } else if (platform === "tiktok" && !isShortLinkHost(url.hostname)) {
+      // Với link sản phẩm TikTok (dạng /view/product/ID hoặc /pdp/ID), chỉ cần giữ đường dẫn gốc sạch
+      if (/\/(?:view\/product|pdp|product)\/\d+/i.test(url.pathname)) {
+        url.search = "";
+      }
     }
 
     return url.toString();
   } catch {
-    return rawUrl.trim();
+    return cleanedUrl;
   }
 }
 

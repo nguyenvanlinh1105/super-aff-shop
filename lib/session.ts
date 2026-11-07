@@ -17,8 +17,8 @@ type TokenClaims = SessionPayload & { typ: TokenType; exp: number };
 export const ACCESS_TOKEN_COOKIE = "affiliate_access";
 export const REFRESH_TOKEN_COOKIE = "affiliate_refresh";
 
-export const ACCESS_TOKEN_TTL_SECONDS = 60 * 30; // 30 phút
-export const REFRESH_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 ngày
+export const ACCESS_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 30; // 30 ngày
+export const REFRESH_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 365; // 365 ngày (1 năm)
 
 function base64UrlEncode(bytes: Uint8Array): string {
   let binary = "";
