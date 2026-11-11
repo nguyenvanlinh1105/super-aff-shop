@@ -18,12 +18,14 @@ import {
 } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { formatCurrency, getVietnamHour } from "@/lib/format";
+import { healInflatedImportedOrders } from "@/lib/commission";
 import { AdminRevenueChart } from "@/components/admin/AdminRevenueChart";
 import { TopReferrersWidget } from "@/components/admin/TopReferrersWidget";
 import { IconBow } from "@/components/icons/CatRibbonIcons";
 import { ShopeeIcon, TiktokIcon, LazadaIcon } from "@/components/icons/PlatformIcons";
 
 export default async function AdminDashboardPage() {
+  await healInflatedImportedOrders();
   const now = new Date();
   const currentMonth = now.getMonth() + 1;
   const currentYear = now.getFullYear();

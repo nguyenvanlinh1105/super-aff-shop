@@ -129,15 +129,16 @@ function parseDecimal(value: string): Prisma.Decimal {
       normalized = normalized.replace(/,/g, ".");
     }
   } else if (lastDotIndex > -1) {
-    // Only dot
+    // Only dot: trong file CSV Shopee xuất ra, dấu chấm đơn (.) luôn là dấu thập phân
+    // (ví dụ: 932.275 = 932 đồng 275 xu, hoặc 44498.215).
+    // Chỉ xem là phân cách hàng nghìn khi có từ 2 dấu chấm trở lên (ví dụ: 1.000.000).
     const parts = normalized.split(".");
-    const isThousands = parts.slice(1).every((p) => p.length === 3);
-    if (isThousands && parts[0].length <= 3) {
-      // e.g. 12.345
+    const isMultiDotThousands =
+      parts.length > 2 &&
+      parts[0].length <= 3 &&
+      parts.slice(1).every((p) => p.length === 3);
+    if (isMultiDotThousands) {
       normalized = normalized.replace(/\./g, "");
-    } else {
-      // e.g. 44498.215 (Raw Shopee CSV)
-      // Keep the dot as a decimal point
     }
   }
 
@@ -146,6 +147,25 @@ function parseDecimal(value: string): Prisma.Decimal {
   } catch (e) {
     return new Prisma.Decimal(0);
   }
+}
+
+/**
+ * Cơ chế tự bảo vệ hai lớp (Sanity Safeguard):
+ * Trong Affiliate Marketing, hoa hồng không bao giờ lớn hơn giá trị đơn hàng (commission > orderAmount).
+ * Nếu hoa hồng lớn hơn giá trị đơn hàng và khi chia cho 1.000 lại khớp hợp lý (<= orderAmount),
+ * tự động chia cho 1.000 để ngăn ngừa triệt để lỗi nhân 1.000 lần do định dạng số từ Excel/CSV.
+ */
+function sanitizeCommissionDecimal(
+  commission: Prisma.Decimal,
+  orderAmount: Prisma.Decimal
+): Prisma.Decimal {
+  if (orderAmount.gt(0) && commission.gt(orderAmount)) {
+    const scaledDown = commission.div(1000);
+    if (scaledDown.lte(orderAmount)) {
+      return scaledDown;
+    }
+  }
+  return commission;
 }
 
 export function assertShopeeAffiliateHeaders(headers: string[]): void {
@@ -175,8 +195,15 @@ export function parseShopeeAffiliateCsv(csvText: string): ShopeeAffiliateImportR
 
   return rows.map((raw) => {
     const row = raw as ShopeeAffiliateCsvRow;
-    const netCommission = parseDecimal(row["Hoa hồng ròng tiếp thị liên kết(₫)"]);
-    const grossCommission = parseDecimal(row["Tổng hoa hồng đơn hàng(₫)"]);
+    const orderAmount = parseDecimal(row["Giá trị đơn hàng (₫)"]);
+    const netCommission = sanitizeCommissionDecimal(
+      parseDecimal(row["Hoa hồng ròng tiếp thị liên kết(₫)"]),
+      orderAmount
+    );
+    const grossCommission = sanitizeCommissionDecimal(
+      parseDecimal(row["Tổng hoa hồng đơn hàng(₫)"]),
+      orderAmount
+    );
 
     return {
       rawRow: row,
@@ -190,7 +217,7 @@ export function parseShopeeAffiliateCsv(csvText: string): ShopeeAffiliateImportR
       shopId: cleanValue(row["Shop id"]) || null,
       itemId: cleanValue(row["Item id"]) || null,
       itemName: cleanValue(row["Tên Item"]) || null,
-      orderAmount: parseDecimal(row["Giá trị đơn hàng (₫)"]),
+      orderAmount,
       grossCommission,
       netCommission,
       productAffiliateStatus: cleanValue(row["Trạng thái sản phẩm liên kết"]) || null,

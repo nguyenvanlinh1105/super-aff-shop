@@ -4,10 +4,13 @@ import { prisma } from "@/lib/prisma";
 import { formatCurrency, formatDate } from "@/lib/format";
 import { resolveDisplayProductName, resolveDisplayProductImage } from "@/lib/productInfo";
 import { CustomerOrdersClient } from "@/components/customer/CustomerOrdersClient";
+import { healInflatedImportedOrders } from "@/lib/commission";
 
 export default async function CustomerOrdersPage({ searchParams }: { searchParams: { q?: string; page?: string; tab?: string; period?: string } }) {
   const session = await getSession();
   if (!session?.customerId) redirect("/admin");
+
+  await healInflatedImportedOrders();
 
   const page = Number(searchParams.page) || 1;
   const limit = 10;

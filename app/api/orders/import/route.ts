@@ -240,8 +240,18 @@ export async function POST(req: NextRequest) {
       // Cộng dồn tiền của tất cả sản phẩm trong đơn — Shopee đã tự đưa
       // orderAmount/commission về 0 cho dòng "Đã hủy" nên cộng thẳng là đúng.
       const orderAmount = groupRows.reduce((s, r) => s + (r.orderAmount ?? 0), 0);
-      const grossCommissionAmount = groupRows.reduce((s, r) => s + (r.grossCommissionAmount ?? 0), 0);
-      const netCommissionAmount = groupRows.reduce((s, r) => s + (r.netCommissionAmount ?? 0), 0);
+      const rawGrossCommissionAmount = groupRows.reduce((s, r) => s + (r.grossCommissionAmount ?? 0), 0);
+      const rawNetCommissionAmount = groupRows.reduce((s, r) => s + (r.netCommissionAmount ?? 0), 0);
+
+      // Sanity Safeguard lớp 2: đảm bảo hoa hồng tổng của đơn không bao giờ vượt quá giá trị đơn hàng do lỗi nhân 1.000 lần
+      const grossCommissionAmount =
+        orderAmount > 0 && rawGrossCommissionAmount > orderAmount && rawGrossCommissionAmount / 1000 <= orderAmount
+          ? rawGrossCommissionAmount / 1000
+          : rawGrossCommissionAmount;
+      const netCommissionAmount =
+        orderAmount > 0 && rawNetCommissionAmount > orderAmount && rawNetCommissionAmount / 1000 <= orderAmount
+          ? rawNetCommissionAmount / 1000
+          : rawNetCommissionAmount;
 
       // Dòng đại diện cho các field mô tả chung (ngày tháng, shop, tracking...) — lấy dòng cuối.
       const row = groupRows[groupRows.length - 1];

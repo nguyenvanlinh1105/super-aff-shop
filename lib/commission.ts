@@ -138,3 +138,107 @@ export async function getEffectivePartnerRate(
   return fallback;
 }
 
+/**
+ * Tự động phát hiện và sửa chữa các đơn hàng import trong DB bị nhân 1.000 lần hoa hồng
+ * (do lỗi dấu chấm thập phân đối với các đơn có hoa hồng < 1.000đ như 932.275 -> 932275).
+ * Chỉ áp dụng cho các đơn chưa thanh toán (payoutStatus !== "paid") có commissionAmount > orderAmount.
+ */
+export async function healInflatedImportedOrders(): Promise<number> {
+  try {
+    const candidates = await prisma.order.findMany({
+      where: {
+        sourceType: "import",
+        payoutStatus: { not: "paid" },
+      },
+      select: {
+        id: true,
+        platformId: true,
+        orderExternalId: true,
+        orderAmount: true,
+        commissionAmount: true,
+        grossCommissionAmount: true,
+        netCommissionAmount: true,
+        referralBonusDeducted: true,
+      },
+    });
+
+    const inflated = candidates.filter((o) => {
+      const orderAmt = Number(o.orderAmount ?? 0);
+      const commAmt = Number(o.commissionAmount ?? 0);
+      const grossAmt = Number(o.grossCommissionAmount ?? 0);
+      if (orderAmt <= 0) return false;
+      return (
+        (commAmt > orderAmt && commAmt / 1000 <= orderAmt) ||
+        (grossAmt > orderAmt && grossAmt / 1000 <= orderAmt)
+      );
+    });
+
+    if (inflated.length === 0) return 0;
+
+    const rule = await getActiveCommissionRule();
+    let healedCount = 0;
+
+    for (const o of inflated) {
+      const orderAmt = new Prisma.Decimal(o.orderAmount ?? 0);
+      let commAmt = new Prisma.Decimal(o.commissionAmount ?? 0);
+      let grossAmt = new Prisma.Decimal(o.grossCommissionAmount ?? 0);
+      let netAmt = new Prisma.Decimal(o.netCommissionAmount ?? 0);
+
+      if (commAmt.gt(orderAmt) && commAmt.div(1000).lte(orderAmt)) {
+        commAmt = commAmt.div(1000);
+      }
+      if (grossAmt.gt(orderAmt) && grossAmt.div(1000).lte(orderAmt)) {
+        grossAmt = grossAmt.div(1000);
+      }
+      if (netAmt.gt(orderAmt) && netAmt.div(1000).lte(orderAmt)) {
+        netAmt = netAmt.div(1000);
+      }
+
+      const split = splitCommission(commAmt, rule);
+      let systemProfit = split.systemProfitAmount;
+      let refDeducted = o.referralBonusDeducted ? new Prisma.Decimal(o.referralBonusDeducted) : null;
+
+      if (refDeducted && refDeducted.gt(split.systemProfitAmount)) {
+        refDeducted = refDeducted.div(1000).toDecimalPlaces(0);
+        systemProfit = split.systemProfitAmount.sub(refDeducted);
+      }
+
+      await prisma.order.update({
+        where: { id: o.id },
+        data: {
+          commissionAmount: commAmt,
+          grossCommissionAmount: grossAmt,
+          netCommissionAmount: netAmt,
+          customerRewardAmount: split.customerRewardAmount,
+          systemProfitAmount: systemProfit,
+          ...(refDeducted !== null ? { referralBonusDeducted: refDeducted } : {}),
+        },
+      });
+
+      if (refDeducted !== null) {
+        const refOrder = await prisma.order.findUnique({
+          where: {
+            platformId_orderExternalId: {
+              platformId: o.platformId,
+              orderExternalId: `REF-${o.orderExternalId}`,
+            },
+          },
+        });
+        if (refOrder && refOrder.payoutStatus !== "paid") {
+          await prisma.order.update({
+            where: { id: refOrder.id },
+            data: { customerRewardAmount: refDeducted },
+          });
+        }
+      }
+
+      healedCount++;
+    }
+
+    return healedCount;
+  } catch (err) {
+    console.error("[healInflatedImportedOrders] Error:", err);
+    return 0;
+  }
+}
+

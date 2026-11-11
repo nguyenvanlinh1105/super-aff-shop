@@ -84,6 +84,22 @@ function toDate(value?: string): Date | undefined {
   return Number.isNaN(date.getTime()) ? undefined : date;
 }
 
+function sanitizeCommissionAmount(
+  commission: number | undefined,
+  orderAmount: number | undefined
+): number | undefined {
+  if (
+    commission != null &&
+    orderAmount != null &&
+    orderAmount > 0 &&
+    commission > orderAmount &&
+    commission / 1000 <= orderAmount
+  ) {
+    return commission / 1000;
+  }
+  return commission;
+}
+
 export function parseImportCsv(content: string): ParsedImportRow[] {
   const records: Record<string, string>[] = parse(content, {
     columns: true,
@@ -102,6 +118,7 @@ export function parseImportCsv(content: string): ParsedImportRow[] {
 
   return records.map((row, i) => {
     const subId2 = get(row, "subId2");
+    const orderAmount = toNumber(get(row, "orderAmount"));
     return {
       rowNumber: i + 1,
       orderExternalId: get(row, "orderExternalId"),
@@ -115,10 +132,10 @@ export function parseImportCsv(content: string): ParsedImportRow[] {
       shopId: get(row, "shopId"),
       itemId: get(row, "itemId"),
       itemName: get(row, "itemName"),
-      commissionAmount: toNumber(get(row, "commissionAmount")),
-      grossCommissionAmount: toNumber(get(row, "grossCommissionAmount")),
-      netCommissionAmount: toNumber(get(row, "netCommissionAmount")),
-      orderAmount: toNumber(get(row, "orderAmount")),
+      commissionAmount: sanitizeCommissionAmount(toNumber(get(row, "commissionAmount")), orderAmount),
+      grossCommissionAmount: sanitizeCommissionAmount(toNumber(get(row, "grossCommissionAmount")), orderAmount),
+      netCommissionAmount: sanitizeCommissionAmount(toNumber(get(row, "netCommissionAmount")), orderAmount),
+      orderAmount,
       orderStatus: get(row, "orderStatus"),
       productAffiliateStatus: get(row, "productAffiliateStatus"),
       subId1: get(row, "subId1"),
