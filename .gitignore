@@ -26,3 +26,10 @@ Release/
 .agents/
 import_data/
 plan_market_meowback/
+# Tài liệu nội bộ (.md, .doc, .docx, thư mục Docs/)
+/*.md
+!README.md
+*.doc
+*.docx
+Docs/
+docs/
