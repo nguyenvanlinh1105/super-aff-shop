@@ -180,7 +180,7 @@ async function seedTelegramAccount() {
       data: {
         id: "default-telegram-account",
         botName: "MeowBuy Hoàn Tiền Bot",
-        botUsername: "meowbuy_bot",
+        botUsername: "meobuy_hoantien_bot",
         botTokenHint: "configured-via-env",
         webhookUrl: `${appUrl}/api/telegram/webhook`,
         status: "active",

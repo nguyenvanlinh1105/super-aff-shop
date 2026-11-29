@@ -100,7 +100,7 @@ export async function POST(req: NextRequest) {
         create: {
           id: "default-telegram-account",
           botName: "MeowBuy Hoàn Tiền Bot",
-          botUsername: "meowbuy_bot",
+          botUsername: "meobuy_hoantien_bot",
           botTokenHint: process.env.TELEGRAM_BOT_TOKEN.slice(-8),
           webhookUrl: `${appUrl}/api/telegram/webhook`,
           status: "active",

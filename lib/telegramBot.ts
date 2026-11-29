@@ -720,7 +720,7 @@ export async function editTelegramMessageMedia(params: {
 }
 
 // Đổi tên hiển thị thật của bot trên Telegram (tên trong header chat, danh
-// bạ...). Lưu ý: @username của bot (vd @meowbuy_bot) KHÔNG
+// bạ...). Lưu ý: @username của bot (vd @meobuy_hoantien_bot) KHÔNG
 // đổi được qua API — chỉ đổi được qua lệnh /setusername trong chat @BotFather.
 export async function setBotDisplayName(name: string): Promise<{ ok: boolean; error?: string }> {
   const token = process.env.TELEGRAM_BOT_TOKEN;

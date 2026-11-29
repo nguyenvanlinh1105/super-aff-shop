@@ -35,7 +35,7 @@ export async function autoSyncTelegramBot(): Promise<{
     }
 
     const botUser = meData.result;
-    const botUsername = botUser.username || "meowbuy_bot";
+    const botUsername = botUser.username || "meobuy_hoantien_bot";
     const botName = botUser.first_name || "MeowBuy Hoàn Tiền Bot";
 
     // 2. Tự động đồng bộ trạng thái active trong database
