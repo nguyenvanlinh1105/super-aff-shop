@@ -1,6 +1,6 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "./prisma";
-import { getActiveCommissionRule, isWithinReferralWindow, splitCommission, getEffectivePartnerRate } from "./commission";
+import { getActiveCommissionRule, isWithinReferralWindow, splitCommissionForOrder, getEffectivePartnerRate } from "./commission";
 import { notifyCustomerInApp } from "./notifications";
 import { notifyCustomerTelegram } from "./telegramNotify";
 import { buildOrderApprovedMessage, buildReferralBonusMessage } from "./telegramBot";
@@ -110,8 +110,11 @@ export async function upsertRioHubTikTokOrder(order: RioHubOrder): Promise<{
   const trackingLink = await findTrackingLinkForRioHubOrder(order);
   const status = mapRioHubStatus(order.status);
   const commissionAmount = resolveRioHubCommissionAmount(order, status);
+  const resolvedCustomerId = existing?.customerId ?? trackingLink?.customerId ?? null;
   const rule = await getActiveCommissionRule();
-  const split = splitCommission(commissionAmount, rule);
+  const split = splitCommissionForOrder(commissionAmount, rule, {
+    hasCustomer: Boolean(resolvedCustomerId),
+  });
   const orderedAt = parseRioHubDate(order.create_time, order.time_created);
   const completedAt = status === "approved" ? parseRioHubDate(order.update_time, order.time_delivered) ?? new Date() : parseRioHubDate(order.update_time, order.time_delivered);
   const orderAmount = parseRioHubMoney(order.commission_gmv) ?? calculateOrderAmount(order);
@@ -120,7 +123,6 @@ export async function upsertRioHubTikTokOrder(order: RioHubOrder): Promise<{
 
   const wasApproved = existing?.orderStatus === "approved";
   const justApproved = status === "approved" && !wasApproved;
-  const resolvedCustomerId = existing?.customerId ?? trackingLink?.customerId ?? null;
 
   const resolvedItemName =
     cleanTitle(order.product_name) ??

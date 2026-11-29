@@ -35,7 +35,7 @@ export async function GET(req: NextRequest) {
     adminLinh,
     botInfo: {
       botName: botAccount?.botName ?? "MeowBuy Bot",
-      botUsername: botAccount?.botUsername ?? "meoback_hoantien_bot",
+      botUsername: botAccount?.botUsername ?? "meobuy_hoantien_bot",
       status: botAccount?.status ?? "inactive",
     },
   });

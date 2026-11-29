@@ -31,6 +31,7 @@ import { HowItWorksSteps } from "@/components/marketing/HowItWorksSteps";
 import { LiveCashbackCalculator } from "@/components/marketing/LiveCashbackCalculator";
 
 import { ShopeeLiveDemo } from "@/components/ui/ShopeeLiveDemo";
+import { HeroFestiveBackdrop } from "@/components/ui/FestiveArtwork";
 
 const CAT_HIGHLIGHT_CARDS = [
   {
@@ -117,6 +118,9 @@ export function LandingPage({
 
           {/* Center radiant spotlight aura */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[720px] h-[450px] bg-gradient-to-b from-white/80 via-white/50 to-transparent rounded-full blur-[70px] pointer-events-none" />
+
+          {/* Festive Noel & Tet Ambient Hero Backdrop */}
+          <HeroFestiveBackdrop />
 
           <div className="relative z-10 max-w-[1200px] mx-auto px-3.5 sm:px-5 md:px-10 text-center">
             <div className="max-w-[760px] mx-auto space-y-2.5 sm:space-y-4 fade-in">

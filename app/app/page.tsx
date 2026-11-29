@@ -29,6 +29,11 @@ import { LiquidButton } from "@/components/ui/LiquidButton";
 import { HoverCard } from "@/components/ui/HoverCard";
 import { FloatingElement } from "@/components/ui/FloatingElement";
 import { ShineEffect } from "@/components/ui/ShineEffect";
+import {
+  ChristmasTreeSvg,
+  TetBlossomBranchSvg,
+  FestiveTopSwag,
+} from "@/components/ui/FestiveArtwork";
 import Link from "next/link";
 
 const PLATFORM_STYLE: Record<string, { color: string }> = {
@@ -138,6 +143,22 @@ export default async function CustomerHomePage() {
         <div className="relative overflow-hidden rounded-3xl p-6 sm:p-8 border border-primary-200/60 shadow-xl shadow-primary-500/5 bg-white">
           <img src="/welcome-bg.png" alt="" className="absolute inset-0 w-full h-full object-cover opacity-80" />
           <div className="absolute inset-0 bg-white/40 backdrop-blur-[2px]" />
+
+          {/* Hiệu ứng nền Noel & Tết ẩn nhẹ dưới Welcome Banner */}
+          <div
+            className="absolute inset-0 pointer-events-none select-none overflow-hidden z-[1]"
+            aria-hidden="true"
+          >
+            <div className="absolute top-0 inset-x-0 opacity-85">
+              <FestiveTopSwag idPrefix="app-welcome-swag" />
+            </div>
+            <div className="hidden sm:block absolute left-2 -bottom-3 w-[124px] opacity-[0.48]">
+              <TetBlossomBranchSvg idPrefix="app-welcome-tet" className="w-full h-auto" />
+            </div>
+            <div className="absolute right-1 sm:right-5 -bottom-3 w-[118px] sm:w-[158px] opacity-[0.52] sm:opacity-[0.68]">
+              <ChristmasTreeSvg idPrefix="app-welcome-tree" className="w-full h-auto" />
+            </div>
+          </div>
 
           <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
             <div className="flex items-center gap-5">

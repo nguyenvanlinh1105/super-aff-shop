@@ -5,7 +5,15 @@ import { getSession } from "@/lib/auth";
 import { notifyCustomerTelegram } from "@/lib/telegramNotify";
 import { buildOrderApprovedMessage, buildReferralBonusMessage } from "@/lib/telegramBot";
 import { notifyCustomerInApp } from "@/lib/notifications";
-import { isWithinReferralWindow, isSettlementReady, SETTLEMENT_DAYS, getEffectivePartnerRate } from "@/lib/commission";
+import {
+  isWithinReferralWindow,
+  isSettlementReady,
+  SETTLEMENT_DAYS,
+  getEffectivePartnerRate,
+  getActiveCommissionRule,
+  getCustomerTierRate,
+  splitCommissionForOrder,
+} from "@/lib/commission";
 
 export async function PATCH(req: NextRequest, { params }: { params: { id: string } }) {
   const session = await getSession();
@@ -30,6 +38,70 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
   const MAX_EARLY_SETTLEMENT_REWARD = 5000;
   let isEarlyApproval = false;
 
+  // Đổi/bỏ gán khách chỉ an toàn khi đơn CHƯA thanh toán và (chưa có khách hoặc chưa duyệt/clawback)
+  const hasCustomerParam = customerId !== undefined;
+  const normalizedCustomerId = hasCustomerParam ? (customerId ? String(customerId) : null) : undefined;
+  const isChangingCustomer = hasCustomerParam && normalizedCustomerId !== order.customerId;
+
+  if (isChangingCustomer) {
+    if (order.payoutStatus === "paid") {
+      return NextResponse.json(
+        { error: "Đơn đã thanh toán cho khách — không thể đổi/bỏ gán khách." },
+        { status: 400 }
+      );
+    }
+    if (order.customerId && (order.orderStatus === "approved" || order.orderStatus === "clawback")) {
+      return NextResponse.json(
+        { error: "Đơn đã có khách và đã duyệt — không thể đổi/bỏ gán khách. Dùng Clawback trước nếu cần gán lại khách khác." },
+        { status: 400 }
+      );
+    }
+  }
+
+  let data: Record<string, unknown> = {};
+
+  if (hasCustomerParam) {
+    data.customerId = normalizedCustomerId;
+  }
+
+  // Khi gắn khách mới hoặc bỏ gán khách trên đơn gốc, tính lại phần chia hoa hồng:
+  // - Có khách: chia theo tỷ lệ khách (mặc định 80%) & hệ thống (20%)
+  // - Bỏ gán (chưa map): khách 0đ, Admin giữ 100% hoa hồng sau thuế
+  let effectiveRewardForCheck = Number(order.customerRewardAmount || 0);
+  if (
+    isChangingCustomer &&
+    order.sourceType !== "referral" &&
+    order.sourceType !== "clawback" &&
+    !["cancelled", "rejected", "clawback"].includes(order.orderStatus)
+  ) {
+    const rule = await getActiveCommissionRule();
+    let customerTierRate: Prisma.Decimal | undefined = undefined;
+    if (normalizedCustomerId) {
+      const approvedCount = await prisma.order.count({
+        where: { customerId: normalizedCustomerId, orderStatus: "approved", sourceType: "import" },
+      });
+      customerTierRate = getCustomerTierRate(approvedCount, rule?.customerRate);
+    }
+
+    const commAmt = new Prisma.Decimal(order.commissionAmount ?? 0);
+    if (commAmt.gt(0)) {
+      const split = splitCommissionForOrder(commAmt, rule, {
+        hasCustomer: Boolean(normalizedCustomerId),
+        customerRateOverride: customerTierRate,
+      });
+      data.customerRewardAmount = split.customerRewardAmount;
+      data.systemProfitAmount = split.systemProfitAmount;
+      effectiveRewardForCheck = Number(split.customerRewardAmount);
+    } else if (!normalizedCustomerId) {
+      const totalAfterTax = new Prisma.Decimal(order.customerRewardAmount ?? 0).add(
+        new Prisma.Decimal(order.systemProfitAmount ?? 0)
+      );
+      data.customerRewardAmount = new Prisma.Decimal(0);
+      data.systemProfitAmount = totalAfterTax;
+      effectiveRewardForCheck = 0;
+    }
+  }
+
   if (orderStatus && order.orderStatus !== orderStatus) {
     const allowed = VALID_TRANSITIONS[order.orderStatus] ?? [];
     if (!allowed.includes(orderStatus)) {
@@ -46,7 +118,7 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
     if (orderStatus === "approved") {
       const settlementReady = isSettlementReady(order.completedAt);
       if (!settlementReady) {
-        const rewardAmount = Number(order.customerRewardAmount || 0);
+        const rewardAmount = effectiveRewardForCheck;
         if (rewardAmount > MAX_EARLY_SETTLEMENT_REWARD) {
           return NextResponse.json(
             {
@@ -71,26 +143,6 @@ export async function PATCH(req: NextRequest, { params }: { params: { id: string
     }
   }
 
-  // Đổi/bỏ gán khách chỉ an toàn khi đơn CHƯA có khách + đã duyệt (đó vẫn
-  // là luồng "Gán khách" bình thường cho đơn approved nhưng chưa map) —
-  // nếu đơn ĐÃ có khách VÀ đã approved/clawback, tiền + hoa hồng giới
-  // thiệu (nếu có) đã tính theo đúng khách đó, đổi khách lúc này sẽ để
-  // lại dữ liệu sai lệch không tự dọn được. Phải Clawback trước rồi mới
-  // gán lại khách khác.
-  if (
-    customerId !== undefined &&
-    order.customerId &&
-    (order.orderStatus === "approved" || order.orderStatus === "clawback")
-  ) {
-    return NextResponse.json(
-      { error: "Đơn đã có khách và đã duyệt — không thể đổi/bỏ gán khách. Dùng Clawback trước nếu cần gán lại khách khác." },
-      { status: 400 }
-    );
-  }
-
-  let data: Record<string, unknown> = {};
-
-  if (customerId !== undefined) data.customerId = customerId;
   if (orderStatus) {
     data.orderStatus = orderStatus;
     if (orderStatus === "approved") {

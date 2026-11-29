@@ -367,6 +367,74 @@
     0% { left: -70%; }
     22%, 100% { left: 140%; }
   }
+
+  /* ── Festive Noel & Tet Ambient Animations (GPU-only transform/opacity) ── */
+  @keyframes festiveSway {
+    0%, 100% { transform: rotate(-2.8deg); }
+    50% { transform: rotate(2.8deg); }
+  }
+  @keyframes festiveSwayReverse {
+    0%, 100% { transform: rotate(2.5deg); }
+    50% { transform: rotate(-2.5deg); }
+  }
+  @keyframes festiveTwinkle {
+    0%, 100% { opacity: 0.35; transform: scale(0.82); }
+    50% { opacity: 1; transform: scale(1.24); }
+  }
+  @keyframes festiveStarPulse {
+    0%, 100% { opacity: 0.82; transform: scale(0.94) rotate(-5deg); }
+    50% { opacity: 1; transform: scale(1.12) rotate(5deg); }
+  }
+  @keyframes festiveStarSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+  }
+  @keyframes festiveBlossomBob {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(2.5deg); }
+  }
+
+  .animate-festive-sway {
+    transform-box: fill-box;
+    transform-origin: top center;
+    animation: festiveSway 4.8s ease-in-out infinite;
+  }
+  .animate-festive-sway-reverse {
+    transform-box: fill-box;
+    transform-origin: top center;
+    animation: festiveSwayReverse 5.6s ease-in-out infinite;
+  }
+  .animate-festive-twinkle {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: festiveTwinkle 2.1s ease-in-out infinite;
+  }
+  .animate-festive-star {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: festiveStarPulse 3s ease-in-out infinite;
+  }
+  .animate-festive-star-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: festiveStarSpin 18s linear infinite;
+  }
+  .animate-festive-bob {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: festiveBlossomBob 4.2s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-festive-sway,
+    .animate-festive-sway-reverse,
+    .animate-festive-twinkle,
+    .animate-festive-star,
+    .animate-festive-star-spin,
+    .animate-festive-bob {
+      animation: none !important;
+    }
+  }
 }
 
 

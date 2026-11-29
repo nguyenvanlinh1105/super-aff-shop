@@ -5,6 +5,7 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { ServiceWorkerRegister } from "@/components/pwa/ServiceWorkerRegister";
 import { GlobalDragScroll } from "@/components/ui/GlobalDragScroll";
 import { GlobalClickSparkle } from "@/components/ui/GlobalClickSparkle";
+import { FestiveAmbientEffect } from "@/components/ui/FestiveAmbientEffect";
 import "./globals.css";
 
 const fontQuicksand = Quicksand({
@@ -109,6 +110,7 @@ export default function RootLayout({
         </Suspense>
         <ServiceWorkerRegister />
         <GlobalDragScroll />
+        <FestiveAmbientEffect />
         <ToastProvider>
           <ModalProvider>{children}</ModalProvider>
         </ToastProvider>

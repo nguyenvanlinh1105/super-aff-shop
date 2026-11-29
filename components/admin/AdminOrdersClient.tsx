@@ -655,12 +655,28 @@ export function AdminOrdersClient({
 
                     {/* 6. Commissions */}
                     <td className="px-4 py-3 text-right whitespace-nowrap min-w-[130px]" data-label="Tiền Hoàn / Giữ Lại">
-                      <div className={`font-black text-xs tabular-nums ${o.customerRewardAmount < 0 ? "text-rose-600" : "text-rose-600"}`}>
-                        {formatCurrency(o.customerRewardAmount || 0)}
-                      </div>
-                      <div className="text-[10.5px] font-bold text-emerald-600 mt-0.5 tabular-nums">
-                        Giữ: {formatCurrency(o.systemProfitAmount || 0)}
-                      </div>
+                      {!o.customerId && o.sourceType !== "referral" ? (
+                        <>
+                          <div className="font-black text-xs tabular-nums text-neutral-400">
+                            {formatCurrency(0)}
+                          </div>
+                          <div className="text-[10.5px] font-extrabold text-emerald-600 mt-0.5 tabular-nums">
+                            Giữ: {formatCurrency(o.systemProfitAmount || 0)}
+                          </div>
+                          <span className="mt-1 inline-flex items-center rounded-md bg-emerald-50 px-1.5 py-0.5 text-[9px] font-black text-emerald-700 border border-emerald-200/80">
+                            100% Admin
+                          </span>
+                        </>
+                      ) : (
+                        <>
+                          <div className={`font-black text-xs tabular-nums ${o.customerRewardAmount < 0 ? "text-rose-600" : "text-rose-600"}`}>
+                            {formatCurrency(o.customerRewardAmount || 0)}
+                          </div>
+                          <div className="text-[10.5px] font-bold text-emerald-600 mt-0.5 tabular-nums">
+                            Giữ: {formatCurrency(o.systemProfitAmount || 0)}
+                          </div>
+                        </>
+                      )}
                       {o.referralBonusDeducted > 0 && (
                         <div
                           className="mt-1 inline-flex items-center gap-1 rounded-md bg-purple-50 px-1.5 py-0.5 text-[9px] font-black text-purple-700 border border-purple-100"

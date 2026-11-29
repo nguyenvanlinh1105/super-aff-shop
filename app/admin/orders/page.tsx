@@ -5,7 +5,7 @@ import { AdminOrdersClient } from "@/components/admin/AdminOrdersClient";
 import { OrdersHeaderActions } from "@/components/admin/OrdersHeaderActions";
 import { Upload, ShoppingCart, Wallet, Clock, HelpCircle } from "lucide-react";
 import { formatCurrency } from "@/lib/format";
-import { healInflatedImportedOrders } from "@/lib/commission";
+import { healInflatedImportedOrders, healUnmappedOrdersCommission } from "@/lib/commission";
 
 export default async function AdminOrdersPage({
   searchParams,
@@ -24,6 +24,7 @@ export default async function AdminOrdersPage({
   };
 }) {
   await healInflatedImportedOrders();
+  await healUnmappedOrdersCommission();
   const page = Number(searchParams.page) || 1;
   const limit = 10;
   const skip = (page - 1) * limit;

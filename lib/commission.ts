@@ -71,6 +71,23 @@ export function splitCommission(
 }
 
 /**
+ * Chia hoa hồng sau thuế theo trạng thái gắn khách của đơn hàng:
+ * - Đơn đã map khách (`hasCustomer = true`): chia theo tỷ lệ khách (mặc định 80%) và phần hệ thống giữ (20%).
+ * - Đơn CHƯA map khách (`hasCustomer = false`): khách nhận 0đ, Admin/hệ thống giữ 100% hoa hồng sau thuế.
+ */
+export function splitCommissionForOrder(
+  commissionAmount: Prisma.Decimal | number,
+  rule?: { taxRate?: Prisma.Decimal | null; customerRate: Prisma.Decimal; systemRate: Prisma.Decimal } | null,
+  options?: { hasCustomer?: boolean; customerRateOverride?: Prisma.Decimal }
+): CommissionSplit {
+  const hasCustomer = options?.hasCustomer ?? true;
+  if (!hasCustomer) {
+    return splitCommission(commissionAmount, rule, new Prisma.Decimal(0));
+  }
+  return splitCommission(commissionAmount, rule, options?.customerRateOverride);
+}
+
+/**
  * Kiểm tra một mốc thời gian (ngày đơn hàng thực sự phát sinh) có còn nằm
  * trong hạn hoa hồng giới thiệu (N tháng kể từ khi F1 đăng ký) hay không.
  * Dùng cộng tháng "an toàn" (clamp về ngày cuối tháng đích) để tránh lỗi
@@ -154,6 +171,7 @@ export async function healInflatedImportedOrders(): Promise<number> {
         id: true,
         platformId: true,
         orderExternalId: true,
+        customerId: true,
         orderAmount: true,
         commissionAmount: true,
         grossCommissionAmount: true,
@@ -194,7 +212,9 @@ export async function healInflatedImportedOrders(): Promise<number> {
         netAmt = netAmt.div(1000);
       }
 
-      const split = splitCommission(commAmt, rule);
+      const split = splitCommissionForOrder(commAmt, rule, {
+        hasCustomer: Boolean(o.customerId),
+      });
       let systemProfit = split.systemProfitAmount;
       let refDeducted = o.referralBonusDeducted ? new Prisma.Decimal(o.referralBonusDeducted) : null;
 
@@ -238,6 +258,59 @@ export async function healInflatedImportedOrders(): Promise<number> {
     return healedCount;
   } catch (err) {
     console.error("[healInflatedImportedOrders] Error:", err);
+    return 0;
+  }
+}
+
+/**
+ * Tự động đồng bộ các đơn hàng chưa map khách (`customerId = null`) trong DB:
+ * Nếu đơn chưa gắn cho khách nào mà vẫn đang chia `customerRewardAmount > 0`,
+ * chuyển toàn bộ 100% hoa hồng sau thuế về `systemProfitAmount` và đặt `customerRewardAmount = 0`.
+ */
+export async function healUnmappedOrdersCommission(): Promise<number> {
+  try {
+    const candidates = await prisma.order.findMany({
+      where: {
+        customerId: null,
+        payoutStatus: { not: "paid" },
+        sourceType: { notIn: ["referral", "clawback"] },
+        orderStatus: { notIn: ["cancelled", "rejected", "clawback"] },
+        customerRewardAmount: { gt: 0 },
+      },
+      select: {
+        id: true,
+        commissionAmount: true,
+        customerRewardAmount: true,
+        systemProfitAmount: true,
+      },
+    });
+
+    if (candidates.length === 0) return 0;
+
+    const rule = await getActiveCommissionRule();
+    let healedCount = 0;
+
+    for (const o of candidates) {
+      const commAmt = new Prisma.Decimal(o.commissionAmount ?? 0);
+      const split = splitCommissionForOrder(commAmt, rule, { hasCustomer: false });
+      const fallbackTotal = new Prisma.Decimal(o.customerRewardAmount ?? 0).add(
+        new Prisma.Decimal(o.systemProfitAmount ?? 0)
+      );
+      const retainedAmount = commAmt.gt(0) ? split.systemProfitAmount : fallbackTotal;
+
+      await prisma.order.update({
+        where: { id: o.id },
+        data: {
+          customerRewardAmount: new Prisma.Decimal(0),
+          systemProfitAmount: retainedAmount,
+        },
+      });
+      healedCount++;
+    }
+
+    return healedCount;
+  } catch (err) {
+    console.error("[healUnmappedOrdersCommission] Error:", err);
     return 0;
   }
 }

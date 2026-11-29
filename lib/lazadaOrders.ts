@@ -1,6 +1,6 @@
 import { Prisma } from "@prisma/client";
 import { prisma } from "./prisma";
-import { getActiveCommissionRule, isWithinReferralWindow, isSettlementReady, splitCommission, getEffectivePartnerRate } from "./commission";
+import { getActiveCommissionRule, isWithinReferralWindow, isSettlementReady, splitCommissionForOrder, getEffectivePartnerRate } from "./commission";
 import { notifyCustomerInApp } from "./notifications";
 import { notifyCustomerTelegram } from "./telegramNotify";
 import { buildOrderApprovedMessage, buildReferralBonusMessage } from "./telegramBot";
@@ -104,8 +104,11 @@ export async function upsertLazadaOrder(row: LazadaConversionRow): Promise<{
   const status = resolveLazadaStatus(row, deliveredAt, wasApproved);
   const isClawback = status === "clawback";
   const commissionAmount = ["returned", "clawback"].includes(row.status?.toLowerCase() ?? "") ? 0 : parseLazadaMoney(row.estPayout);
+  const resolvedCustomerId = existing?.customerId ?? trackingLink?.customerId ?? null;
   const rule = await getActiveCommissionRule();
-  const split = splitCommission(commissionAmount, rule);
+  const split = splitCommissionForOrder(commissionAmount, rule, {
+    hasCustomer: Boolean(resolvedCustomerId),
+  });
   const orderedAt = parseLazadaDate(row.fulfilledTime) ?? new Date();
   const completedAt = deliveredAt ?? parseLazadaDate(row.returnedTime);
   const orderAmount = parseLazadaMoney(row.orderAmt);
@@ -113,7 +116,6 @@ export async function upsertLazadaOrder(row: LazadaConversionRow): Promise<{
   const isFullyPaid = existing?.payoutStatus === "paid";
 
   const justApproved = status === "approved" && !wasApproved;
-  const resolvedCustomerId = existing?.customerId ?? trackingLink?.customerId ?? null;
 
   // Số tiền bị khoá 1 khi đơn đã thực trả cho khách (payoutStatus=paid) —
   // giữ nguyên lịch sử đã trả bao nhiêu, không ghi đè theo dữ liệu mới.

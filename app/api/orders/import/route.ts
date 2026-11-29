@@ -7,7 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
 import { parseImportCsv } from "@/lib/csvImport";
 import { parseShopeeAffiliateCsv } from "@/lib/shopeeAffiliateCsv";
-import { getActiveCommissionRule, splitCommission, isWithinReferralWindow, isSettlementReady, getCustomerTierRate, getEffectivePartnerRate } from "@/lib/commission";
+import { getActiveCommissionRule, splitCommissionForOrder, isWithinReferralWindow, isSettlementReady, getCustomerTierRate, getEffectivePartnerRate } from "@/lib/commission";
 import { notifyCustomerTelegram } from "@/lib/telegramNotify";
 import { buildOrderApprovedMessage, buildReferralBonusMessage } from "@/lib/telegramBot";
 import { notifyCustomerInApp } from "@/lib/notifications";
@@ -362,7 +362,10 @@ export async function POST(req: NextRequest) {
         customerTierRate = customerTierRates.get(resolvedCustomerId);
       }
 
-      const split = splitCommission(commissionAmount, rule, customerTierRate);
+      const split = splitCommissionForOrder(commissionAmount, rule, {
+        hasCustomer: Boolean(resolvedCustomerId),
+        customerRateOverride: customerTierRate,
+      });
 
       // ============================================================
       // KHOÁ SỐ TIỀN KHI ĐƠN ĐÃ THANH TOÁN THẬT
