@@ -19,7 +19,7 @@ export async function autoSyncTelegramBot(): Promise<{
     return { ok: false, message: "Missing TELEGRAM_BOT_TOKEN in environment" };
   }
 
-  const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://meowback.shop").replace(/\/+$/, "");
+  const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://meowbuy.site").replace(/\/+$/, "");
   const secretToken = process.env.TELEGRAM_WEBHOOK_SECRET;
   const webhookUrl = `${appUrl}/api/telegram/webhook`;
 
@@ -35,8 +35,8 @@ export async function autoSyncTelegramBot(): Promise<{
     }
 
     const botUser = meData.result;
-    const botUsername = botUser.username || "meowback_bot";
-    const botName = botUser.first_name || "MeowBack Hoàn Tiền Bot";
+    const botUsername = botUser.username || "meowbuy_bot";
+    const botName = botUser.first_name || "MeowBuy Hoàn Tiền Bot";
 
     // 2. Tự động đồng bộ trạng thái active trong database
     const existingAccount = await prisma.telegramAccount.findFirst({

@@ -200,7 +200,7 @@ export function ModalProvider({ children }: { children: ReactNode }) {
                     >
                       <img
                         src="/meowback_lucky_cat_logo.png"
-                        alt="MeowBack Mascot"
+                        alt="MeowBuy Mascot"
                         className="w-full h-full object-contain drop-shadow-xs"
                       />
                     </div>
@@ -214,7 +214,7 @@ export function ModalProvider({ children }: { children: ReactNode }) {
                   {/* Sub ribbon pill */}
                   <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/95 border border-primary-200/70 text-[10.5px] font-black uppercase tracking-wider text-primary-600 shadow-2xs">
                     <IconBow className="w-3.5 h-3.5 text-accent-bow" />
-                    <span>{options.type === "confirm" ? "Xác nhận hành động 🐾" : "Thông báo MeowBack 🐾"}</span>
+                    <span>{options.type === "confirm" ? "Xác nhận hành động 🐾" : "Thông báo MeowBuy 🐾"}</span>
                   </div>
 
                   {/* Title & Message */}

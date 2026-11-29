@@ -8,13 +8,13 @@ import {
   InstagramIcon,
   ThreadsIcon,
 } from "@/components/icons/PlatformIcons";
-import { LogoMeowBack } from "@/components/icons/CatRibbonIcons";
+import { LogoMeowBuy } from "@/components/icons/CatRibbonIcons";
 
 const SOCIAL_LINKS = [
   {
     key: "facebook",
     label: "Facebook",
-    href: "https://www.facebook.com/meowback.official",
+    href: "https://www.facebook.com/meowbuy.official",
     Icon: FacebookIcon,
   },
   {
@@ -26,25 +26,25 @@ const SOCIAL_LINKS = [
   {
     key: "youtube",
     label: "Youtube",
-    href: "https://youtube.com/@meowback.official",
+    href: "https://youtube.com/@meowbuy.official",
     Icon: YoutubeIcon,
   },
   {
     key: "tiktok",
     label: "Tiktok",
-    href: "https://www.tiktok.com/@meowback.official",
+    href: "https://www.tiktok.com/@meowbuy.official",
     Icon: TiktokIcon,
   },
   {
     key: "instagram",
     label: "Instagram",
-    href: "https://www.instagram.com/meowback.official",
+    href: "https://www.instagram.com/meowbuy.official",
     Icon: InstagramIcon,
   },
   {
     key: "threads",
     label: "Threads",
-    href: "https://www.threads.com/@meowback.official",
+    href: "https://www.threads.com/@meowbuy.official",
     Icon: ThreadsIcon,
   },
 ];
@@ -55,9 +55,9 @@ export function MarketingFooter() {
       <div className="max-w-[1200px] mx-auto px-3.5 sm:px-5 md:px-10 py-12 flex flex-col md:flex-row justify-between gap-12">
         {/* Brand & Info */}
         <div className="space-y-4 max-w-sm">
-          <LogoMeowBack />
+          <LogoMeowBuy />
           <p className="text-neutral-600 text-[14px] leading-relaxed font-medium">
-            MeowBack 🎀 Nơ Mèo Hoàn Tiền — Hoàn tiền dễ như mèo vờn cuộn len 🧶.
+            MeowBuy 🎀 Mua Sắm Hoàn Tiền — Hoàn tiền dễ như mèo vờn cuộn len 🧶.
             Nền tảng hoàn tiền affiliate mua sắm Shopee, Lazada & TikTok Shop hàng đầu Việt Nam.
           </p>
           <div className="space-y-2">
@@ -153,8 +153,8 @@ export function MarketingFooter() {
       <div className="border-t border-primary-100 bg-white">
         <div className="max-w-[1200px] mx-auto px-3.5 sm:px-5 md:px-10 py-4 flex flex-col md:flex-row justify-between items-center gap-2">
           <p className="text-neutral-500 font-medium text-[13px]">
-            © {new Date().getFullYear()} MeowBack - Nơ Mèo Hoàn Tiền. Bản quyền
-            thuộc về MeowBack.
+            © {new Date().getFullYear()} MeowBuy - Mua Sắm Hoàn Tiền. Bản quyền
+            thuộc về MeowBuy.
           </p>
         </div>
       </div>

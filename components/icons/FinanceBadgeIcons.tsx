@@ -2,7 +2,7 @@ import React from "react";
 
 /**
  * BỘ ICON TÀI CHÍNH & VÍ TIỀN MINH HOẠ ĐA SẮC CAO CẤP (2.5D / FLAT ILLUSTRATION)
- * Được thiết kế riêng theo phong cách đồ hoạ tươi sáng, hiện đại cho MeowBack:
+ * Được thiết kế riêng theo phong cách đồ hoạ tươi sáng, hiện đại cho MeowBuy:
  * 1. IconPaidSuccessBadge: Tiền giấy xanh + đồng xu vàng + dấu tích tròn xanh lá (Đã rút về ví)
  * 2. IconAccumulatedBag: Túi tiền vàng đầy đặn có thắt nơ (Tổng tích luỹ trọn đời)
  * 3. IconPendingHourglass: Đồng hồ cát thời gian trong khối tròn vàng hổ phách (Chờ duyệt / Đối soát)

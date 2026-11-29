@@ -17,7 +17,7 @@ export function EmptyState({
         <div className="w-10 h-10 rounded-xl bg-neutral-100 p-1 border border-neutral-200/80 shadow-2xs flex items-center justify-center mx-auto overflow-hidden shrink-0">
           <img
             src="/logo-200.png"
-            alt="MeowBack Mascot"
+            alt="MeowBuy Mascot"
             className="w-full h-full object-contain rounded-lg"
           />
         </div>

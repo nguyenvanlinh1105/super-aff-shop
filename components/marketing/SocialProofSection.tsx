@@ -10,7 +10,7 @@ const TESTIMONIALS = [
     avatarBg: "from-pink-400 to-rose-500",
     cashback: "Đã rút: 320.000đ 💸",
     quote:
-      "Mỗi tháng mình chốt đơn Shopee tầm 4-5 triệu mua mỹ phẩm & đồ gia dụng. Dùng MeowBack tự động gắn mã hoàn tiền, cuối tháng rút thẳng về Vietcombank. Quá tiện & cực kỳ uy tín!",
+      "Mỗi tháng mình chốt đơn Shopee tầm 4-5 triệu mua mỹ phẩm & đồ gia dụng. Dùng MeowBuy tự động gắn mã hoàn tiền, cuối tháng rút thẳng về Vietcombank. Quá tiện & cực kỳ uy tín!",
   },
   {
     name: "Trần Mai Phương",
@@ -20,7 +20,7 @@ const TESTIMONIALS = [
     avatarBg: "from-purple-400 to-indigo-600",
     cashback: "Đã rút: 185.000đ 🎁",
     quote:
-      "Thích nhất là tính năng mời bạn bè nhận 5% hoa hồng cho các đơn đầu tiên. Mình giới thiệu cả phòng làm việc cùng dùng, giờ hàng tháng tiền thụ động đổ về ví MeowBack đủ dư tiền cà phê cả tháng!",
+      "Thích nhất là tính năng mời bạn bè nhận 5% hoa hồng cho các đơn đầu tiên. Mình giới thiệu cả phòng làm việc cùng dùng, giờ hàng tháng tiền thụ động đổ về ví MeowBuy đủ dư tiền cà phê cả tháng!",
   },
   {
     name: "Phạm Vũ Anh",
@@ -40,7 +40,7 @@ const TESTIMONIALS = [
     avatarBg: "from-emerald-400 to-teal-600",
     cashback: "Đã rút: 280.000đ 🎀",
     quote:
-      "Tã bỉm và sữa cho bé đắt đỏ nên mỗi tháng tiết kiệm được khoản hoàn tiền từ MeowBack là niềm vui lớn của mẹ bỉm. Web rõ ràng, đối soát chuẩn xác, không có quảng cáo rác phiền phức.",
+      "Tã bỉm và sữa cho bé đắt đỏ nên mỗi tháng tiết kiệm được khoản hoàn tiền từ MeowBuy là niềm vui lớn của mẹ bỉm. Web rõ ràng, đối soát chuẩn xác, không có quảng cáo rác phiền phức.",
   },
   {
     name: "Hoàng Trọng Nghĩa",
@@ -108,7 +108,7 @@ export function SocialProofSection({ totalPaidOut, totalCustomers }: { totalPaid
             </span>
           </div>
           <h2 className="text-[32px] sm:text-[44px] font-black text-neutral-950 tracking-tight leading-tight">
-            Khách hàng nói gì về <span className="text-primary-600 underline decoration-primary-300 decoration-wavy decoration-2">MeowBack</span> 🎀
+            Khách hàng nói gì về <span className="text-primary-600 underline decoration-primary-300 decoration-wavy decoration-2">MeowBuy</span> 🎀
           </h2>
         </div>
 

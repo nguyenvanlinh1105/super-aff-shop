@@ -89,7 +89,7 @@ export async function sendWebPush(
     url: payload.url || "/app",
     icon: payload.icon || "/meowback_lucky_cat_logo.png",
     badge: payload.badge || "/icon-192.png",
-    tag: payload.tag || "meowback-notification",
+    tag: payload.tag || "meowbuy-notification",
   });
 
   try {

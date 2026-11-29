@@ -63,7 +63,7 @@ export function LiveCashbackCalculator({
   // 3. Hoa hồng ròng sau thuế
   const netCommission = Math.max(0, grossCommission - taxAmount);
   
-  // 4. MeowBack hoàn lại cho khách hàng theo tỷ lệ (mặc định 80%)
+  // 4. MeowBuy hoàn lại cho khách hàng theo tỷ lệ (mặc định 80%)
   const monthlyCashback = Math.round(netCommission * (effectiveCustomerRate / 100));
   
   // 5. Tích lũy 1 năm (12 tháng)
@@ -140,7 +140,7 @@ export function LiveCashbackCalculator({
           </h2>
 
           <p className="text-neutral-600 font-semibold max-w-xl mx-auto text-xs sm:text-sm md:text-base leading-relaxed px-1">
-            Chọn ngành hàng &amp; nhập số tiền chi tiêu dự tính — MeowBack tính ngay số tiền bạn đút heo về ví với cam kết{" "}
+            Chọn ngành hàng &amp; nhập số tiền chi tiêu dự tính — MeowBuy tính ngay số tiền bạn đút heo về ví với cam kết{" "}
             <strong className="text-[#E02868] font-black">{effectiveCustomerRate}% hoa hồng ròng</strong>.
           </p>
         </div>
@@ -298,7 +298,7 @@ export function LiveCashbackCalculator({
             {/* Header thẻ kết quả */}
             <div className="flex items-center justify-between border-b border-white/20 pb-3 relative z-10">
               <span className="text-xs font-black uppercase tracking-wider text-pink-100 flex items-center gap-1.5">
-                <Coins size={15} className="text-amber-300" /> Heo Đất MeowBack
+                <Coins size={15} className="text-amber-300" /> Heo Đất MeowBuy
               </span>
               <span className="bg-white/25 text-white text-[11px] font-black px-3 py-1 rounded-full backdrop-blur-md border border-white/20 shadow-xs">
                 Hoàn {effectiveCustomerRate}% hoa hồng 🎀
@@ -356,7 +356,7 @@ export function LiveCashbackCalculator({
             <div className="flex items-start gap-1.5 text-[10.5px] font-semibold text-pink-100/80 leading-snug px-0.5">
               <Info size={12} className="shrink-0 mt-0.5 text-pink-200" />
               <span>
-                MeowBack tự động khấu trừ thuế sàn ({effectiveTaxRate}%) minh bạch — số tiền hiển thị là tiền tươi vào ví rút được ngay!
+                MeowBuy tự động khấu trừ thuế sàn ({effectiveTaxRate}%) minh bạch — số tiền hiển thị là tiền tươi vào ví rút được ngay!
               </span>
             </div>
 

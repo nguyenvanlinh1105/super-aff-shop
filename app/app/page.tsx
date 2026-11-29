@@ -117,7 +117,7 @@ export default async function CustomerHomePage() {
   const maxReferralOrders = activeRule?.maxReferralOrders ?? 5;
   const referralValidityMonths = activeRule?.referralValidityMonths ?? 6;
 
-  const inviteUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? "https://meowback.shop"}/register?ref=${customerCode}`;
+  const inviteUrl = `${process.env.NEXT_PUBLIC_APP_URL ?? "https://meowbuy.site"}/register?ref=${customerCode}`;
   let qrDataUrl = "";
   try {
     qrDataUrl = await QRCode.toDataURL(inviteUrl, {
@@ -143,13 +143,13 @@ export default async function CustomerHomePage() {
             <div className="flex items-center gap-5">
             <FloatingElement duration={4}>
               <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-br from-primary-400 via-primary-500 to-pink-600 text-white flex items-center justify-center shadow-lg shadow-primary-500/25 shrink-0 border border-white/40 overflow-hidden p-1">
-                <img src="/meow-back-mascot.png" alt="MeowBack Mascot" className="w-full h-full object-contain rounded-2xl" />
+                <img src="/meow-back-mascot.png" alt="MeowBuy Mascot" className="w-full h-full object-contain rounded-2xl" />
               </div>
             </FloatingElement>
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/80 border border-primary-200/80 text-[11px] font-black uppercase tracking-widest text-primary-600 shadow-xs mb-2 backdrop-blur-md">
                 <IconBow className="w-3.5 h-3.5 text-accent-bow" />
-                MeowBack Member
+                MeowBuy Member
               </div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight text-neutral-900 tracking-tight">
                 Xin chào, <span className="text-primary-600 drop-shadow-sm">{firstName}</span>!
@@ -157,7 +157,7 @@ export default async function CustomerHomePage() {
               <p className="mt-1 text-xs sm:text-sm text-neutral-800 font-semibold leading-relaxed max-w-xl drop-shadow-sm">
                 {allOrders.length === 0
                   ? "Chưa có đơn nào — hãy tạo link hoàn tiền ngay thôi 🧶"
-                  : `Bạn có ${allOrders.length} đơn hàng đã ghi nhận. Tiếp tục mua sắm và tích nơ cùng MeowBack nhé! 🎀`}
+                  : `Bạn có ${allOrders.length} đơn hàng đã ghi nhận. Tiếp tục mua sắm và tích nơ cùng MeowBuy nhé! 🎀`}
               </p>
             </div>
           </div>

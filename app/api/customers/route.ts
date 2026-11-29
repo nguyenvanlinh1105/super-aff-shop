@@ -80,7 +80,7 @@ export async function POST(req: NextRequest) {
 
     void sendMail({
       to: normalizedEmail,
-      subject: "Tài khoản MeowBack của bạn đã sẵn sàng",
+      subject: "Tài khoản MeowBuy của bạn đã sẵn sàng",
       html: buildAccountCreatedByAdminEmail({
         fullName,
         setPasswordUrl,

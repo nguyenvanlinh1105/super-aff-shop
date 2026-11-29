@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://meowback.shop";
+const BASE_URL = "https://meowbuy.site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();

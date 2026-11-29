@@ -240,7 +240,7 @@ export async function sendReconciliationReminder(isTest: boolean = false): Promi
     year: "numeric",
   }).format(now);
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://meowback.shop";
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://meowbuy.site";
   const importUrl = `${appUrl}/admin/orders/import`;
   const ordersUrl = `${appUrl}/admin/orders`;
 
@@ -290,7 +290,7 @@ export async function sendReconciliationReminder(isTest: boolean = false): Promi
     if (isTest) {
       messageLines.push(
         ``,
-        `🧪 <i>[Đây là tin nhắn thử nghiệm từ Màn hình Cài đặt Admin — MeowBack]</i>`
+        `🧪 <i>[Đây là tin nhắn thử nghiệm từ Màn hình Cài đặt Admin — MeowBuy]</i>`
       );
     }
 

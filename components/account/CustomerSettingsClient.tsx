@@ -80,7 +80,7 @@ export function CustomerSettingsClient({
           CỘT 1 (BÊN TRÁI): HỒ SƠ, THÔNG TIN CÁ NHÂN & ỨNG DỤNG
          ═══════════════════════════════════════════════════════════ */}
       <div className="flex flex-col gap-6 w-full">
-        {/* Khối 1.1: Thẻ thành viên VIP MeowBack */}
+        {/* Khối 1.1: Thẻ thành viên VIP MeowBuy */}
         <ProfileSummaryCard customer={customer} />
 
         {/* Khối 1.2: Chi tiết hồ sơ cá nhân */}
@@ -110,7 +110,7 @@ export function CustomerSettingsClient({
           <ProfileInfoForm initialData={initialProfile} />
         </section>
 
-        {/* Khối 1.3: Cài đặt ứng dụng MeowBack lên điện thoại */}
+        {/* Khối 1.3: Cài đặt ứng dụng MeowBuy lên điện thoại */}
         <div id="app-install" className="scroll-mt-24">
           <PwaInstallSettingsCard />
         </div>

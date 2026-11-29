@@ -79,7 +79,7 @@ export async function subscribeUserToPush(): Promise<{ success: boolean; error?:
       });
     }
 
-    // 4. Gửi subscription token lên server MeowBack
+    // 4. Gửi subscription token lên server MeowBuy
     const subJson = subscription.toJSON();
     const res = await fetch("/api/push/subscribe", {
       method: "POST",

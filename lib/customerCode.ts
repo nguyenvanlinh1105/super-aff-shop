@@ -57,7 +57,7 @@ export async function generateCustomerCode(): Promise<string> {
 
     // Tránh các từ khoá hệ thống đặc biệt
     const upper = code.toUpperCase();
-    if (upper === "SYSTEM" || upper === "ADMIN" || upper === "MEOWBK") {
+    if (upper === "SYSTEM" || upper === "ADMIN" || upper === "MEOWBK" || upper === "MEOWBY") {
       continue;
     }
 

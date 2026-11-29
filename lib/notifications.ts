@@ -21,7 +21,7 @@ export async function notifyCustomerInApp(customerId: string, data: Notification
     title: data.title,
     body: data.message,
     url: data.link || "/app",
-    tag: `meowback-notif-${created.id}`,
+    tag: `meowbuy-notif-${created.id}`,
   }).catch((err) => console.error("Auto push error in notifyCustomerInApp:", err));
 }
 
@@ -34,7 +34,7 @@ export async function broadcastNotification(data: NotificationInput) {
   });
 
   // Tag đồng nhất cho đợt phát sóng này giúp OS tự động deduplicate nếu nhận lại
-  const broadcastTag = `meowback-broadcast-${Date.now()}`;
+  const broadcastTag = `meowbuy-broadcast-${Date.now()}`;
 
   // Phát sóng Web Push tới toàn bộ thiết bị
   sendPushToAll({
@@ -56,7 +56,7 @@ export async function notifyAdminsInApp(data: NotificationInput) {
     data: admins.map((u) => ({ userId: u.id, ...data })),
   });
 
-  const adminTag = `meowback-admin-${Date.now()}`;
+  const adminTag = `meowbuy-admin-${Date.now()}`;
   // Gửi Web Push tới các admin
   Promise.allSettled(
     admins.map((a) =>

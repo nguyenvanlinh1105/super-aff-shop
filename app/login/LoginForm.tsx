@@ -263,7 +263,7 @@ export function LoginForm({ next, googleError }: { next?: string; googleError?: 
                 setEmail(e.target.value);
                 if (errors.email) setErrors((prev) => ({ ...prev, email: undefined }));
               }}
-              placeholder="meowback@gmail.com"
+              placeholder="meowbuy@gmail.com"
               autoComplete="email"
               className={`h-14 w-full rounded-2xl border bg-white pl-[52px] pr-4 text-[15px] font-medium text-neutral-900 placeholder:text-neutral-400 transition-all focus:outline-none focus:ring-4 ${
                 errors.email

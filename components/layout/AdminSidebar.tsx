@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LogOut, Menu, X, ShieldCheck, Sparkles, Search, Command } from "lucide-react";
-import { LogoMeowBack, IconBow } from "@/components/icons/CatRibbonIcons";
+import { LogoMeowBuy, IconBow } from "@/components/icons/CatRibbonIcons";
 import { AdminCommandPalette } from "@/components/admin/AdminCommandPalette";
 
 export type AdminNavItem = {
@@ -70,7 +70,7 @@ export function AdminSidebar({
       {/* Mobile Top Bar */}
       <div className="md:hidden flex items-center justify-between bg-white/95 backdrop-blur-md border-b border-primary-100/80 px-4 py-3 sticky top-0 z-30 shadow-sm">
         <div className="flex items-center gap-2">
-          <LogoMeowBack />
+          <LogoMeowBuy />
           <span className="text-[10px] bg-gradient-to-r from-primary-500 to-rose-500 text-white px-2 py-0.5 rounded-full font-black uppercase tracking-wider shadow-xs">
             Admin Suite
           </span>
@@ -108,7 +108,7 @@ export function AdminSidebar({
             </button>
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-2">
-                <LogoMeowBack />
+                <LogoMeowBuy />
               </div>
               <div className="flex items-center justify-between mt-1 text-[11px] font-bold text-neutral-700 bg-white/90 px-3 py-1.5 rounded-2xl border border-primary-200/50 shadow-xs backdrop-blur-sm">
                 <div className="flex items-center gap-1.5 truncate">

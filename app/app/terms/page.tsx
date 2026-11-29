@@ -4,8 +4,8 @@ const SECTIONS = [
   {
     title: "1. Giới thiệu chung",
     body: [
-      'MeowBack ("chúng tôi", "hệ thống", "dịch vụ") là nền tảng affiliate hoàn tiền, giúp người dùng ("bạn", "khách hàng") nhận lại một phần hoa hồng affiliate khi mua sắm qua các sàn thương mại điện tử liên kết như Shopee và TikTok Shop.',
-      "Bằng việc truy cập, đăng ký tài khoản hoặc sử dụng bất kỳ tính năng nào của MeowBack (website, bot Telegram), bạn xác nhận đã đọc, hiểu và đồng ý với toàn bộ nội dung Điều khoản sử dụng này. Nếu không đồng ý, vui lòng ngừng sử dụng dịch vụ.",
+      'MeowBuy ("chúng tôi", "hệ thống", "dịch vụ") là nền tảng affiliate hoàn tiền, giúp người dùng ("bạn", "khách hàng") nhận lại một phần hoa hồng affiliate khi mua sắm qua các sàn thương mại điện tử liên kết như Shopee và TikTok Shop.',
+      "Bằng việc truy cập, đăng ký tài khoản hoặc sử dụng bất kỳ tính năng nào của MeowBuy (website, bot Telegram), bạn xác nhận đã đọc, hiểu và đồng ý với toàn bộ nội dung Điều khoản sử dụng này. Nếu không đồng ý, vui lòng ngừng sử dụng dịch vụ.",
     ],
   },
   {
@@ -28,8 +28,8 @@ const SECTIONS = [
     title: "4. Cách thức hoạt động của dịch vụ hoàn tiền",
     body: [
       "Bạn chọn sàn thương mại điện tử, dán link sản phẩm muốn mua vào hệ thống (qua website hoặc bot Telegram) để nhận về một link hoàn tiền riêng.",
-      "Khi bạn hoàn tất mua hàng thông qua đúng link này, sàn liên kết ghi nhận một khoản hoa hồng affiliate cho MeowBack. Sau khi đơn hàng được sàn xác nhận không bị huỷ/hoàn trả, hệ thống chia lại phần lớn khoản hoa hồng này cho bạn dưới dạng tiền hoàn vào ví.",
-      "Tỷ lệ chia hoa hồng cụ thể do MeowBack quy định và có thể điều chỉnh theo từng thời kỳ, ngành hàng hoặc chương trình khuyến mãi, được công bố công khai trên hệ thống tại thời điểm bạn tạo link.",
+      "Khi bạn hoàn tất mua hàng thông qua đúng link này, sàn liên kết ghi nhận một khoản hoa hồng affiliate cho MeowBuy. Sau khi đơn hàng được sàn xác nhận không bị huỷ/hoàn trả, hệ thống chia lại phần lớn khoản hoa hồng này cho bạn dưới dạng tiền hoàn vào ví.",
+      "Tỷ lệ chia hoa hồng cụ thể do MeowBuy quy định và có thể điều chỉnh theo từng thời kỳ, ngành hàng hoặc chương trình khuyến mãi, được công bố công khai trên hệ thống tại thời điểm bạn tạo link.",
     ],
   },
   {
@@ -41,15 +41,15 @@ const SECTIONS = [
       "Xoá các sản phẩm tương tự đã có sẵn trong giỏ hàng trước khi bấm vào link hoàn tiền.",
       "Không bấm vào bất kỳ link nào khác (livestream, quảng cáo, link từ nguồn khác) trong quá trình mua hàng.",
       "Hoàn tất thanh toán trong cùng một phiên trình duyệt đã mở link hoàn tiền.",
-      "MeowBack không có khả năng can thiệp hoặc bảo đảm cho các đơn hàng không tuân thủ đúng quy trình trên, do việc ghi nhận hoa hồng phụ thuộc hoàn toàn vào hệ thống đối soát của sàn liên kết.",
+      "MeowBuy không có khả năng can thiệp hoặc bảo đảm cho các đơn hàng không tuân thủ đúng quy trình trên, do việc ghi nhận hoa hồng phụ thuộc hoàn toàn vào hệ thống đối soát của sàn liên kết.",
     ],
   },
   {
     title: "6. Thời gian duyệt và rút tiền",
     body: [
-      'Sau khi đặt hàng, đơn của bạn ở trạng thái "Chờ duyệt" trong thời gian sàn liên kết xác nhận đơn không bị huỷ hay hoàn trả (thường từ vài ngày đến vài tuần tuỳ chính sách của từng sàn). MeowBack không quyết định và không rút ngắn được thời gian đối soát này.',
+      'Sau khi đặt hàng, đơn của bạn ở trạng thái "Chờ duyệt" trong thời gian sàn liên kết xác nhận đơn không bị huỷ hay hoàn trả (thường từ vài ngày đến vài tuần tuỳ chính sách của từng sàn). MeowBuy không quyết định và không rút ngắn được thời gian đối soát này.',
       'Khi đơn được duyệt, số tiền hoàn chuyển sang trạng thái "Sẵn sàng rút". Bạn cần khai báo đầy đủ, chính xác thông tin tài khoản ngân hàng nhận tiền trước khi gửi yêu cầu rút.',
-      "Mức rút tối thiểu là 10.000đ mỗi lần yêu cầu. Yêu cầu rút tiền được xử lý và chuyển khoản thủ công bởi đội ngũ MeowBack, thời gian xử lý thông thường trong vòng vài ngày làm việc.",
+      "Mức rút tối thiểu là 10.000đ mỗi lần yêu cầu. Yêu cầu rút tiền được xử lý và chuyển khoản thủ công bởi đội ngũ MeowBuy, thời gian xử lý thông thường trong vòng vài ngày làm việc.",
     ],
   },
   {
@@ -65,34 +65,34 @@ const SECTIONS = [
     list: [
       "Sử dụng thông tin cá nhân không thuộc quyền sở hữu của mình để đăng ký hoặc rút tiền.",
       "Tạo nhiều tài khoản, sử dụng bot tự động hoặc các thủ đoạn gian lận khác để trục lợi hoa hồng.",
-      "Can thiệp, phá hoại hoặc cố gắng truy cập trái phép vào hệ thống, cơ sở dữ liệu của MeowBack.",
+      "Can thiệp, phá hoại hoặc cố gắng truy cập trái phép vào hệ thống, cơ sở dữ liệu của MeowBuy.",
       "Sử dụng dịch vụ cho bất kỳ mục đích trái pháp luật nào theo quy định của pháp luật Việt Nam.",
     ],
   },
   {
-    title: "9. Quyền và trách nhiệm của MeowBack",
+    title: "9. Quyền và trách nhiệm của MeowBuy",
     body: [
-      "MeowBack có quyền tạm ngừng, từ chối chi trả hoặc khoá tài khoản nếu phát hiện dấu hiệu gian lận, vi phạm điều khoản này, hoặc theo yêu cầu của sàn liên kết/cơ quan chức năng có thẩm quyền.",
-      "MeowBack có trách nhiệm chi trả đầy đủ, đúng hạn số tiền hoàn hợp lệ theo đúng chính sách đã công bố, và bảo mật thông tin cá nhân của khách hàng theo Chính sách bảo mật.",
+      "MeowBuy có quyền tạm ngừng, từ chối chi trả hoặc khoá tài khoản nếu phát hiện dấu hiệu gian lận, vi phạm điều khoản này, hoặc theo yêu cầu của sàn liên kết/cơ quan chức năng có thẩm quyền.",
+      "MeowBuy có trách nhiệm chi trả đầy đủ, đúng hạn số tiền hoàn hợp lệ theo đúng chính sách đã công bố, và bảo mật thông tin cá nhân của khách hàng theo Chính sách bảo mật.",
     ],
   },
   {
     title: "10. Giới hạn trách nhiệm",
     body: [
-      "MeowBack đóng vai trò trung gian kết nối và không kiểm soát chính sách hoa hồng, thời gian đối soát, hay quyết định phê duyệt/từ chối đơn hàng của các sàn liên kết.",
-      "MeowBack không chịu trách nhiệm với các tổn thất phát sinh từ việc khách hàng không tuân thủ đúng hướng dẫn sử dụng link hoàn tiền, cung cấp sai thông tin tài khoản ngân hàng, hoặc do sự cố kỹ thuật ngoài ý muốn từ bên thứ ba.",
+      "MeowBuy đóng vai trò trung gian kết nối và không kiểm soát chính sách hoa hồng, thời gian đối soát, hay quyết định phê duyệt/từ chối đơn hàng của các sàn liên kết.",
+      "MeowBuy không chịu trách nhiệm với các tổn thất phát sinh từ việc khách hàng không tuân thủ đúng hướng dẫn sử dụng link hoàn tiền, cung cấp sai thông tin tài khoản ngân hàng, hoặc do sự cố kỹ thuật ngoài ý muốn từ bên thứ ba.",
     ],
   },
   {
     title: "11. Thay đổi điều khoản",
     body: [
-      "MeowBack có thể cập nhật, sửa đổi Điều khoản sử dụng này theo từng thời kỳ để phù hợp với thực tế vận hành và quy định pháp luật. Phiên bản mới nhất luôn được đăng tải tại đây.",
+      "MeowBuy có thể cập nhật, sửa đổi Điều khoản sử dụng này theo từng thời kỳ để phù hợp với thực tế vận hành và quy định pháp luật. Phiên bản mới nhất luôn được đăng tải tại đây.",
     ],
   },
   {
     title: "12. Liên hệ",
     body: [
-      "Nếu có bất kỳ thắc mắc nào về Điều khoản sử dụng, vui lòng liên hệ đội ngũ MeowBack qua các kênh hỗ trợ trực tuyến.",
+      "Nếu có bất kỳ thắc mắc nào về Điều khoản sử dụng, vui lòng liên hệ đội ngũ MeowBuy qua các kênh hỗ trợ trực tuyến.",
     ],
   },
 ];
@@ -102,7 +102,7 @@ export default function CustomerTermsPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Điều khoản sử dụng"
-        subtitle="Quy định sử dụng dịch vụ và chính sách hoàn tiền tại MeowBack"
+        subtitle="Quy định sử dụng dịch vụ và chính sách hoàn tiền tại MeowBuy"
       />
 
       <div className="rounded-3xl border border-primary-100 bg-white p-5 sm:p-8 shadow-sm flex flex-col gap-6">

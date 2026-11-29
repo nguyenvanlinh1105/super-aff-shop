@@ -34,7 +34,7 @@ export async function GET(req: NextRequest) {
     config,
     adminLinh,
     botInfo: {
-      botName: botAccount?.botName ?? "MeowBack Bot",
+      botName: botAccount?.botName ?? "MeowBuy Bot",
       botUsername: botAccount?.botUsername ?? "meoback_hoantien_bot",
       status: botAccount?.status ?? "inactive",
     },

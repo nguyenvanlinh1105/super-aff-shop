@@ -14,7 +14,7 @@ export function HeroGallerySlider({ customerRate = 80 }: { customerRate?: number
     },
     {
       num: "2",
-      title: "Dán vào MeowBack",
+      title: "Dán vào MeowBuy",
       desc: "Nhận link mua hàng hoàn tiền tự động trong 1 giây.",
       icon: ShoppingBag,
       color: "bg-pink-100 text-pink-700",
@@ -42,7 +42,7 @@ export function HeroGallerySlider({ customerRate = 80 }: { customerRate?: number
             <source media="(max-width: 639px)" srcSet="/meowback_clean_mobile.jpg" />
             <img
               src="/meowback_clean_desktop.jpg"
-              alt={`MeowBack Mèo Thần Tài Hoàn Tiền ${customerRate}%`}
+              alt={`MeowBuy Mèo Thần Tài Hoàn Tiền ${customerRate}%`}
               className="w-full h-full object-cover object-center transform hover:scale-105 transition-transform duration-700"
               loading="eager"
             />

@@ -85,7 +85,7 @@ export function FloatingQuickAccess({
   useEffect(() => {
     if (typeof window !== "undefined" && window.innerWidth < 768) {
       try {
-        const saved = sessionStorage.getItem("meowback-support-pos");
+        const saved = sessionStorage.getItem("meowbuy-support-pos");
         if (saved) {
           const parsed = JSON.parse(saved);
           if (typeof parsed.x === "number" && typeof parsed.y === "number") {
@@ -169,7 +169,7 @@ export function FloatingQuickAccess({
       setMobilePos(snappedPos);
 
       try {
-        sessionStorage.setItem("meowback-support-pos", JSON.stringify(snappedPos));
+        sessionStorage.setItem("meowbuy-support-pos", JSON.stringify(snappedPos));
       } catch {}
 
       // Tắt transition sau khi animation kết thúc
@@ -205,14 +205,14 @@ export function FloatingQuickAccess({
     };
     const handleNotif = () => setCount((prev) => prev + 1);
 
-    window.addEventListener("meowback-unread-count" as any, handleSet);
-    window.addEventListener("meowback-unread-delta" as any, handleDelta);
-    window.addEventListener("meowback-notification" as any, handleNotif);
+    window.addEventListener("meowbuy-unread-count" as any, handleSet);
+    window.addEventListener("meowbuy-unread-delta" as any, handleDelta);
+    window.addEventListener("meowbuy-notification" as any, handleNotif);
 
     return () => {
-      window.removeEventListener("meowback-unread-count" as any, handleSet);
-      window.removeEventListener("meowback-unread-delta" as any, handleDelta);
-      window.removeEventListener("meowback-notification" as any, handleNotif);
+      window.removeEventListener("meowbuy-unread-count" as any, handleSet);
+      window.removeEventListener("meowbuy-unread-delta" as any, handleDelta);
+      window.removeEventListener("meowbuy-notification" as any, handleNotif);
     };
   }, []);
 
@@ -401,7 +401,7 @@ export function FloatingQuickAccess({
             onPointerUp={handlePointerUp}
             onPointerCancel={handlePointerUp}
             style={{ touchAction: "none" }}
-            title={isOpen ? "Đóng menu hỗ trợ" : "Liên hệ hỗ trợ MeowBack (Kéo thả để di chuyển)"}
+            title={isOpen ? "Đóng menu hỗ trợ" : "Liên hệ hỗ trợ MeowBuy (Kéo thả để di chuyển)"}
             className={`flex h-12 w-12 sm:h-14 sm:w-14 items-center justify-center rounded-full shadow-cute border border-primary-200/80 transition-transform ${
               isDragging
                 ? "scale-110 shadow-cute-lg ring-4 ring-primary-300/60"

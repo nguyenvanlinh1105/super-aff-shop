@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Home, TicketPercent, Store, ShoppingBag, Info, LogOut } from "lucide-react";
-import { LogoMeowBack } from "@/components/icons/CatRibbonIcons";
+import { LogoMeowBuy } from "@/components/icons/CatRibbonIcons";
 
 export function CustomerTopNav({ userName }: { userName: string }) {
   const pathname = usePathname();
@@ -22,7 +22,7 @@ export function CustomerTopNav({ userName }: { userName: string }) {
         
         {/* Brand Logo */}
         <Link href="/app" className="hover:scale-[1.02] transition-transform">
-          <LogoMeowBack />
+          <LogoMeowBuy />
         </Link>
 
         {/* Navigation */}

@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck, Lock, KeyRound, Sparkles } from "lucide-react";
 import { ResetPasswordForm } from "./ResetPasswordForm";
-import { LogoMeowBack } from "@/components/icons/CatRibbonIcons";
+import { LogoMeowBuy } from "@/components/icons/CatRibbonIcons";
 import { BloomAndFireworkEffect } from "@/components/ui/BloomAndFireworkEffect";
 import { FloatingElement } from "@/components/ui/FloatingElement";
 
 export const metadata: Metadata = {
-  title: "Đặt lại mật khẩu — MeowBack",
-  description: "Tạo mật khẩu mới an toàn cho tài khoản MeowBack của bạn.",
+  title: "Đặt lại mật khẩu — MeowBuy",
+  description: "Tạo mật khẩu mới an toàn cho tài khoản MeowBuy của bạn.",
   robots: { index: false, follow: false },
 };
 
@@ -63,7 +63,7 @@ export default function ResetPasswordPage({
         <div className="mb-6 text-center">
           <FloatingElement duration={4} yOffset={6}>
             <Link href="/" className="inline-block mb-3 transition-transform hover:scale-105 active:scale-95">
-              <LogoMeowBack />
+              <LogoMeowBuy />
             </Link>
           </FloatingElement>
 

@@ -43,7 +43,7 @@ export async function POST(_request: Request) {
     // Send OTP via email
     const emailResult = await sendMail({
       to: customer.user.email,
-      subject: "Mã xác nhận đặt lại PIN rút tiền — MeowBack",
+      subject: "Mã xác nhận đặt lại PIN rút tiền — MeowBuy",
       html: buildPinResetEmail({ fullName: customer.fullName, otp }),
     });
 

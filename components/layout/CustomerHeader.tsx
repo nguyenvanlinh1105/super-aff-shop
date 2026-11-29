@@ -23,7 +23,7 @@ import {
   Sparkles,
   ArrowRight,
 } from "lucide-react";
-import { LogoMeowBack, IconBow } from "@/components/icons/CatRibbonIcons";
+import { LogoMeowBuy, IconBow } from "@/components/icons/CatRibbonIcons";
 import { cn } from "@/lib/utils";
 
 export type NavItem = {
@@ -94,7 +94,7 @@ export function CustomerHeader({
   const handleDismissTooltip = () => {
     setShowTooltip(false);
     if (typeof window !== "undefined") {
-      sessionStorage.setItem("meowback_bell_tooltip_dismissed_count", String(count));
+      sessionStorage.setItem("meowbuy_bell_tooltip_dismissed_count", String(count));
     }
   };
 
@@ -108,7 +108,7 @@ export function CustomerHeader({
     if (count > 0 && !pathname?.startsWith("/app/notifications")) {
       const dismissed =
         typeof window !== "undefined"
-          ? sessionStorage.getItem("meowback_bell_tooltip_dismissed_count")
+          ? sessionStorage.getItem("meowbuy_bell_tooltip_dismissed_count")
           : null;
       if (dismissed !== String(count)) {
         const timer = setTimeout(() => {
@@ -122,7 +122,7 @@ export function CustomerHeader({
     } else {
       setShowTooltip(false);
       if (pathname?.startsWith("/app/notifications") && typeof window !== "undefined") {
-        sessionStorage.setItem("meowback_bell_tooltip_dismissed_count", String(count));
+        sessionStorage.setItem("meowbuy_bell_tooltip_dismissed_count", String(count));
       }
     }
   }, [count, pathname]);
@@ -157,14 +157,14 @@ export function CustomerHeader({
       setCount((prev) => prev + 1);
     };
 
-    window.addEventListener("meowback-unread-count" as any, handleSetCount);
-    window.addEventListener("meowback-unread-delta" as any, handleDelta);
-    window.addEventListener("meowback-notification" as any, handleNewNotification);
+    window.addEventListener("meowbuy-unread-count" as any, handleSetCount);
+    window.addEventListener("meowbuy-unread-delta" as any, handleDelta);
+    window.addEventListener("meowbuy-notification" as any, handleNewNotification);
 
     return () => {
-      window.removeEventListener("meowback-unread-count" as any, handleSetCount);
-      window.removeEventListener("meowback-unread-delta" as any, handleDelta);
-      window.removeEventListener("meowback-notification" as any, handleNewNotification);
+      window.removeEventListener("meowbuy-unread-count" as any, handleSetCount);
+      window.removeEventListener("meowbuy-unread-delta" as any, handleDelta);
+      window.removeEventListener("meowbuy-notification" as any, handleNewNotification);
     };
   }, []);
 
@@ -231,15 +231,15 @@ export function CustomerHeader({
       {/* ═══════════════════════════════════════════════════════════
           TOP HEADER
           - Tối đa 960px và căn giữa trên PC
-          - Hàng 1: Logo MeowBack | Chuông thông báo + Hamburger Menu
+          - Hàng 1: Logo MeowBuy | Chuông thông báo + Hamburger Menu
           - Hàng 2: 4 mục chính (Trang chủ, Tạo link hoàn tiền, Đơn hàng, Ví tiền)
          ═══════════════════════════════════════════════════════════ */}
       <header className="sticky top-0 z-40 w-full bg-white/95 backdrop-blur-md border-b border-primary-100/70 shadow-xs">
         <div className="w-full max-w-[960px] mx-auto px-4 sm:px-6 pt-3 pb-3 md:pb-2 flex flex-col md:gap-2.5">
           {/* Hàng 1: Logo + Thông báo + Hamburger */}
           <div className="flex items-center justify-between">
-            <Link href="/app" title="MeowBack - Trang chủ" className="shrink-0">
-              <LogoMeowBack />
+            <Link href="/app" title="MeowBuy - Trang chủ" className="shrink-0">
+              <LogoMeowBuy />
             </Link>
 
             <div className="flex items-center gap-3 sm:gap-4 relative">
@@ -309,7 +309,7 @@ export function CustomerHeader({
                         <div className="w-full h-full rounded-[14px] bg-white p-1 flex items-center justify-center overflow-hidden">
                           <img
                             src="/meow-back-mascot.png"
-                            alt="MeowBack Mascot"
+                            alt="MeowBuy Mascot"
                             className="w-full h-full object-contain"
                           />
                         </div>
@@ -402,7 +402,7 @@ export function CustomerHeader({
         {/* Header Drawer: Chiều cao nhỏ gọn hơn */}
         <div className="px-4 py-2.5 sm:py-3 border-b border-primary-100/60 flex items-center justify-between bg-gradient-to-b from-primary-50/50 to-transparent shrink-0">
           <Link href="/app" onClick={() => setIsOpen(false)} title="Trang chủ">
-            <LogoMeowBack className="h-8 text-primary-500" />
+            <LogoMeowBuy className="h-8 text-primary-500" />
           </Link>
           <button
             type="button"
@@ -505,7 +505,7 @@ export function CustomerHeader({
             </div>
 
             <p className="mt-2.5 px-3 text-[11px] font-medium text-neutral-400">
-              © {new Date().getFullYear()} MeowBack
+              © {new Date().getFullYear()} MeowBuy
             </p>
           </div>
         </div>

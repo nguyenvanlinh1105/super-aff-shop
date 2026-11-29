@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, X } from "lucide-react";
 
-const PENDING_LINK_STORAGE_KEY = "meowback_pending_link";
+const PENDING_LINK_STORAGE_KEY = "meowbuy_pending_link";
 
 export function PendingLinkClaimer() {
   const router = useRouter();

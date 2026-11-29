@@ -1,6 +1,6 @@
 "use client";
 
-export const SEEN_NOTIFICATIONS_STORAGE_KEY = "meowback_seen_notification_ids";
+export const SEEN_NOTIFICATIONS_STORAGE_KEY = "meowbuy_seen_notification_ids";
 
 /**
  * Lấy danh sách Set các ID thông báo mà người dùng đã xem/đã click/đã tắt popup.
@@ -40,7 +40,7 @@ export function markNotificationIdsAsSeen(ids: string | string[]) {
       localStorage.setItem(SEEN_NOTIFICATIONS_STORAGE_KEY, JSON.stringify(trimmed));
       // Dispatch sự kiện thông báo để đồng bộ giữa các component / tab
       window.dispatchEvent(
-        new CustomEvent("meowback-seen-notifications-updated", { detail: trimmed })
+        new CustomEvent("meowbuy-seen-notifications-updated", { detail: trimmed })
       );
     }
   } catch {}

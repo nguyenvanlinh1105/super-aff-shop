@@ -4,14 +4,14 @@ import { LoginForm } from "./LoginForm";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { ArrowLeft } from "lucide-react";
-import { LogoMeowBack } from "@/components/icons/CatRibbonIcons";
+import { LogoMeowBuy } from "@/components/icons/CatRibbonIcons";
 import { BloomAndFireworkEffect } from "@/components/ui/BloomAndFireworkEffect";
 import { FloatingElement } from "@/components/ui/FloatingElement";
 
 export const metadata: Metadata = {
-  title: "Đăng Nhập — MeowBack Nơ Mèo Hoàn Tiền",
+  title: "Đăng Nhập — MeowBuy Mua Sắm Hoàn Tiền",
   description:
-    "Đăng nhập vào MeowBack để quản lý ví hoàn tiền, đơn hàng và rút tiền dễ dàng.",
+    "Đăng nhập vào MeowBuy để quản lý ví hoàn tiền, đơn hàng và rút tiền dễ dàng.",
   alternates: { canonical: "/login" },
 };
 
@@ -71,14 +71,14 @@ export default async function LoginPage({
         <div className="mb-7 text-center">
           <FloatingElement duration={4} yOffset={6}>
             <Link href="/" className="inline-block mb-3 transition-transform hover:scale-105">
-              <LogoMeowBack />
+              <LogoMeowBuy />
             </Link>
           </FloatingElement>
           <h1 className="text-[26px] sm:text-[28px] font-black text-neutral-900 tracking-tight leading-snug">
             Đăng nhập tài khoản
           </h1>
           <p className="text-xs sm:text-[13px] text-neutral-500 font-medium mt-1">
-            Bảo vệ ví tiền hoàn & nhận hoa hồng mua sắm cùng MeowBack 🌸
+            Bảo vệ ví tiền hoàn & nhận hoa hồng mua sắm cùng MeowBuy 🌸
           </p>
         </div>
 

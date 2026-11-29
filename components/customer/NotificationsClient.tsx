@@ -105,7 +105,7 @@ const TYPE_CONFIG: Record<
     lightBg: "bg-amber-50",
   },
   broadcast: {
-    label: "Tin MeowBack",
+    label: "Tin MeowBuy",
     icon: Megaphone,
     bgUnread: "bg-purple-50/50",
     borderUnread: "border-purple-200/90 hover:border-purple-300",
@@ -137,7 +137,7 @@ const CATEGORIES = [
   { id: "order_approved", label: "Hoàn tiền", icon: ShoppingBag },
   { id: "payment_paid", label: "Thanh toán", icon: Wallet },
   { id: "referral_bonus", label: "Hoa hồng", icon: Gift },
-  { id: "broadcast", label: "Tin MeowBack", icon: Megaphone },
+  { id: "broadcast", label: "Tin MeowBuy", icon: Megaphone },
   { id: "system", label: "Hệ thống", icon: ShieldCheck },
 ];
 
@@ -341,7 +341,7 @@ function NotificationDetailModal({
             <div className="h-14 w-14 rounded-full overflow-hidden shadow-lg ring-2 ring-white/50 bg-white/20 shrink-0">
               <img
                 src="/meow-back-mascot.png"
-                alt="MeowBack"
+                alt="MeowBuy"
                 className="h-full w-full object-cover rounded-full"
               />
             </div>
@@ -390,7 +390,7 @@ function NotificationDetailModal({
           {/* Thời gian nhận */}
           <div className="mt-3 flex items-center gap-1.5 text-[11px] font-semibold text-neutral-400">
             <Sparkles size={11} className="text-primary-400" />
-            <span>Thông báo từ MeowBack • {formatNotificationTime(notification.createdAt)}</span>
+            <span>Thông báo từ MeowBuy • {formatNotificationTime(notification.createdAt)}</span>
           </div>
         </div>
 

@@ -4,23 +4,23 @@ import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { RegisterForm } from "./RegisterForm";
 import { ArrowLeft } from "lucide-react";
-import { LogoMeowBack } from "@/components/icons/CatRibbonIcons";
+import { LogoMeowBuy } from "@/components/icons/CatRibbonIcons";
 import { BloomAndFireworkEffect } from "@/components/ui/BloomAndFireworkEffect";
 import { FloatingElement } from "@/components/ui/FloatingElement";
 
 export const metadata: Metadata = {
-  title: "Đăng Ký Tài Khoản — MeowBack Nơ Mèo Hoàn Tiền",
+  title: "Đăng Ký Tài Khoản — MeowBuy Mua Sắm Hoàn Tiền",
   description:
-    "Tạo tài khoản MeowBack miễn phí để bắt đầu nhận hoàn tiền tự động khi mua sắm trên Shopee, Lazada, TikTok Shop.",
+    "Tạo tài khoản MeowBuy miễn phí để bắt đầu nhận hoàn tiền tự động khi mua sắm trên Shopee, Lazada, TikTok Shop.",
   alternates: { canonical: "/register" },
   openGraph: {
-    title: "Đăng Ký Tài Khoản — MeowBack",
+    title: "Đăng Ký Tài Khoản — MeowBuy",
     description:
-      "Tạo tài khoản MeowBack miễn phí để bắt đầu nhận hoàn tiền tự động khi mua sắm trên Shopee, Lazada, TikTok Shop.",
+      "Tạo tài khoản MeowBuy miễn phí để bắt đầu nhận hoàn tiền tự động khi mua sắm trên Shopee, Lazada, TikTok Shop.",
     type: "website",
     locale: "vi_VN",
     url: "/register",
-    siteName: "MeowBack",
+    siteName: "MeowBuy",
   },
 };
 
@@ -49,14 +49,14 @@ export default async function RegisterPage() {
         <div className="mb-7 text-center">
           <FloatingElement duration={4} yOffset={6}>
             <Link href="/" className="inline-block mb-3 transition-transform hover:scale-105">
-              <LogoMeowBack />
+              <LogoMeowBuy />
             </Link>
           </FloatingElement>
           <h1 className="text-[26px] sm:text-[28px] font-black text-neutral-900 tracking-tight leading-snug">
             Tạo tài khoản mới
           </h1>
           <p className="text-xs sm:text-[13px] text-neutral-500 font-medium mt-1">
-            Gia nhập cộng đồng săn deal & hoàn tiền MeowBack ngay hôm nay 🌸
+            Gia nhập cộng đồng săn deal & hoàn tiền MeowBuy ngay hôm nay 🌸
           </p>
         </div>
 

@@ -1,4 +1,4 @@
-name: CI/CD Pipeline - Deploy MeowBack to VPS
+name: CI/CD Pipeline - Deploy MeowBuy to VPS
 
 on:
   push:
@@ -25,7 +25,7 @@ jobs:
           port: 22
           script: |
             set -e
-            echo "🚀 [CI/CD] Bắt đầu quá trình cập nhật MeowBack..."
+            echo "🚀 [CI/CD] Bắt đầu quá trình cập nhật MeowBuy..."
             cd /var/www/meowback
 
             # 1. Kéo mã nguồn mới nhất từ nhánh master (dùng SSH Deploy Key cho Private Repo)
@@ -50,7 +50,7 @@ jobs:
             docker compose exec -T app node -e "
               const https = require('https');
               const token = process.env.TELEGRAM_BOT_TOKEN;
-              const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://meowback.shop').replace(/\/+$/, '');
+              const appUrl = (process.env.NEXT_PUBLIC_APP_URL || 'https://meowbuy.site').replace(/\/+$/, '');
               const secret = process.env.TELEGRAM_WEBHOOK_SECRET;
               if (!token) {
                 console.log('Skipping Telegram sync: No TELEGRAM_BOT_TOKEN');
@@ -79,4 +79,4 @@ jobs:
             echo "🧹 [5/5] Dọn dẹp Docker images rác..."
             docker image prune -f
 
-            echo "✅ [CI/CD] Triển khai thành công lên https://meowback.shop!"
+            echo "✅ [CI/CD] Triển khai thành công lên https://meowbuy.site!"

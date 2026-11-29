@@ -9,7 +9,7 @@ import {
 } from "@/lib/pushClient";
 import { useToast } from "@/components/ui/Toast";
 
-const BANNER_DISMISS_KEY = "meowback_push_banner_dismissed_at";
+const BANNER_DISMISS_KEY = "meowbuy_push_banner_dismissed_at";
 const DISMISS_DAYS = 7;
 
 interface PushNotificationPromptProps {
@@ -104,17 +104,17 @@ export function PushNotificationPrompt({
       if ("serviceWorker" in navigator) {
         const reg = await navigator.serviceWorker.ready;
         if (reg && "showNotification" in reg) {
-          await reg.showNotification("MeowBack", {
+          await reg.showNotification("MeowBuy", {
             body: "Thông báo thử nghiệm hoạt động tốt trên thiết bị của bạn!",
             icon: "/favicon-96x96.png",
             badge: "/icon-192.png",
-            tag: "meowback-test-" + Date.now(),
+            tag: "meowbuy-test-" + Date.now(),
           });
           toast.success("Đã gửi thông báo thử nghiệm!");
           return;
         }
       }
-      new Notification("MeowBack", {
+      new Notification("MeowBuy", {
         body: "Thông báo thử nghiệm hoạt động tốt trên thiết bị của bạn!",
         icon: "/favicon-96x96.png",
       });

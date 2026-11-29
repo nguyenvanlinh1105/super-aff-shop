@@ -7,7 +7,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import confetti from "canvas-confetti";
 import { ShopeeIcon, LazadaIcon, TiktokIcon } from "@/components/icons/PlatformIcons";
 
-export const PENDING_LINK_STORAGE_KEY = "meowback_pending_link";
+export const PENDING_LINK_STORAGE_KEY = "meowbuy_pending_link";
 
 type PreviewResult = {
   platformCode: string;

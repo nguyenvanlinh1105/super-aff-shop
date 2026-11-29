@@ -46,7 +46,7 @@ export async function POST(request: Request) {
     if (customer?.user?.email) {
       void sendMail({
         to: customer.user.email,
-        subject: "Mã PIN rút tiền đã được thay đổi — MeowBack",
+        subject: "Mã PIN rút tiền đã được thay đổi — MeowBuy",
         html: buildPinChangedEmail({ fullName: customer.fullName }),
       });
     }

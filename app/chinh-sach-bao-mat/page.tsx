@@ -4,18 +4,18 @@ import { MarketingFooter } from "@/components/marketing/MarketingFooter";
 import { safeJsonLdString } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
-  title: "Chính Sách Bảo Mật — MeowBack",
+  title: "Chính Sách Bảo Mật — MeowBuy",
   description:
-    "Chính sách bảo mật thông tin cá nhân của người dùng MeowBack: dữ liệu thu thập, mục đích sử dụng, cookie, chia sẻ bên thứ ba và quyền của bạn.",
+    "Chính sách bảo mật thông tin cá nhân của người dùng MeowBuy: dữ liệu thu thập, mục đích sử dụng, cookie, chia sẻ bên thứ ba và quyền của bạn.",
   alternates: { canonical: "/chinh-sach-bao-mat" },
   openGraph: {
-    title: "Chính Sách Bảo Mật — MeowBack",
+    title: "Chính Sách Bảo Mật — MeowBuy",
     description:
-      "Chính sách bảo mật thông tin cá nhân của người dùng MeowBack: dữ liệu thu thập, mục đích sử dụng, cookie, chia sẻ bên thứ ba và quyền của bạn.",
+      "Chính sách bảo mật thông tin cá nhân của người dùng MeowBuy: dữ liệu thu thập, mục đích sử dụng, cookie, chia sẻ bên thứ ba và quyền của bạn.",
     type: "website",
     locale: "vi_VN",
     url: "/chinh-sach-bao-mat",
-    siteName: "MeowBack",
+    siteName: "MeowBuy",
   },
 };
 
@@ -27,13 +27,13 @@ const breadcrumbJsonLd = {
       "@type": "ListItem",
       position: 1,
       name: "Trang chủ",
-      item: "https://meowback.shop/",
+      item: "https://meowbuy.site/",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "Chính sách bảo mật",
-      item: "https://meowback.shop/chinh-sach-bao-mat",
+      item: "https://meowbuy.site/chinh-sach-bao-mat",
     },
   ],
 };
@@ -42,7 +42,7 @@ const SECTIONS = [
   {
     title: "1. Phạm vi áp dụng",
     body: [
-      "Chính sách bảo mật này áp dụng cho toàn bộ thông tin cá nhân mà MeowBack thu thập khi bạn sử dụng website meowback.shop và bot Telegram chính thức của MeowBack. Bằng việc sử dụng dịch vụ, bạn đồng ý với cách thức thu thập và xử lý dữ liệu được mô tả dưới đây.",
+      "Chính sách bảo mật này áp dụng cho toàn bộ thông tin cá nhân mà MeowBuy thu thập khi bạn sử dụng website meowbuy.site và bot Telegram chính thức của MeowBuy. Bằng việc sử dụng dịch vụ, bạn đồng ý với cách thức thu thập và xử lý dữ liệu được mô tả dưới đây.",
     ],
   },
   {
@@ -70,14 +70,14 @@ const SECTIONS = [
   {
     title: "4. Cookie và công nghệ theo dõi",
     body: [
-      "MeowBack sử dụng cookie thiết yếu để duy trì phiên đăng nhập của bạn một cách an toàn (mã hoá, chỉ truyền qua kết nối HTTPS). Chúng tôi không sử dụng cookie quảng cáo của bên thứ ba.",
-      "Khi bạn truy cập hệ thống từ một link mời (dạng meowback.shop/register?ref=...), một cookie ref_code được lưu trong 30 ngày để ghi nhận đúng người đã giới thiệu bạn nếu bạn đăng ký tài khoản trong khoảng thời gian đó.",
+      "MeowBuy sử dụng cookie thiết yếu để duy trì phiên đăng nhập của bạn một cách an toàn (mã hoá, chỉ truyền qua kết nối HTTPS). Chúng tôi không sử dụng cookie quảng cáo của bên thứ ba.",
+      "Khi bạn truy cập hệ thống từ một link mời (dạng meowbuy.site/register?ref=...), một cookie ref_code được lưu trong 30 ngày để ghi nhận đúng người đã giới thiệu bạn nếu bạn đăng ký tài khoản trong khoảng thời gian đó.",
     ],
   },
   {
     title: "5. Chia sẻ thông tin với bên thứ ba",
     body: [
-      "MeowBack không bán, cho thuê hoặc trao đổi thông tin cá nhân của bạn cho bất kỳ bên thứ ba nào vì mục đích thương mại. Thông tin chỉ được chia sẻ trong các trường hợp sau:",
+      "MeowBuy không bán, cho thuê hoặc trao đổi thông tin cá nhân của bạn cho bất kỳ bên thứ ba nào vì mục đích thương mại. Thông tin chỉ được chia sẻ trong các trường hợp sau:",
     ],
     list: [
       "Với ngân hàng bạn khai báo: chỉ số tài khoản/tên chủ tài khoản cần thiết để thực hiện chuyển khoản tiền hoàn.",
@@ -90,9 +90,9 @@ const SECTIONS = [
   {
     title: "6. Bảo mật thông tin",
     list: [
-      "Mật khẩu tài khoản được mã hoá một chiều (hashing), MeowBack và nhân viên vận hành không có khả năng xem được mật khẩu gốc của bạn.",
+      "Mật khẩu tài khoản được mã hoá một chiều (hashing), MeowBuy và nhân viên vận hành không có khả năng xem được mật khẩu gốc của bạn.",
       "Toàn bộ kết nối giữa trình duyệt/Telegram và hệ thống đều được mã hoá qua giao thức HTTPS.",
-      "Quyền truy cập vào dữ liệu khách hàng trong hệ thống quản trị được giới hạn cho đội ngũ vận hành MeowBack, phục vụ đúng mục đích nghiệp vụ.",
+      "Quyền truy cập vào dữ liệu khách hàng trong hệ thống quản trị được giới hạn cho đội ngũ vận hành MeowBuy, phục vụ đúng mục đích nghiệp vụ.",
     ],
   },
   {
@@ -112,7 +112,7 @@ const SECTIONS = [
   {
     title: "9. Đối tượng sử dụng dịch vụ",
     body: [
-      "Dịch vụ của MeowBack dành cho người dùng từ đủ 18 tuổi trở lên. Chúng tôi không chủ đích thu thập thông tin cá nhân của trẻ em dưới 18 tuổi.",
+      "Dịch vụ của MeowBuy dành cho người dùng từ đủ 18 tuổi trở lên. Chúng tôi không chủ đích thu thập thông tin cá nhân của trẻ em dưới 18 tuổi.",
     ],
   },
   {
@@ -124,7 +124,7 @@ const SECTIONS = [
   {
     title: "11. Liên hệ",
     body: [
-      "Nếu bạn có bất kỳ câu hỏi nào về cách MeowBack thu thập, sử dụng hoặc bảo vệ thông tin cá nhân, vui lòng liên hệ qua các kênh hỗ trợ chính thức tại chân trang website.",
+      "Nếu bạn có bất kỳ câu hỏi nào về cách MeowBuy thu thập, sử dụng hoặc bảo vệ thông tin cá nhân, vui lòng liên hệ qua các kênh hỗ trợ chính thức tại chân trang website.",
     ],
   },
 ];
@@ -145,7 +145,7 @@ export default function PrivacyPolicyPage() {
               Chính Sách <span className="text-primary">Bảo Mật</span>
             </h1>
             <p className="text-[16px] text-mute max-w-xl mx-auto leading-relaxed">
-              Cập nhật lần cuối: tháng 7/2026. MeowBack cam kết bảo vệ thông tin
+              Cập nhật lần cuối: tháng 7/2026. MeowBuy cam kết bảo vệ thông tin
               cá nhân của bạn.
             </p>
           </div>

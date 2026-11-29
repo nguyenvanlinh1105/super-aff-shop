@@ -10,18 +10,18 @@ import { safeJsonLdString } from "@/lib/jsonLd";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Cửa Hàng Hoàn Tiền Đến 80% — Shopee & TikTok Shop | MeowBack",
+  title: "Cửa Hàng Hoàn Tiền Đến 80% — Shopee & TikTok Shop | MeowBuy",
   description:
-    "Danh sách sàn thương mại điện tử hỗ trợ hoàn tiền đến 80% hoa hồng tại MeowBack: Shopee, TikTok Shop, Lazada. Mua sắm thông minh, nhận hoàn tiền tự động.",
+    "Danh sách sàn thương mại điện tử hỗ trợ hoàn tiền đến 80% hoa hồng tại MeowBuy: Shopee, TikTok Shop, Lazada. Mua sắm thông minh, nhận hoàn tiền tự động.",
   alternates: { canonical: "/cua-hang" },
   openGraph: {
-    title: "Cửa Hàng Hoàn Tiền Đến 80% — Shopee & TikTok Shop | MeowBack",
+    title: "Cửa Hàng Hoàn Tiền Đến 80% — Shopee & TikTok Shop | MeowBuy",
     description:
-      "Danh sách sàn thương mại điện tử hỗ trợ hoàn tiền đến 80% hoa hồng tại MeowBack: Shopee, TikTok Shop, Lazada. Mua sắm thông minh, nhận hoàn tiền tự động.",
+      "Danh sách sàn thương mại điện tử hỗ trợ hoàn tiền đến 80% hoa hồng tại MeowBuy: Shopee, TikTok Shop, Lazada. Mua sắm thông minh, nhận hoàn tiền tự động.",
     type: "website",
     locale: "vi_VN",
     url: "/cua-hang",
-    siteName: "MeowBack",
+    siteName: "MeowBuy",
   },
 };
 
@@ -29,8 +29,8 @@ const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Trang chủ", item: "https://meowback.shop/" },
-    { "@type": "ListItem", position: 2, name: "Cửa Hàng", item: "https://meowback.shop/cua-hang" },
+    { "@type": "ListItem", position: 1, name: "Trang chủ", item: "https://meowbuy.site/" },
+    { "@type": "ListItem", position: 2, name: "Cửa Hàng", item: "https://meowbuy.site/cua-hang" },
   ],
 };
 

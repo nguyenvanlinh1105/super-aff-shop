@@ -11,18 +11,18 @@ import { safeJsonLdString } from "@/lib/jsonLd";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Săn Deal & Nhận Hoàn Tiền Đến 80% Shopee, TikTok Shop | MeowBack",
+  title: "Săn Deal & Nhận Hoàn Tiền Đến 80% Shopee, TikTok Shop | MeowBuy",
   description:
-    "Cập nhật mã giảm giá, deal sập sàn Shopee và TikTok Shop kết hợp hoàn tiền đến 80% hoa hồng. Mua sắm tiết kiệm tối đa cùng MeowBack.",
+    "Cập nhật mã giảm giá, deal sập sàn Shopee và TikTok Shop kết hợp hoàn tiền đến 80% hoa hồng. Mua sắm tiết kiệm tối đa cùng MeowBuy.",
   alternates: { canonical: "/uu-dai" },
   openGraph: {
-    title: "Săn Deal & Nhận Hoàn Tiền Đến 80% Shopee, TikTok Shop | MeowBack",
+    title: "Săn Deal & Nhận Hoàn Tiền Đến 80% Shopee, TikTok Shop | MeowBuy",
     description:
-      "Cập nhật mã giảm giá, deal sập sàn Shopee và TikTok Shop kết hợp hoàn tiền đến 80% hoa hồng. Mua sắm tiết kiệm tối đa cùng MeowBack.",
+      "Cập nhật mã giảm giá, deal sập sàn Shopee và TikTok Shop kết hợp hoàn tiền đến 80% hoa hồng. Mua sắm tiết kiệm tối đa cùng MeowBuy.",
     type: "website",
     locale: "vi_VN",
     url: "/uu-dai",
-    siteName: "MeowBack",
+    siteName: "MeowBuy",
   },
 };
 
@@ -34,13 +34,13 @@ const breadcrumbJsonLd = {
       "@type": "ListItem",
       position: 1,
       name: "Trang chủ",
-      item: "https://meowback.shop/",
+      item: "https://meowbuy.site/",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "Ưu đãi",
-      item: "https://meowback.shop/uu-dai",
+      item: "https://meowbuy.site/uu-dai",
     },
   ],
 };
@@ -135,7 +135,7 @@ export default async function PublicDealsPage({
           itemListElement: formattedDeals.map((d, idx) => ({
             "@type": "ListItem",
             position: idx + 1,
-            url: d.shortUrl || "https://meowback.shop/uu-dai",
+            url: d.shortUrl || "https://meowbuy.site/uu-dai",
             name: d.title,
           })),
         }

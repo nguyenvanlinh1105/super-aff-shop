@@ -127,7 +127,7 @@ export function AppNotificationBanner() {
         // Đồng bộ số lượng tin chưa đọc vào biểu tượng chuông trên Header
         if (typeof data.unreadCount === "number" && typeof window !== "undefined") {
           window.dispatchEvent(
-            new CustomEvent("meowback-unread-count", { detail: data.unreadCount })
+            new CustomEvent("meowbuy-unread-count", { detail: data.unreadCount })
           );
         }
 
@@ -164,7 +164,7 @@ export function AppNotificationBanner() {
     const handleCheckTrigger = () => {
       void checkNewNotifications();
     };
-    window.addEventListener("meowback-check-notifications" as any, handleCheckTrigger);
+    window.addEventListener("meowbuy-check-notifications" as any, handleCheckTrigger);
 
     // Lắng nghe sự kiện tức thì khi có thông báo mới phát ra
     const handleLocalBroadcast = (e: CustomEvent<NotificationItem>) => {
@@ -173,16 +173,16 @@ export function AppNotificationBanner() {
         showBanner(e.detail, 1);
       }
     };
-    window.addEventListener("meowback-notification" as any, handleLocalBroadcast);
+    window.addEventListener("meowbuy-notification" as any, handleLocalBroadcast);
 
     // Lắng nghe thông điệp từ Service Worker (khi nhận được Web Push từ server)
     const handleSwMessage = (event: MessageEvent) => {
-      if (event.data && event.data.type === "MEOWBACK_PUSH_RECEIVED" && event.data.data) {
+      if (event.data && event.data.type === "MEOWBUY_PUSH_RECEIVED" && event.data.data) {
         const d = event.data.data;
         const item: NotificationItem = {
           id: d.id || `push-${Date.now()}`,
           type: d.type || "system",
-          title: d.title || "MeowBack 🎀",
+          title: d.title || "MeowBuy 🎀",
           message: d.body || d.message || "",
           link: d.url || null,
           isRead: false,
@@ -204,8 +204,8 @@ export function AppNotificationBanner() {
     return () => {
       isMounted = false;
       clearInterval(interval);
-      window.removeEventListener("meowback-check-notifications" as any, handleCheckTrigger);
-      window.removeEventListener("meowback-notification" as any, handleLocalBroadcast);
+      window.removeEventListener("meowbuy-check-notifications" as any, handleCheckTrigger);
+      window.removeEventListener("meowbuy-notification" as any, handleLocalBroadcast);
       if (typeof navigator !== "undefined" && "serviceWorker" in navigator) {
         navigator.serviceWorker.removeEventListener("message", handleSwMessage);
       }
@@ -240,7 +240,7 @@ export function AppNotificationBanner() {
           <div className="h-full w-full rounded-full overflow-hidden bg-gradient-to-br from-rose-400 via-pink-500 to-rose-500 p-[2px] shadow-md shadow-rose-500/20 border-2 border-white">
             <img
               src="/meow-back-mascot.png"
-              alt="MeowBack"
+              alt="MeowBuy"
               className="h-full w-full object-cover rounded-full"
             />
           </div>
@@ -253,7 +253,7 @@ export function AppNotificationBanner() {
         <div className="flex-1 min-w-0 pr-6">
           <div className="flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-rose-600 mb-0.5">
             <Sparkles size={11} className="text-rose-500 shrink-0" />
-            <span className="truncate">MeowBack Thông Báo</span>
+            <span className="truncate">MeowBuy Thông Báo</span>
             <span className="text-neutral-300 font-normal shrink-0">•</span>
             <span className="text-neutral-400 font-bold lowercase shrink-0">mới</span>
             {unseenTotalCount > 1 && (

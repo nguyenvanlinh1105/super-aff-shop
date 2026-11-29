@@ -346,7 +346,7 @@ export function CustomerWalletClient({
               <div>
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-primary-100/90 text-primary-700 text-[11px] font-bold mb-1.5 border border-primary-200/60 shadow-2xs">
                   <IconBow className="w-3.5 h-3.5 text-accent-bow" />
-                  <span>Ví điện tử MeowBack</span>
+                  <span>Ví điện tử MeowBuy</span>
                 </div>
                 <h1 className="text-xl sm:text-2xl lg:text-3xl font-black leading-tight text-neutral-900 tracking-tight">
                   Ví Tiền & Rút Thưởng 🎀
@@ -518,7 +518,7 @@ export function CustomerWalletClient({
                     <span>Đã gửi yêu cầu rút tiền 🎀</span>
                   </div>
                   <p className="text-[12px] text-amber-800 font-medium mt-1 leading-relaxed">
-                    Bạn đã yêu cầu rút <strong className="font-extrabold text-amber-950">{formatCurrency(pendingRequest.amount)}</strong>. MeowBack Admin sẽ duyệt và chuyển khoản sớm nhất!
+                    Bạn đã yêu cầu rút <strong className="font-extrabold text-amber-950">{formatCurrency(pendingRequest.amount)}</strong>. MeowBuy Admin sẽ duyệt và chuyển khoản sớm nhất!
                   </p>
                 </div>
               </div>
@@ -588,7 +588,7 @@ export function CustomerWalletClient({
                       <td colSpan={4} className="py-10 text-center">
                         <div className="flex flex-col items-center justify-center text-center px-4">
                           <div className="w-10 h-10 rounded-xl bg-neutral-100 p-1 border border-neutral-200/80 shadow-2xs flex items-center justify-center overflow-hidden shrink-0 mb-2">
-                            <img src="/logo-200.png" alt="MeowBack Mascot" className="w-full h-full object-contain rounded-lg" />
+                            <img src="/logo-200.png" alt="MeowBuy Mascot" className="w-full h-full object-contain rounded-lg" />
                           </div>
                           <span className="text-[13px] font-bold text-neutral-800">Ví chưa có giao dịch rút nào</span>
                           <p className="mt-1 text-[12px] text-neutral-500 max-w-xs font-medium">

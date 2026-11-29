@@ -8,7 +8,7 @@ const STEPS = [
     stepNum: "01",
     title: "1. Đăng ký tài khoản",
     description:
-      "Tạo tài khoản MeowBack miễn phí trong 30 giây, không đòi hỏi thẻ ngân hàng. Hệ thống tự động kích hoạt ví nhận hoàn tiền ngay lập tức.",
+      "Tạo tài khoản MeowBuy miễn phí trong 30 giây, không đòi hỏi thẻ ngân hàng. Hệ thống tự động kích hoạt ví nhận hoàn tiền ngay lập tức.",
     badge: "🔑 Miễn phí 100%",
     gradient: "from-primary-500 via-[#FF3B7B] to-primary-600",
     shadow: "shadow-primary-500/20",
@@ -20,7 +20,7 @@ const STEPS = [
     stepNum: "02",
     title: "2. Dán link sản phẩm",
     description:
-      "Copy link sản phẩm Shopee, Lazada hoặc TikTok Shop bạn muốn mua, dán vào MeowBack để nhận link hoàn tiền thông minh chỉ trong 1 giây.",
+      "Copy link sản phẩm Shopee, Lazada hoặc TikTok Shop bạn muốn mua, dán vào MeowBuy để nhận link hoàn tiền thông minh chỉ trong 1 giây.",
     badge: "🪄 Tự động 1 Giây",
     gradient: "from-sky-500 via-blue-500 to-indigo-600",
     shadow: "shadow-sky-500/20",
@@ -32,7 +32,7 @@ const STEPS = [
     stepNum: "03",
     title: "3. Mua sắm & Nhận tiền",
     description:
-      "Bấm vào link hoàn tiền để mua hàng — tiền hoàn tự động cộng thẳng vào ví MeowBack. Rút về ngân hàng từ 10.000đ.",
+      "Bấm vào link hoàn tiền để mua hàng — tiền hoàn tự động cộng thẳng vào ví MeowBuy. Rút về ngân hàng từ 10.000đ.",
     badge: "💰 Tích lũy về ví",
     gradient: "from-emerald-500 via-teal-500 to-green-600",
     shadow: "shadow-emerald-500/20",

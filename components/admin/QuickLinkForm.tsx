@@ -207,7 +207,7 @@ export function QuickLinkForm({
             <div className="flex flex-col items-center gap-4 py-8">
               <div className="relative">
                 <div className="w-20 h-20 rounded-3xl bg-white border border-rose-100 shadow-md flex items-center justify-center p-2">
-                  <img src="/meow-back-mascot.png" alt="MeowBack Mascot" className="w-full h-full object-contain" />
+                  <img src="/meow-back-mascot.png" alt="MeowBuy Mascot" className="w-full h-full object-contain" />
                 </div>
                 <div className="absolute -bottom-1 -right-1 w-7 h-7 rounded-full bg-emerald-500 text-white flex items-center justify-center text-xs shadow-xs animate-bounce">
                   ⚡

@@ -15,9 +15,9 @@ interface BotCommand {
 }
 
 const PRESET_COMMANDS = [
-  { command: "/khuyenmai", title: "Khuyến Mãi Hot", replyText: "🔥 CHƯƠNG TRÌNH KHUYẾN MÃI MEOWBACK 🔥\n\n- Hoàn tiền lên tới 80% mọi đơn Shopee & TikTok Shop\n- Giới thiệu bạn bè nhận 5% hoa hồng trọn đời\n- Truy cập ngay: {appUrl}/app/deals để săn voucher!" },
-  { command: "/event", title: "Sự Kiện Flash Day", replyText: "🎉 SỰ KIỆN X2 HOÀN TIỀN NGÀY ĐÔI 🎉\n\nChào {fullName}, duy nhất hôm nay khi chốt đơn qua MeowBack bạn sẽ nhận thêm X2 tiền hoàn về ví!\nLink mời của bạn: {inviteUrl}" },
-  { command: "/quydinh", title: "Quy Định Hoàn Tiền", replyText: "📜 QUY ĐỊNH HOÀN TIỀN MEOWBACK 📜\n\n1. Đơn hàng hoàn tiền được ghi nhận tự động sau khi đối soát thành công.\n2. Tiền khả dụng rút về ngân hàng từ 10.000đ.\n3. Hỗ trợ CSKH 24/7." },
+  { command: "/khuyenmai", title: "Khuyến Mãi Hot", replyText: "🔥 CHƯƠNG TRÌNH KHUYẾN MÃI MEOWBUY 🔥\n\n- Hoàn tiền lên tới 80% mọi đơn Shopee & TikTok Shop\n- Giới thiệu bạn bè nhận 5% hoa hồng trọn đời\n- Truy cập ngay: {appUrl}/app/deals để săn voucher!" },
+  { command: "/event", title: "Sự Kiện Flash Day", replyText: "🎉 SỰ KIỆN X2 HOÀN TIỀN NGÀY ĐÔI 🎉\n\nChào {fullName}, duy nhất hôm nay khi chốt đơn qua MeowBuy bạn sẽ nhận thêm X2 tiền hoàn về ví!\nLink mời của bạn: {inviteUrl}" },
+  { command: "/quydinh", title: "Quy Định Hoàn Tiền", replyText: "📜 QUY ĐỊNH HOÀN TIỀN MEOWBUY 📜\n\n1. Đơn hàng hoàn tiền được ghi nhận tự động sau khi đối soát thành công.\n2. Tiền khả dụng rút về ngân hàng từ 10.000đ.\n3. Hỗ trợ CSKH 24/7." },
 ];
 
 export function TelegramCommandManager() {

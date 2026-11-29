@@ -30,7 +30,7 @@ export async function sendMail(params: {
   html: string;
 }): Promise<{ ok: boolean; simulated: boolean; error?: string }> {
   const transporter = getTransporter();
-  const fromName = process.env.SMTP_FROM_NAME || "MeowBack Hoan Tien";
+  const fromName = process.env.SMTP_FROM_NAME || "MeowBuy Hoan Tien";
   const fromAddress = process.env.SMTP_USER;
 
   if (!transporter || !fromAddress) {
@@ -44,9 +44,9 @@ export async function sendMail(params: {
     const logoPath = path.join(process.cwd(), "public", "icon-192.png");
     if (fs.existsSync(logoPath)) {
       attachments.push({
-        filename: "meowback-logo.png",
+        filename: "meowbuy-logo.png",
         path: logoPath,
-        cid: "meowback-logo",
+        cid: "meowbuy-logo",
       });
     }
 
@@ -78,7 +78,7 @@ function emailShell(bodyHtml: string): string {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>MeowBack Email</title>
+  <title>MeowBuy Email</title>
 </head>
 <body style="margin:0;padding:0;background-color:#F4F5F7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased;">
   <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F4F5F7;padding:36px 16px;">
@@ -93,9 +93,9 @@ function emailShell(bodyHtml: string): string {
           <tr>
             <td style="padding:28px 24px 20px;text-align:center;background:#ffffff;border-bottom:1px solid #F3F4F6;">
               <div style="margin-bottom:8px;">
-                <img src="cid:meowback-logo" alt="MeowBack Logo" width="56" height="56" style="width:56px;height:56px;border-radius:14px;display:inline-block;vertical-align:middle;box-shadow:0 4px 14px rgba(255,109,158,0.22);border:1px solid rgba(255,109,158,0.15);" />
+                <img src="cid:meowbuy-logo" alt="MeowBuy Logo" width="56" height="56" style="width:56px;height:56px;border-radius:14px;display:inline-block;vertical-align:middle;box-shadow:0 4px 14px rgba(255,109,158,0.22);border:1px solid rgba(255,109,158,0.15);" />
               </div>
-              <div style="font-size:22px;font-weight:900;color:#111827;letter-spacing:-0.3px;">MeowBack</div>
+              <div style="font-size:22px;font-weight:900;color:#111827;letter-spacing:-0.3px;">MeowBuy</div>
               <div style="font-size:11px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:1.5px;margin-top:4px;">Nền tảng mua sắm hoàn tiền thông minh</div>
             </td>
           </tr>
@@ -109,9 +109,9 @@ function emailShell(bodyHtml: string): string {
           <tr>
             <td style="padding:20px 24px;background:#FAFAFB;text-align:center;border-top:1px solid #F3F4F6;">
               <div style="font-size:13px;font-weight:800;margin-bottom:4px;">
-                <a href="https://meowback.shop" style="color:${BRAND_COLOR};text-decoration:none;">meowback.shop</a>
+                <a href="https://meowbuy.site" style="color:${BRAND_COLOR};text-decoration:none;">meowbuy.site</a>
               </div>
-              <div style="font-size:12px;color:#9CA3AF;line-height:1.5;">Đây là email bảo mật tự động từ MeowBack · Vui lòng không trả lời thư này.</div>
+              <div style="font-size:12px;color:#9CA3AF;line-height:1.5;">Đây là email bảo mật tự động từ MeowBuy · Vui lòng không trả lời thư này.</div>
             </td>
           </tr>
         </table>
@@ -127,7 +127,7 @@ export function buildPasswordResetEmail(params: { fullName: string; resetUrl: st
     <h1 style="margin:0 0 16px;font-size:20px;font-weight:900;color:#111827;letter-spacing:-0.2px;">Đặt lại mật khẩu</h1>
     <p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#374151;">Xin chào <strong>${escapeHtml(params.fullName)}</strong>,</p>
     <p style="margin:0 0 24px;font-size:14px;line-height:1.6;color:#4B5563;">
-      Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản MeowBack của bạn. Vui lòng bấm nút bên dưới để tiến hành tạo mật khẩu mới:
+      Chúng tôi nhận được yêu cầu đặt lại mật khẩu cho tài khoản MeowBuy của bạn. Vui lòng bấm nút bên dưới để tiến hành tạo mật khẩu mới:
     </p>
     <table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px auto;">
       <tr>
@@ -176,7 +176,7 @@ export function buildPasswordChangedEmail(params: { fullName: string }): string 
     <p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#374151;">Xin chào <strong>${escapeHtml(params.fullName)}</strong>,</p>
     <div style="margin:16px 0;padding:14px 16px;background:#F0FDF4;border-radius:12px;border:1px solid #BBF7D0;">
       <p style="margin:0;font-size:13px;line-height:1.6;color:#166534;font-weight:700;">
-        Mật khẩu tài khoản MeowBack của bạn vừa được thay đổi thành công.
+        Mật khẩu tài khoản MeowBuy của bạn vừa được thay đổi thành công.
       </p>
     </div>
     <p style="margin:0;font-size:13px;line-height:1.6;color:#6B7280;">
@@ -195,7 +195,7 @@ export function buildPinChangedEmail(params: { fullName: string }): string {
       </p>
     </div>
     <p style="margin:0;font-size:13px;line-height:1.6;color:#6B7280;">
-      Nếu bạn không thực hiện thay đổi này, vui lòng liên hệ ngay với bộ phận hỗ trợ MeowBack để khóa giao dịch bảo vệ số dư.
+      Nếu bạn không thực hiện thay đổi này, vui lòng liên hệ ngay với bộ phận hỗ trợ MeowBuy để khóa giao dịch bảo vệ số dư.
     </p>
   `);
 }
@@ -343,7 +343,7 @@ export function buildPaymentSentEmail(params: {
       }
     </table>
     <p style="margin:0;font-size:12px;line-height:1.6;color:#6B7280;">
-      Cảm ơn bạn đã đồng hành cùng MeowBack. Tiền sẽ cập nhật vào tài khoản ngân hàng của bạn trong ít phút.
+      Cảm ơn bạn đã đồng hành cùng MeowBuy. Tiền sẽ cập nhật vào tài khoản ngân hàng của bạn trong ít phút.
     </p>
   `);
 }
@@ -357,7 +357,7 @@ export function buildAccountCreatedByAdminEmail(params: {
     <h1 style="margin:0 0 16px;font-size:20px;font-weight:900;color:#111827;letter-spacing:-0.2px;">Tài khoản của bạn đã sẵn sàng</h1>
     <p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#374151;">Xin chào <strong>${escapeHtml(params.fullName)}</strong>,</p>
     <p style="margin:0 0 24px;font-size:14px;line-height:1.6;color:#4B5563;">
-      Quản trị viên vừa tạo tài khoản MeowBack cho bạn. Vui lòng bấm nút bên dưới để đặt mật khẩu và bắt đầu sử dụng:
+      Quản trị viên vừa tạo tài khoản MeowBuy cho bạn. Vui lòng bấm nút bên dưới để đặt mật khẩu và bắt đầu sử dụng:
     </p>
     <table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px auto;">
       <tr>
@@ -381,11 +381,11 @@ export function buildReferralSuccessEmail(params: { referrerName: string; friend
     <h1 style="margin:0 0 16px;font-size:20px;font-weight:900;color:#111827;">Lời mời thành viên thành công</h1>
     <p style="margin:0 0 8px;font-size:14px;line-height:1.6;color:#374151;">Xin chào <strong>${escapeHtml(params.referrerName)}</strong>,</p>
     <p style="margin:0 0 24px;font-size:14px;line-height:1.6;color:#4B5563;">
-      <strong>${escapeHtml(params.friendName)}</strong> vừa đăng ký tài khoản MeowBack bằng link giới thiệu của bạn.
+      <strong>${escapeHtml(params.friendName)}</strong> vừa đăng ký tài khoản MeowBuy bằng link giới thiệu của bạn.
       Khi bạn ấy hoàn tất đơn hàng đầu tiên và được duyệt, hoa hồng giới thiệu sẽ tự động cộng vào ví của bạn.
     </p>
     <p style="margin:0;font-size:13px;line-height:1.6;color:#6B7280;">
-      Xem chi tiết tại mục "Mời bạn bè" trên meowback.shop.
+      Xem chi tiết tại mục "Mời bạn bè" trên meowbuy.site.
     </p>
   `);
 }
@@ -404,7 +404,7 @@ export function buildAdminAccountCreatedEmail(params: {
       </span>
     </div>
     <h1 style="margin:0 0 14px;font-size:20px;font-weight:900;color:#111827;text-align:center;letter-spacing:-0.3px;">
-      Tài Khoản Quản Trị Hệ Thống MeowBack
+      Tài Khoản Quản Trị Hệ Thống MeowBuy
     </h1>
     <p style="margin:0 0 10px;font-size:14px;line-height:1.6;color:#374151;">
       Xin chào <strong>${escapeHtml(params.adminName)}</strong>,
@@ -414,7 +414,7 @@ export function buildAdminAccountCreatedEmail(params: {
         params.createdByAdminName
           ? `quản trị viên <strong>${escapeHtml(params.createdByAdminName)}</strong>`
           : "hệ thống"
-      } cấp tài khoản Quản trị viên (Admin) trên nền tảng <strong>MeowBack</strong>. Dưới đây là thông tin đăng nhập của bạn:
+      } cấp tài khoản Quản trị viên (Admin) trên nền tảng <strong>MeowBuy</strong>. Dưới đây là thông tin đăng nhập của bạn:
     </p>
 
     <!-- Account Details Box -->

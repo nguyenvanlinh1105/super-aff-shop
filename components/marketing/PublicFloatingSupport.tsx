@@ -190,7 +190,7 @@ export function PublicFloatingSupport() {
         {/* Main Floating Trigger Button */}
         <button
           onClick={() => setIsOpen(!isOpen)}
-          title={isOpen ? "Đóng menu hỗ trợ" : "Liên hệ hỗ trợ MeowBack"}
+          title={isOpen ? "Đóng menu hỗ trợ" : "Liên hệ hỗ trợ MeowBuy"}
           className="flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-primary-400 to-primary-500 text-white shadow-cute hover:shadow-cute-lg transition-all hover:scale-105 active:scale-95 border-2 border-white relative overflow-hidden"
         >
           <div

@@ -89,11 +89,11 @@ export function NotificationsPageClient({
         setNotifications((prev) => [e.detail, ...prev]);
       }
     };
-    window.addEventListener("meowback-unread-count" as any, handleSet);
-    window.addEventListener("meowback-notification" as any, handleNotif);
+    window.addEventListener("meowbuy-unread-count" as any, handleSet);
+    window.addEventListener("meowbuy-notification" as any, handleNotif);
     return () => {
-      window.removeEventListener("meowback-unread-count" as any, handleSet);
-      window.removeEventListener("meowback-notification" as any, handleNotif);
+      window.removeEventListener("meowbuy-unread-count" as any, handleSet);
+      window.removeEventListener("meowbuy-notification" as any, handleNotif);
     };
   }, []);
 
@@ -103,7 +103,7 @@ export function NotificationsPageClient({
     setNotifications((prev) => prev.map((x) => ({ ...x, isRead: true })));
     setUnreadCount(0);
     if (typeof window !== "undefined") {
-      window.dispatchEvent(new CustomEvent("meowback-unread-count", { detail: 0 }));
+      window.dispatchEvent(new CustomEvent("meowbuy-unread-count", { detail: 0 }));
     }
     try {
       await fetch("/api/notifications/mark-all-read", { method: "POST" });
@@ -120,7 +120,7 @@ export function NotificationsPageClient({
       setNotifications((prev) => prev.map((x) => (x.id === n.id ? { ...x, isRead: true } : x)));
       setUnreadCount((c) => Math.max(0, c - 1));
       if (typeof window !== "undefined") {
-        window.dispatchEvent(new CustomEvent("meowback-unread-delta", { detail: -1 }));
+        window.dispatchEvent(new CustomEvent("meowbuy-unread-delta", { detail: -1 }));
       }
       fetch(`/api/notifications/${n.id}`, { method: "PATCH" }).catch(() => {});
     }

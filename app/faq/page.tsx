@@ -8,18 +8,18 @@ import { safeJsonLdString } from "@/lib/jsonLd";
 import { IconBow } from "@/components/icons/CatRibbonIcons";
 
 export const metadata: Metadata = {
-  title: "Câu Hỏi Thường Gặp (FAQ) | MeowBack — Hoàn Tiền Đến 80%",
+  title: "Câu Hỏi Thường Gặp (FAQ) | MeowBuy — Hoàn Tiền Đến 80%",
   description:
-    "Giải đáp câu hỏi về hoàn tiền đến 80% tại MeowBack: cách mua sắm Shopee, TikTok Shop nhận hoàn tiền tự động, rút tiền từ 10K về ngân hàng hoặc MoMo, miễn phí 100%.",
+    "Giải đáp câu hỏi về hoàn tiền đến 80% tại MeowBuy: cách mua sắm Shopee, TikTok Shop nhận hoàn tiền tự động, rút tiền từ 10K về ngân hàng hoặc MoMo, miễn phí 100%.",
   alternates: { canonical: "/faq" },
   openGraph: {
-    title: "Câu Hỏi Thường Gặp (FAQ) | MeowBack — Hoàn Tiền Đến 80%",
+    title: "Câu Hỏi Thường Gặp (FAQ) | MeowBuy — Hoàn Tiền Đến 80%",
     description:
-      "Giải đáp câu hỏi về hoàn tiền đến 80% tại MeowBack: cách mua sắm Shopee, TikTok Shop nhận hoàn tiền tự động, rút tiền từ 10K về ngân hàng hoặc MoMo, miễn phí 100%.",
+      "Giải đáp câu hỏi về hoàn tiền đến 80% tại MeowBuy: cách mua sắm Shopee, TikTok Shop nhận hoàn tiền tự động, rút tiền từ 10K về ngân hàng hoặc MoMo, miễn phí 100%.",
     type: "website",
     locale: "vi_VN",
     url: "/faq",
-    siteName: "MeowBack",
+    siteName: "MeowBuy",
   },
 };
 
@@ -37,8 +37,8 @@ const breadcrumbJsonLd = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Trang chủ", item: "https://meowback.shop/" },
-    { "@type": "ListItem", position: 2, name: "FAQ", item: "https://meowback.shop/faq" },
+    { "@type": "ListItem", position: 1, name: "Trang chủ", item: "https://meowbuy.site/" },
+    { "@type": "ListItem", position: 2, name: "FAQ", item: "https://meowbuy.site/faq" },
   ],
 };
 
@@ -61,7 +61,7 @@ export default function FaqPage() {
               Câu Hỏi <span className="text-primary-500 underline decoration-primary-200 decoration-wavy">Thường Gặp 🎀</span>
             </h1>
             <p className="text-[16px] text-neutral-600 max-w-2xl mx-auto leading-relaxed font-semibold">
-              Bạn có thắc mắc? MeowBack sẵn sàng hỗ trợ. Khám phá cách hệ thống hoạt động và tối ưu số tiền hoàn của bạn.
+              Bạn có thắc mắc? MeowBuy sẵn sàng hỗ trợ. Khám phá cách hệ thống hoạt động và tối ưu số tiền hoàn của bạn.
             </p>
           </div>
         </section>

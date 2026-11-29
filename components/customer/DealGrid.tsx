@@ -406,7 +406,7 @@ export function DealGrid({
             <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-3xl bg-gradient-to-br from-primary-100 via-pink-100 to-rose-100 flex items-center justify-center shadow-cute p-1.5 border-2 border-white">
               <img
                 src="/meowback_lucky_cat_logo.png"
-                alt="MeowBack Mascot"
+                alt="MeowBuy Mascot"
                 className="w-full h-full object-contain rounded-2xl"
               />
             </div>

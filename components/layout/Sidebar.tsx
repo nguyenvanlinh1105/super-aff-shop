@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { LogOut, Sparkles, Menu, X } from "lucide-react";
-import { LogoMeowBack, IconBow } from "@/components/icons/CatRibbonIcons";
+import { LogoMeowBuy, IconBow } from "@/components/icons/CatRibbonIcons";
 import { cn } from "@/lib/utils";
 
 export type NavItem = {
@@ -59,8 +59,8 @@ export function Sidebar({
       {/* Mobile Top Bar */}
       <div className="md:hidden flex items-center justify-between bg-white/80 backdrop-blur-xl border-b border-primary-100/50 px-4 py-3 sticky top-0 z-30 shadow-sm">
         <div className="flex items-center gap-2">
-          <Link href="/" title="MeoTrở lại">
-            <LogoMeowBack />
+          <Link href="/" title="MeowBuy - Trang chủ">
+            <LogoMeowBuy />
           </Link>
         </div>
         <button
@@ -99,7 +99,7 @@ export function Sidebar({
             </button>
             <div className="flex items-center gap-3">
               <Link href="/" title="Trang chủ">
-                <LogoMeowBack />
+                <LogoMeowBuy />
               </Link>
             </div>
           </div>

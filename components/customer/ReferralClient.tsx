@@ -130,7 +130,7 @@ export function ReferralClient({
 
   const handleCopyInviteMessage = () => {
     if (copiedMsg) return;
-    const message = `Săn sale Shopee, TikTok Shop & Lazada nhận thêm tiền hoàn cực hời cùng MeowBack! Đăng ký qua link của mình để được hoàn tiền tự động nhé:\n${referralLink}\n(Mã giới thiệu: ${customerCode})`;
+    const message = `Săn sale Shopee, TikTok Shop & Lazada nhận thêm tiền hoàn cực hời cùng MeowBuy! Đăng ký qua link của mình để được hoàn tiền tự động nhé:\n${referralLink}\n(Mã giới thiệu: ${customerCode})`;
     navigator.clipboard.writeText(message);
     setCopiedMsg(true);
     toast.success("Đã sao chép lời mời kèm link! Hãy dán vào Zalo / Messenger để gửi cho bạn bè 💬", "Đã sao chép tin nhắn");
@@ -141,7 +141,7 @@ export function ReferralClient({
     if (!qrDataUrl) return;
     const a = document.createElement("a");
     a.href = qrDataUrl;
-    a.download = `meowback-referral-${customerCode}.png`;
+    a.download = `meowbuy-referral-${customerCode}.png`;
     a.click();
     toast.success("Đã tải mã QR về máy! Bạn có thể chia sẻ lên Zalo hoặc Story 📲", "Đã tải mã QR");
   };
@@ -163,7 +163,7 @@ export function ReferralClient({
               <div className="w-14 h-14 sm:w-18 sm:h-18 lg:w-20 lg:h-20 rounded-3xl bg-gradient-to-br from-primary-400 via-primary-500 to-pink-600 text-white flex items-center justify-center shadow-lg shadow-primary-500/25 shrink-0 border border-white/50 overflow-hidden p-1">
                 <img
                   src="/meow-back-mascot.png"
-                  alt="MeowBack Mascot"
+                  alt="MeowBuy Mascot"
                   className="w-full h-full object-contain rounded-2xl"
                 />
               </div>
@@ -275,7 +275,7 @@ export function ReferralClient({
             {/* Tầng 3: Dòng trạng thái ngữ cảnh */}
             <div className="relative z-10 flex items-center gap-2 text-[11px] text-neutral-500 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
-              <span className="leading-snug truncate">Tự động cộng trực tiếp vào ví MeowBack</span>
+              <span className="leading-snug truncate">Tự động cộng trực tiếp vào ví MeowBuy</span>
             </div>
           </div>
         </HoverCard>
@@ -672,7 +672,7 @@ export function ReferralClient({
                   <p className="mt-1 text-[12px] sm:text-[12.5px] text-neutral-500 max-w-sm font-medium leading-relaxed">
                     {totalFriends === 0
                       ? "Hãy gửi link hoặc mã giới thiệu cho bạn bè ngay hôm nay. Chỉ cần 1 đơn hàng đầu tiên của họ, bạn sẽ bắt đầu nhận hoa hồng tự động!"
-                      : "Bạn bè chưa phát sinh đơn hàng mới nào. Ngay khi họ mua sắm qua MeowBack, đơn sẽ tự động hiển thị tại đây."}
+                      : "Bạn bè chưa phát sinh đơn hàng mới nào. Ngay khi họ mua sắm qua MeowBuy, đơn sẽ tự động hiển thị tại đây."}
                   </p>
                   <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
                     <button
@@ -916,7 +916,7 @@ export function ReferralClient({
           )}
         </div>
 
-      {/* ═══ QR CODE MODAL POPUP (ĐỒNG BỘ POPUP CỦA MEOWBACK) ═══ */}
+      {/* ═══ QR CODE MODAL POPUP (ĐỒNG BỘ POPUP CỦA MEOWBUY) ═══ */}
       {showQR && mounted && createPortal(
         <div
           className="fixed inset-0 z-50 flex items-center justify-center p-4"
@@ -939,7 +939,7 @@ export function ReferralClient({
               <div className="h-16 w-16 rounded-full overflow-hidden mx-auto mb-2.5 shadow-lg ring-2 ring-white/60 p-0.5 bg-white">
                 <img
                   src="/meow-back-mascot.png"
-                  alt="MeowBack"
+                  alt="MeowBuy"
                   className="h-full w-full object-contain rounded-full"
                 />
               </div>

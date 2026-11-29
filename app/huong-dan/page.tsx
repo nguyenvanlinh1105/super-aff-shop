@@ -9,18 +9,18 @@ import Link from "next/link";
 import { safeJsonLdString } from "@/lib/jsonLd";
 
 export const metadata: Metadata = {
-  title: "Hướng Dẫn Nhận Hoàn Tiền Đến 80% Shopee & TikTok Shop | MeowBack",
+  title: "Hướng Dẫn Nhận Hoàn Tiền Đến 80% Shopee & TikTok Shop | MeowBuy",
   description:
-    "5 bước đơn giản để mua sắm và nhận hoàn tiền đến 80% hoa hồng Shopee, Lazada & TikTok Shop tự động về ví MeowBack, rút tiền từ 10.000đ về ngân hàng.",
+    "5 bước đơn giản để mua sắm và nhận hoàn tiền đến 80% hoa hồng Shopee, Lazada & TikTok Shop tự động về ví MeowBuy, rút tiền từ 10.000đ về ngân hàng.",
   alternates: { canonical: "/huong-dan" },
   openGraph: {
-    title: "Hướng Dẫn Nhận Hoàn Tiền Đến 80% Shopee & TikTok Shop | MeowBack",
+    title: "Hướng Dẫn Nhận Hoàn Tiền Đến 80% Shopee & TikTok Shop | MeowBuy",
     description:
-      "5 bước đơn giản để mua sắm và nhận hoàn tiền đến 80% hoa hồng Shopee, Lazada & TikTok Shop tự động về ví MeowBack, rút tiền từ 10.000đ về ngân hàng.",
+      "5 bước đơn giản để mua sắm và nhận hoàn tiền đến 80% hoa hồng Shopee, Lazada & TikTok Shop tự động về ví MeowBuy, rút tiền từ 10.000đ về ngân hàng.",
     type: "website",
     locale: "vi_VN",
     url: "/huong-dan",
-    siteName: "MeowBack",
+    siteName: "MeowBuy",
   },
 };
 
@@ -32,13 +32,13 @@ const breadcrumbJsonLd = {
       "@type": "ListItem",
       position: 1,
       name: "Trang chủ",
-      item: "https://meowback.shop/",
+      item: "https://meowbuy.site/",
     },
     {
       "@type": "ListItem",
       position: 2,
       name: "Hướng Dẫn",
-      item: "https://meowback.shop/huong-dan",
+      item: "https://meowbuy.site/huong-dan",
     },
   ],
 };
@@ -48,8 +48,8 @@ const howToJsonLd = {
   "@type": "HowTo",
   name: "Cách Nhận Hoàn Tiền Khi Mua Sắm Shopee, Lazada & TikTok Shop",
   description:
-    "5 bước đơn giản để mua sắm và nhận hoàn tiền tự động lên tới 80% hoa hồng về tài khoản ngân hàng hoặc ví MoMo qua MeowBack.",
-  image: "https://meowback.shop/icon-512.png",
+    "5 bước đơn giản để mua sắm và nhận hoàn tiền tự động lên tới 80% hoa hồng về tài khoản ngân hàng hoặc ví MoMo qua MeowBuy.",
+  image: "https://meowbuy.site/icon-512.png",
   totalTime: "PT3M",
   step: [
     {
@@ -57,35 +57,35 @@ const howToJsonLd = {
       position: 1,
       name: "Sao chép link sản phẩm cần mua",
       text: "Mở ứng dụng Shopee, Lazada hoặc TikTok Shop, chọn sản phẩm bạn muốn mua và bấm nút Chia sẻ để sao chép liên kết.",
-      url: "https://meowback.shop/huong-dan#step-1",
+      url: "https://meowbuy.site/huong-dan#step-1",
     },
     {
       "@type": "HowToStep",
       position: 2,
-      name: "Dán link vào MeowBack",
-      text: "Truy cập meowback.shop, dán link sản phẩm vào thanh tìm kiếm để hệ thống tự động tạo link hoàn tiền affiliate.",
-      url: "https://meowback.shop/huong-dan#step-2",
+      name: "Dán link vào MeowBuy",
+      text: "Truy cập meowbuy.site, dán link sản phẩm vào thanh tìm kiếm để hệ thống tự động tạo link hoàn tiền affiliate.",
+      url: "https://meowbuy.site/huong-dan#step-2",
     },
     {
       "@type": "HowToStep",
       position: 3,
       name: "Chuyển tiếp và đặt hàng",
       text: "Bấm 'Mua Ngay Để Nhận Hoàn Tiền', hệ thống sẽ mở ứng dụng sàn để bạn tiến hành đặt hàng như bình thường.",
-      url: "https://meowback.shop/huong-dan#step-3",
+      url: "https://meowbuy.site/huong-dan#step-3",
     },
     {
       "@type": "HowToStep",
       position: 4,
       name: "Hệ thống ghi nhận đơn và đối soát hoa hồng",
-      text: "Đơn hàng sẽ được tự động ghi nhận vào tài khoản MeowBack của bạn trong vòng vài phút đến vài giờ.",
-      url: "https://meowback.shop/huong-dan#step-4",
+      text: "Đơn hàng sẽ được tự động ghi nhận vào tài khoản MeowBuy của bạn trong vòng vài phút đến vài giờ.",
+      url: "https://meowbuy.site/huong-dan#step-4",
     },
     {
       "@type": "HowToStep",
       position: 5,
       name: "Rút tiền hoàn về tài khoản",
       text: "Sau khi đơn hàng hoàn thành và sàn đối soát xong, bạn có thể rút tiền hoàn về tài khoản ngân hàng hoặc ví MoMo từ 10.000đ.",
-      url: "https://meowback.shop/huong-dan#step-5",
+      url: "https://meowbuy.site/huong-dan#step-5",
     },
   ],
 };

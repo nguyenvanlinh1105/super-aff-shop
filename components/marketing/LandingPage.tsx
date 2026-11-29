@@ -17,7 +17,7 @@ import {
 } from "lucide-react";
 import { ShopeeIcon, LazadaIcon, TiktokIcon } from "@/components/icons/PlatformIcons";
 import {
-  LogoMeowBack,
+  LogoMeowBuy,
   IconBow,
   IllustCatSuccess,
 } from "@/components/icons/CatRibbonIcons";
@@ -70,7 +70,7 @@ const CAT_HIGHLIGHT_CARDS = [
     icon: Users,
     title: "Mời bạn nhận 5%",
     description:
-      "Chia sẻ link giới thiệu MeowBack cho bạn bè, nhận thưởng 5% cho các đơn hàng đầu.",
+      "Chia sẻ link giới thiệu MeowBuy cho bạn bè, nhận thưởng 5% cho các đơn hàng đầu.",
     badge: "🎁 Thu Nhập Thêm",
     gradient: "from-emerald-400 to-teal-500 text-white",
     cardBg:
@@ -124,7 +124,7 @@ export function LandingPage({
               <div className="md:hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 border border-primary-200/80 shadow-xs backdrop-blur-md mx-auto mb-0.5">
                 <span className="text-xs">🎀</span>
                 <span className="text-[11px] font-black text-primary-700 whitespace-nowrap">
-                  MeowBack • Hoàn tiền đa sàn
+                  MeowBuy • Hoàn tiền đa sàn
                 </span>
               </div>
 
@@ -176,7 +176,7 @@ export function LandingPage({
               Chỉ 1 giây để lấy link hoàn tiền Shopee, Lazada &amp; TikTok Shop
             </h2>
             <p className="text-neutral-600 font-semibold max-w-2xl mx-auto">
-              Không cần tải app phức tạp. Chỉ cần copy link từ Shopee, Lazada hoặc TikTok Shop, dán vào MeowBack, và hệ thống sẽ lo phần còn lại.
+              Không cần tải app phức tạp. Chỉ cần copy link từ Shopee, Lazada hoặc TikTok Shop, dán vào MeowBuy, và hệ thống sẽ lo phần còn lại.
             </p>
           </div>
           <ShopeeLiveDemo />
@@ -255,7 +255,7 @@ export function LandingPage({
             <div className="bg-white rounded-3xl p-6 sm:p-8 md:p-12 border border-primary-200/80 shadow-cute-lg flex flex-col md:grid md:grid-cols-12 gap-6 md:gap-8 items-center text-center md:text-left">
               <div className="md:col-span-8 space-y-3 md:space-y-4">
                 <div className="inline-flex items-center gap-1.5 text-xs font-bold bg-primary-100 text-primary-600 px-3 py-1 rounded-full">
-                  MeowBack — Hoàn Tiền Mua Sắm
+                  MeowBuy — Mua Sắm Hoàn Tiền
                 </div>
                 <h2 className="text-[24px] sm:text-[30px] md:text-[40px] font-extrabold text-neutral-900 leading-tight">
                   Nhận hoàn tiền cho{" "}

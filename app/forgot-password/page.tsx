@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { ForgotPasswordForm } from "./ForgotPasswordForm";
-import { LogoMeowBack } from "@/components/icons/CatRibbonIcons";
+import { LogoMeowBuy } from "@/components/icons/CatRibbonIcons";
 
 export const metadata: Metadata = {
-  title: "Quên mật khẩu | MeowBack",
-  description: "Đặt lại mật khẩu tài khoản MeowBack của bạn.",
+  title: "Quên mật khẩu | MeowBuy",
+  description: "Đặt lại mật khẩu tài khoản MeowBuy của bạn.",
   robots: { index: false, follow: false },
 };
 
@@ -49,7 +49,7 @@ export default function ForgotPasswordPage() {
         {/* Logo + Heading */}
         <div className="mb-8 text-center">
           <Link href="/" className="inline-block mb-4">
-            <LogoMeowBack />
+            <LogoMeowBuy />
           </Link>
           <h1 className="text-[26px] font-extrabold text-neutral-900 tracking-tight">
             Quên mật khẩu?

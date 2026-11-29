@@ -79,7 +79,7 @@ export default async function CustomerDealsPage({ searchParams }: { searchParams
           <div className="flex items-center gap-3 sm:gap-5 min-w-0">
             <FloatingElement duration={4}>
               <div className="w-12 h-12 sm:w-18 sm:h-18 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-primary-400 via-primary-500 to-pink-600 text-white flex items-center justify-center shadow-lg shadow-primary-500/25 shrink-0 border-2 border-white overflow-hidden p-1">
-                <img src="/meowback_lucky_cat_logo.png" alt="MeowBack" className="w-full h-full object-contain rounded-xl sm:rounded-2xl" />
+                <img src="/meowback_lucky_cat_logo.png" alt="MeowBuy" className="w-full h-full object-contain rounded-xl sm:rounded-2xl" />
               </div>
             </FloatingElement>
             <div className="min-w-0">

@@ -93,14 +93,14 @@ export async function POST(req: NextRequest) {
   let activeAccount = account;
   if (!activeAccount || activeAccount.status !== "active") {
     if (process.env.TELEGRAM_BOT_TOKEN) {
-      const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://meowback.shop").replace(/\/+$/, "");
+      const appUrl = (process.env.NEXT_PUBLIC_APP_URL || "https://meowbuy.site").replace(/\/+$/, "");
       activeAccount = await prisma.telegramAccount.upsert({
         where: { id: "default-telegram-account" },
         update: { status: "active", webhookUrl: `${appUrl}/api/telegram/webhook` },
         create: {
           id: "default-telegram-account",
-          botName: "MeowBack Hoàn Tiền Bot",
-          botUsername: "meowback_bot",
+          botName: "MeowBuy Hoàn Tiền Bot",
+          botUsername: "meowbuy_bot",
           botTokenHint: process.env.TELEGRAM_BOT_TOKEN.slice(-8),
           webhookUrl: `${appUrl}/api/telegram/webhook`,
           status: "active",
@@ -182,7 +182,7 @@ export async function POST(req: NextRequest) {
           `🆔 Telegram Chat ID: <code>${incoming.chatId}</code>`,
           `👤 Username: ${incoming.username ? `@${incoming.username}` : "<i>Chưa đặt username</i>"}`,
           "",
-          "✅ <b>Tài khoản của bạn đã được kết nối với hệ thống MeowBack.</b>",
+          "✅ <b>Tài khoản của bạn đã được kết nối với hệ thống MeowBuy.</b>",
           "Từ bây giờ bot sẽ tự động gửi thông báo trực tiếp tới tài khoản Telegram này:",
           "• 🔔 <b>Khách hàng mới đăng ký tài khoản</b>",
           "• 📊 <b>Báo cáo kết quả Import đối soát đơn hàng CSV</b> (thành công / lỗi chi tiết)",
@@ -262,7 +262,7 @@ export async function POST(req: NextRequest) {
       if (deals.length > 0 && incoming.messageId) {
         const currentIdx = ((pageIdx % deals.length) + deals.length) % deals.length;
         const d = deals[currentIdx];
-        const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://meowback.shop";
+        const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://meowbuy.site";
 
         const personalLink = await getOrCreatePersonalDealLink({
           customerId: customer.id,
@@ -440,7 +440,7 @@ export async function POST(req: NextRequest) {
 
     const referralRate = activeRule?.referralRate ? Number(activeRule.referralRate) : 0.05;
     const totalBonusEarned = referralOrders.reduce((s, o) => s + Number(o.customerRewardAmount), 0);
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://meowback.shop";
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://meowbuy.site";
 
     replyText = buildReferralInfoMessage({
       inviteUrl: `${appUrl}/register?ref=${customer.customerCode}`,
@@ -466,7 +466,7 @@ export async function POST(req: NextRequest) {
       replyText = "🏷️ Hiện tại chưa có ưu đãi nào đang chạy. Bạn có thể gửi link Shopee bất kỳ vào đây để nhận hoàn tiền ngay nhé! 🎁";
       processingStatus = "processed_deals_empty";
     } else {
-      const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://meowback.shop";
+      const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://meowbuy.site";
 
       const dealsWithPersonalLinks = [];
       for (const d of deals) {
@@ -603,7 +603,7 @@ export async function POST(req: NextRequest) {
       : null;
 
     if (customCmd && customCmd.isActive) {
-      const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://meowback.shop";
+      const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://meowbuy.site";
       replyText = customCmd.replyText
         .replace(/\{fullName\}/g, customer.fullName || "")
         .replace(/\{customerCode\}/g, customer.customerCode || "")

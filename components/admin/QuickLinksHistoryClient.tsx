@@ -377,7 +377,7 @@ export function QuickLinksHistoryClient({
         <div className="flex flex-col items-center justify-center py-16 px-6 text-center gap-3">
           <img
             src="/meow-back-mascot.png"
-            alt="MeowBack"
+            alt="MeowBuy"
             className="h-16 w-16 object-contain opacity-80"
           />
           <div>

@@ -1,4 +1,4 @@
-// Service Worker MeowBack - KHÔNG CACHE BẤT KỲ TÀI NGUYÊN NÀO
+// Service Worker MeowBuy - KHÔNG CACHE BẤT KỲ TÀI NGUYÊN NÀO
 // Chỉ phục vụ chức năng Web Push Notification (Thông báo màn hình khóa)
 
 self.addEventListener("install", (event) => {
@@ -26,12 +26,12 @@ self.addEventListener("push", (event) => {
     data = { body: event.data.text() };
   }
 
-  const title = data.title || "MeowBack 🎀";
+  const title = data.title || "MeowBuy 🎀";
   // Tag định danh để trình duyệt và hệ điều hành tự động gộp (collapse) các thông báo trùng
-  const notifTag = data.tag || (data.id ? `meowback-${data.id}` : `meowback-${encodeURIComponent(title)}`);
+  const notifTag = data.tag || (data.id ? `meowbuy-${data.id}` : `meowbuy-${encodeURIComponent(title)}`);
 
   const options = {
-    body: data.body || data.message || "Bạn có thông báo mới từ MeowBack 🐾",
+    body: data.body || data.message || "Bạn có thông báo mới từ MeowBuy 🐾",
     icon: data.icon || "/meowback_lucky_cat_logo.png",
     badge: data.badge || "/icon-192.png",
     data: {
@@ -45,12 +45,12 @@ self.addEventListener("push", (event) => {
 
   event.waitUntil(
     (async () => {
-      // 1. Gửi thông điệp tới tất cả các tab MeowBack đang mở để hiển thị In-App banner tức thì
+      // 1. Gửi thông điệp tới tất cả các tab MeowBuy đang mở để hiển thị In-App banner tức thì
       try {
         const clientList = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
         for (const client of clientList) {
           client.postMessage({
-            type: "MEOWBACK_PUSH_RECEIVED",
+            type: "MEOWBUY_PUSH_RECEIVED",
             data,
           });
         }

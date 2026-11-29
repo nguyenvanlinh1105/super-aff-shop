@@ -33,7 +33,7 @@ const STEPS = [
   { id: 0, icon: Link2, label: "Dán link sản phẩm (Shopee, Lazada, TikTok)", color: "#FF3B7B" },
   { id: 1, icon: Sparkles, label: "Mèo Thần Tài xử lý mã hoàn tiền", color: "#8B5CF6" },
   { id: 2, icon: ShoppingBag, label: "Mua sắm qua link hoàn tiền", color: "#3B82F6" },
-  { id: 3, icon: Wallet, label: "Nhận tiền hoàn tự động vào ví MeowBack", color: "#10B981" },
+  { id: 3, icon: Wallet, label: "Nhận tiền hoàn tự động vào ví MeowBuy", color: "#10B981" },
 ];
 
 export function ShopeeLiveDemo({ className }: { className?: string }) {
@@ -222,10 +222,10 @@ export function ShopeeLiveDemo({ className }: { className?: string }) {
                 transition={{ duration: 0.2 }}
                 className="text-[12px] font-bold text-neutral-500"
               >
-                {step === 0 && `① Copy link ${currentPlatform.name} bất kỳ và dán vào MeowBack`}
-                {step === 1 && `② Hệ thống tự động gắn mã hoàn tiền MeowBack chỉ trong 1s`}
+                {step === 0 && `① Copy link ${currentPlatform.name} bất kỳ và dán vào MeowBuy`}
+                {step === 1 && `② Hệ thống tự động gắn mã hoàn tiền MeowBuy chỉ trong 1s`}
                 {step === 2 && `③ Bấm mở link hoàn tiền để mua hàng trên ${currentPlatform.name}`}
-                {step === 3 && `💸 Tiền hoàn tự động cộng thẳng vào ví MeowBack của bạn!`}
+                {step === 3 && `💸 Tiền hoàn tự động cộng thẳng vào ví MeowBuy của bạn!`}
               </motion.p>
             </AnimatePresence>
           </div>

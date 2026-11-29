@@ -54,7 +54,7 @@ export function InviteSection({
   }
 
   function handleCopyMessage() {
-    const msg = `Săn sale Shopee & TikTok Shop nhận hoàn tiền tự động cùng MeowBack! Đăng ký qua link của mình để được hoàn tiền nhé:\n${inviteUrl}\n(Mã giới thiệu: ${customerCode})`;
+    const msg = `Săn sale Shopee & TikTok Shop nhận hoàn tiền tự động cùng MeowBuy! Đăng ký qua link của mình để được hoàn tiền nhé:\n${inviteUrl}\n(Mã giới thiệu: ${customerCode})`;
     navigator.clipboard.writeText(msg);
     setCopiedMsg(true);
     toast.success("Đã sao chép tin nhắn mời kèm link! Dán vào Zalo / Messenger để gửi ngay 💬", "Đã sao chép tin nhắn");
@@ -65,7 +65,7 @@ export function InviteSection({
     if (!qrDataUrl) return;
     const a = document.createElement("a");
     a.href = qrDataUrl;
-    a.download = `meowback-referral-${customerCode}.png`;
+    a.download = `meowbuy-referral-${customerCode}.png`;
     a.click();
     toast.success("Đã tải ảnh mã QR về máy 📲", "Đã tải QR");
   }
@@ -228,7 +228,7 @@ export function InviteSection({
               <div className="h-16 w-16 rounded-full overflow-hidden mx-auto mb-2.5 shadow-lg ring-2 ring-white/60">
                 <img
                   src="/meow-back-mascot.png"
-                  alt="MeowBack"
+                  alt="MeowBuy"
                   className="h-full w-full object-cover rounded-full"
                 />
               </div>

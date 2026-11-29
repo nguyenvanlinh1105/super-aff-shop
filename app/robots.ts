@@ -11,6 +11,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin", "/app", "/api"],
       },
     ],
-    sitemap: "https://meowback.shop/sitemap.xml",
+    sitemap: "https://meowbuy.site/sitemap.xml",
   };
 }

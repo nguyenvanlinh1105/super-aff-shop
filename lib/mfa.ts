@@ -4,7 +4,7 @@ import crypto from "crypto";
 
 export async function generateTotpSecret(email: string) {
   const secret = generateSecret();
-  const serviceName = "MeowBack Admin";
+  const serviceName = "MeowBuy Admin";
   const otpauth = generateURI({
     secret,
     label: email,

@@ -76,7 +76,7 @@ export default async function CustomerSettingsPage({ searchParams }: { searchPar
               <div className="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl sm:rounded-3xl bg-gradient-to-br from-primary-400 via-primary-500 to-pink-500 text-white flex items-center justify-center shadow-cute shrink-0 border-2 border-white overflow-hidden p-1">
                 <img 
                   src="/meow-back-mascot.png" 
-                  alt="MeowBack Lucky Cat" 
+                  alt="MeowBuy Lucky Cat" 
                   className="w-full h-full object-cover rounded-xl sm:rounded-2xl" 
                 />
               </div>
@@ -99,7 +99,7 @@ export default async function CustomerSettingsPage({ searchParams }: { searchPar
                 Thông tin cá nhân &amp; Bảo mật
               </h1>
               <p className="mt-0.5 text-xs sm:text-sm text-neutral-600 font-medium leading-relaxed max-w-xl">
-                Cập nhật thông tin cá nhân, thiết lập mã PIN rút tiền và quản lý tiện ích tài khoản MeowBack
+                Cập nhật thông tin cá nhân, thiết lập mã PIN rút tiền và quản lý tiện ích tài khoản MeowBuy
               </p>
             </div>
           </div>
@@ -108,7 +108,7 @@ export default async function CustomerSettingsPage({ searchParams }: { searchPar
 
       {/* ═══════════════════════════════════════════════════════════
           BODY CONTENT: 2 Cột Cân Bằng Đồng Đều (50% - 50% Desktop)
-          - Cột 1 (Trái): Thẻ thành viên VIP MeowBack + Chi tiết hồ sơ + Cài app
+          - Cột 1 (Trái): Thẻ thành viên VIP MeowBuy + Chi tiết hồ sơ + Cài app
           - Cột 2 (Phải): Mã PIN rút tiền + Đổi mật khẩu + Nhận thông báo + Telegram Bot
          ═══════════════════════════════════════════════════════════ */}
       <CustomerSettingsClient 

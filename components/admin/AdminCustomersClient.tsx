@@ -361,7 +361,7 @@ export function AdminCustomersClient({
                     <Td data-label="">
                       <div className="flex items-start gap-2.5">
                         <div className="w-8 h-8 rounded-xl bg-white p-0.5 border border-rose-200/80 flex items-center justify-center shrink-0 shadow-2xs mt-0.5 overflow-hidden">
-                          <img src="/icon-512.png" alt="MeowBack" className="w-full h-full object-contain rounded-lg" />
+                          <img src="/icon-512.png" alt="MeowBuy" className="w-full h-full object-contain rounded-lg" />
                         </div>
                         <div className="flex flex-col gap-0.5 min-w-0">
                           <div className="flex items-center gap-1.5 flex-wrap">

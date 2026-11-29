@@ -71,7 +71,7 @@ export function ProfileSummaryCard({ customer }: ProfileSummaryCardProps) {
                 ) : (
                   <img
                     src="/member_pink_badge.jpg"
-                    alt="Thành Viên MeowBack"
+                    alt="Thành Viên MeowBuy"
                     className="w-full h-full object-cover rounded-xl"
                   />
                 )}
@@ -80,7 +80,7 @@ export function ProfileSummaryCard({ customer }: ProfileSummaryCardProps) {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 flex-wrap">
                   <h3 className="text-base sm:text-lg font-black tracking-tight truncate leading-tight text-white drop-shadow-xs">
-                    {customer.fullName || "Khách hàng MeowBack"}
+                    {customer.fullName || "Khách hàng MeowBuy"}
                   </h3>
                 </div>
                 <p className="text-[11.5px] sm:text-xs text-white/90 font-medium truncate mt-0.5">
@@ -293,7 +293,7 @@ export function ProfileSummaryCard({ customer }: ProfileSummaryCardProps) {
                   Đặc quyền đối tác
                 </span>
                 <h4 className="text-[15px] font-black text-neutral-900 leading-tight truncate">
-                  Quyền Lợi Đối Tác MeowBack
+                  Quyền Lợi Đối Tác MeowBuy
                 </h4>
               </div>
             </div>

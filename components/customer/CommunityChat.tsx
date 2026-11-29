@@ -208,13 +208,13 @@ export function CommunityChat({
       <div className="flex items-center justify-between border-b border-primary-100/80 px-4 sm:px-6 py-3 sm:py-3.5 bg-gradient-to-r from-primary-50/95 via-pink-50/70 to-white shrink-0">
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div className="relative shrink-0">
-            <img src="/meowback_lucky_cat_logo.png" alt="MeowBack" className="h-9 w-9 sm:h-10 sm:w-10 object-contain drop-shadow-sm" />
+            <img src="/meowback_lucky_cat_logo.png" alt="MeowBuy" className="h-9 w-9 sm:h-10 sm:w-10 object-contain drop-shadow-sm" />
             <span className="absolute -bottom-0.5 -right-0.5 h-3 w-3 sm:h-3.5 sm:w-3.5 rounded-full bg-emerald-500 border-2 border-white" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               <span className="font-black text-neutral-900 text-xs sm:text-[14.5px] tracking-tight whitespace-nowrap">
-                Cộng Đồng MeowBack 🐾
+                Cộng Đồng MeowBuy 🐾
               </span>
               {!isPopup && (
                 <span className="hidden sm:inline-flex items-center gap-1 rounded-full bg-primary-100/80 px-2 py-0.5 text-[10px] font-black text-primary-700 shrink-0">
@@ -283,7 +283,7 @@ export function CommunityChat({
             <div className="max-w-sm">
               <p className="text-xs font-bold text-neutral-600">Chưa có tin nhắn nào trong phòng chat</p>
               <p className="mt-1 text-xs text-neutral-400 font-medium">
-                Hãy là người đầu tiên gửi lời chào đến cộng đồng MeowBack hôm nay nhé! 🐾
+                Hãy là người đầu tiên gửi lời chào đến cộng đồng MeowBuy hôm nay nhé! 🐾
               </p>
             </div>
           </div>
@@ -301,7 +301,7 @@ export function CommunityChat({
                   <div className="h-8 w-8 shrink-0 rounded-full overflow-hidden shadow-2xs ring-2 ring-primary-200 bg-primary-50">
                     <img
                       src="/meow-back-mascot.png"
-                      alt="MeowBack"
+                      alt="MeowBuy"
                       className="h-full w-full object-cover rounded-full"
                     />
                   </div>
@@ -323,7 +323,7 @@ export function CommunityChat({
                   <div className="flex items-center gap-1.5 px-1 flex-wrap">
                     {isMsgAdmin ? (
                       <span className="inline-flex items-center gap-1 text-[11px] font-black text-primary-600 bg-primary-100/90 px-2 py-0.5 rounded-full border border-primary-200/60 shrink-0">
-                        <span>Đội ngũ MeowBack</span>
+                        <span>Đội ngũ MeowBuy</span>
                         <Heart size={10} className="fill-primary-500 text-primary-500" />
                       </span>
                     ) : (
@@ -412,7 +412,7 @@ export function CommunityChat({
           }}
           enterKeyHint="send"
           autoComplete="off"
-          placeholder="Nhắn gì đó với cộng đồng săn sale MeowBack..."
+          placeholder="Nhắn gì đó với cộng đồng săn sale MeowBuy..."
           maxLength={1000}
           className="h-11 flex-1 min-w-0 rounded-2xl bg-neutral-50 px-4 text-[16px] sm:text-sm font-medium text-neutral-900 border border-neutral-200 focus:outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all placeholder:text-neutral-400"
         />

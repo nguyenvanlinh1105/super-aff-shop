@@ -252,7 +252,7 @@ function BatchPaymentModal({
             <div className="w-10 h-10 rounded-2xl bg-white border border-rose-200 p-1 flex items-center justify-center shadow-xs shrink-0">
               <img
                 src="/meow-back-payments.png"
-                alt="MeowBack"
+                alt="MeowBuy"
                 className="w-full h-full object-contain rounded-xl"
               />
             </div>
@@ -286,7 +286,7 @@ function BatchPaymentModal({
             <div className="flex flex-col items-center justify-center py-20 gap-3 text-center">
               <img
                 src="/meow-back-mascot.png"
-                alt="MeowBack"
+                alt="MeowBuy"
                 className="h-16 w-16 object-contain animate-bounce"
               />
               <p className="text-xs text-neutral-500 font-bold">Đang nạp dữ liệu phiếu thanh toán...</p>
@@ -806,7 +806,7 @@ function WaitingCustomerOrdersModal({
         <div className="flex items-center justify-between p-5 sm:px-6 border-b border-neutral-100 bg-neutral-50/70">
           <div className="flex items-center gap-3.5">
             <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white p-1 border border-neutral-200/80 shadow-xs overflow-hidden">
-              <img src="/icon-512.png" alt="MeowBack" className="w-full h-full object-contain rounded-xl" />
+              <img src="/icon-512.png" alt="MeowBuy" className="w-full h-full object-contain rounded-xl" />
             </div>
             <div>
               <div className="flex items-center gap-2">
@@ -1194,7 +1194,7 @@ export function AdminPaymentsClient({
               <div className="flex flex-col items-center justify-center py-16 px-6 text-center gap-3">
                 <img
                   src="/meow-back-mascot.png"
-                  alt="MeowBack"
+                  alt="MeowBuy"
                   className="h-16 w-16 object-contain"
                 />
                 <div>
@@ -1253,7 +1253,7 @@ export function AdminPaymentsClient({
                         <td className="px-4 py-3.5 whitespace-nowrap">
                           <div className="flex items-center gap-2.5">
                             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white p-0.5 border border-rose-200/80 shadow-2xs overflow-hidden">
-                              <img src="/icon-512.png" alt="MeowBack" className="w-full h-full object-contain rounded-lg" />
+                              <img src="/icon-512.png" alt="MeowBuy" className="w-full h-full object-contain rounded-lg" />
                             </div>
                             <div className="min-w-0">
                               <p className="font-extrabold text-neutral-900 truncate">
@@ -1412,7 +1412,7 @@ export function AdminPaymentsClient({
                         <td className="px-4 py-3.5 whitespace-nowrap">
                           <div className="flex items-center gap-2.5">
                             <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white p-0.5 border border-amber-200/80 shadow-2xs overflow-hidden">
-                              <img src="/icon-512.png" alt="MeowBack" className="w-full h-full object-contain rounded-lg" />
+                              <img src="/icon-512.png" alt="MeowBuy" className="w-full h-full object-contain rounded-lg" />
                             </div>
                             <div>
                               <p className="font-extrabold text-neutral-900">{c.name}</p>
@@ -1487,7 +1487,7 @@ export function AdminPaymentsClient({
             <div className="flex flex-col items-center justify-center py-16 text-center gap-2">
               <img
                 src="/meow-back-payments.png"
-                alt="MeowBack"
+                alt="MeowBuy"
                 className="h-16 w-16 object-contain opacity-70"
               />
               <p className="text-xs font-bold text-neutral-400">Chưa có phiếu thanh toán nào hoàn tất</p>
@@ -1613,7 +1613,7 @@ export function AdminPaymentsClient({
               <div className="flex flex-col items-center justify-center py-16 text-center gap-2">
                 <img
                   src="/meow-back-mascot.png"
-                  alt="MeowBack"
+                  alt="MeowBuy"
                   className="h-16 w-16 object-contain opacity-70"
                 />
                 <p className="text-xs font-bold text-neutral-400">Không có đơn nào đang chờ sàn đối soát</p>
@@ -1656,7 +1656,7 @@ export function AdminPaymentsClient({
                             <td className="px-4 py-3.5 whitespace-nowrap">
                               <div className="flex items-center gap-2.5">
                                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white p-0.5 border border-sky-200/80 shadow-2xs overflow-hidden">
-                                  <img src="/icon-512.png" alt="MeowBack" className="w-full h-full object-contain rounded-lg" />
+                                  <img src="/icon-512.png" alt="MeowBuy" className="w-full h-full object-contain rounded-lg" />
                                 </div>
                                 <div>
                                   <p className="font-extrabold text-neutral-900 text-xs">{c.name}</p>

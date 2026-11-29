@@ -118,7 +118,7 @@ export function TelegramLinkCard() {
               </div>
               <div className="min-w-0 flex-1">
                 <h4 className="text-sm sm:text-base font-bold text-neutral-900 tracking-tight leading-snug">
-                  Đồng bộ tài khoản với MeowBack Bot
+                  Đồng bộ tài khoản với MeowBuy Bot
                 </h4>
                 <p className="text-xs text-neutral-600 mt-1 leading-relaxed">
                   Nhận tin nhắn báo tiền về tức thì và tra cứu số dư, đơn hàng 24/7 trực tiếp qua Telegram mà không cần mở website.

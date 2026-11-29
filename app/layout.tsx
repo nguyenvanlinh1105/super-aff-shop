@@ -22,23 +22,23 @@ const beVietnamPro = Be_Vietnam_Pro({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://meowback.shop"),
+  metadataBase: new URL("https://meowbuy.site"),
   title: {
-    default: "MeowBack — Hoàn Tiền Đến 80% Shopee, TikTok Shop & Lazada",
-    template: "%s | MeowBack",
+    default: "MeowBuy — Hoàn Tiền Đến 80% Shopee, TikTok Shop & Lazada",
+    template: "%s | MeowBuy",
   },
   description:
-    "Hoàn tiền đến 80% hoa hồng khi mua sắm Shopee, Lazada & TikTok Shop tự động về ví MeowBack. Rút tiền từ 10.000đ về tài khoản ngân hàng hoặc ví MoMo. Miễn phí 100%.",
+    "Hoàn tiền đến 80% hoa hồng khi mua sắm Shopee, Lazada & TikTok Shop tự động về ví MeowBuy. Rút tiền từ 10.000đ về tài khoản ngân hàng hoặc ví MoMo. Miễn phí 100%.",
   keywords: [
-    "MeowBack",
-    "meowback",
-    "meowback shop",
-    "meowback.shop",
+    "MeowBuy",
+    "meowbuy",
+    "meowbuy site",
+    "meowbuy.site",
     "hoàn tiền 80%",
     "hoàn tiền 80% shopee",
     "hoàn tiền shopee 80%",
     "hoàn tiền tiktok 80%",
-    "hoàn tiền meowback",
+    "hoàn tiền meowbuy",
     "hoàn tiền shopee",
     "hoàn tiền lazada",
     "hoàn tiền tiktok shop",
@@ -46,9 +46,9 @@ export const metadata: Metadata = {
     "mua sắm hoàn tiền",
     "tích nơ hoàn tiền",
   ],
-  authors: [{ name: "MeowBack", url: "https://meowback.shop" }],
-  creator: "MeowBack",
-  publisher: "MeowBack",
+  authors: [{ name: "MeowBuy", url: "https://meowbuy.site" }],
+  creator: "MeowBuy",
+  publisher: "MeowBuy",
   robots: {
     index: true,
     follow: true,
@@ -67,7 +67,7 @@ export const metadata: Metadata = {
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
-    title: "MeowBack",
+    title: "MeowBuy",
   },
   icons: {
     icon: [

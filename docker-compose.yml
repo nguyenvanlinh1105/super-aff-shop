@@ -33,7 +33,7 @@ services:
     container_name: meowback_app
     restart: always
     ports:
-      # Lắng nghe tại localhost VPS cổng 3000, Nginx làm reverse proxy đón domain meowback.shop
+      # Lắng nghe tại localhost VPS cổng 3000, Nginx làm reverse proxy đón domain meowbuy.site
       - "127.0.0.1:3000:3000"
     env_file:
       - .env
@@ -43,7 +43,7 @@ services:
       NODE_ENV: production
       PORT: 3000
       HOSTNAME: "0.0.0.0"
-      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-https://meowback.shop}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-https://meowbuy.site}
     volumes:
       # Lưu trữ ảnh upload, hóa đơn vĩnh viễn không bị mất khi build lại container
       - uploads_data:/var/www/meowback/public/uploads

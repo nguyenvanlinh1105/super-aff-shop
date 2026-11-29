@@ -179,8 +179,8 @@ async function seedTelegramAccount() {
     await prisma.telegramAccount.create({
       data: {
         id: "default-telegram-account",
-        botName: "MeowBack Hoàn Tiền Bot",
-        botUsername: "meowback_bot",
+        botName: "MeowBuy Hoàn Tiền Bot",
+        botUsername: "meowbuy_bot",
         botTokenHint: "configured-via-env",
         webhookUrl: `${appUrl}/api/telegram/webhook`,
         status: "active",
@@ -369,7 +369,7 @@ async function seedDeals() {
 
 async function main() {
   console.log("═══════════════════════════════════════════════════════════");
-  console.log("   🚀 MEOWBACK PRODUCTION SEED — KHỞI TẠO DỮ LIỆU BAN ĐẦU");
+  console.log("   🚀 MEOWBUY PRODUCTION SEED — KHỞI TẠO DỮ LIỆU BAN ĐẦU");
   console.log("═══════════════════════════════════════════════════════════");
 
   await seedAdmins();

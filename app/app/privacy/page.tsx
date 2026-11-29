@@ -4,7 +4,7 @@ const SECTIONS = [
   {
     title: "1. Phạm vi áp dụng",
     body: [
-      "Chính sách bảo mật này áp dụng cho toàn bộ thông tin cá nhân mà MeowBack thu thập khi bạn sử dụng website meowback.shop và bot Telegram chính thức của MeowBack. Bằng việc sử dụng dịch vụ, bạn đồng ý với cách thức thu thập và xử lý dữ liệu được mô tả dưới đây.",
+      "Chính sách bảo mật này áp dụng cho toàn bộ thông tin cá nhân mà MeowBuy thu thập khi bạn sử dụng website meowbuy.site và bot Telegram chính thức của MeowBuy. Bằng việc sử dụng dịch vụ, bạn đồng ý với cách thức thu thập và xử lý dữ liệu được mô tả dưới đây.",
     ],
   },
   {
@@ -32,15 +32,15 @@ const SECTIONS = [
   {
     title: "4. Bảo mật thông tin",
     list: [
-      "Mật khẩu tài khoản được mã hoá một chiều (hashing), MeowBack và nhân viên vận hành không có khả năng xem được mật khẩu gốc của bạn.",
+      "Mật khẩu tài khoản được mã hoá một chiều (hashing), MeowBuy và nhân viên vận hành không có khả năng xem được mật khẩu gốc của bạn.",
       "Toàn bộ kết nối giữa trình duyệt và hệ thống đều được mã hoá qua giao thức HTTPS.",
-      "Quyền truy cập vào dữ liệu khách hàng trong hệ thống quản trị được giới hạn nghiêm ngặt cho đội ngũ vận hành MeowBack.",
+      "Quyền truy cập vào dữ liệu khách hàng trong hệ thống quản trị được giới hạn nghiêm ngặt cho đội ngũ vận hành MeowBuy.",
     ],
   },
   {
     title: "5. Chia sẻ thông tin với bên thứ ba",
     body: [
-      "MeowBack không bán, cho thuê hoặc trao đổi thông tin cá nhân của bạn cho bất kỳ bên thứ ba nào vì mục đích thương mại. Thông tin chỉ được sử dụng cho mục đích đối soát và chuyển tiền hoàn.",
+      "MeowBuy không bán, cho thuê hoặc trao đổi thông tin cá nhân của bạn cho bất kỳ bên thứ ba nào vì mục đích thương mại. Thông tin chỉ được sử dụng cho mục đích đối soát và chuyển tiền hoàn.",
     ],
   },
   {
@@ -54,7 +54,7 @@ const SECTIONS = [
   {
     title: "7. Liên hệ",
     body: [
-      "Nếu bạn có bất kỳ câu hỏi nào về cách MeowBack thu thập, sử dụng hoặc bảo vệ thông tin cá nhân, vui lòng liên hệ qua các kênh hỗ trợ trực tuyến.",
+      "Nếu bạn có bất kỳ câu hỏi nào về cách MeowBuy thu thập, sử dụng hoặc bảo vệ thông tin cá nhân, vui lòng liên hệ qua các kênh hỗ trợ trực tuyến.",
     ],
   },
 ];
@@ -64,7 +64,7 @@ export default function CustomerPrivacyPage() {
     <div className="flex flex-col gap-6">
       <PageHeader
         title="Chính sách bảo mật"
-        subtitle="Cam kết bảo vệ dữ liệu cá nhân và thông tin người dùng tại MeowBack"
+        subtitle="Cam kết bảo vệ dữ liệu cá nhân và thông tin người dùng tại MeowBuy"
       />
 
       <div className="rounded-3xl border border-primary-100 bg-white p-5 sm:p-8 shadow-sm flex flex-col gap-6">

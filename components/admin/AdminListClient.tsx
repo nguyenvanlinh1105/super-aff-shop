@@ -391,7 +391,7 @@ export function AdminListClient({
                         type="email"
                         value={createEmail}
                         onChange={(e) => setCreateEmail(e.target.value)}
-                        placeholder="admin.moi@meowback.shop"
+                        placeholder="admin.moi@meowbuy.site"
                         required
                         className="w-full h-10 pl-10 pr-3.5 rounded-xl border border-neutral-200 bg-white text-xs sm:text-sm font-semibold text-neutral-900 placeholder:text-neutral-400 shadow-2xs transition-all focus:border-rose-500 focus:outline-none focus:ring-2 focus:ring-rose-500/15 hover:border-neutral-300"
                       />
@@ -885,7 +885,7 @@ export function AdminListClient({
                               </div>
                               <div>
                                 <h4 className="text-xs sm:text-sm font-black text-neutral-900">
-                                  Kết Nối Với MeowBack Bot
+                                  Kết Nối Với MeowBuy Bot
                                 </h4>
                                 <p className="text-[11px] text-neutral-500 font-medium mt-0.5 leading-relaxed">
                                   Quét mã QR hoặc nhấn nút để tự động lưu Chat ID nhận thông báo khách mới &amp; đối soát CSV.
@@ -1224,7 +1224,7 @@ export function AdminListClient({
           <div className="flex items-center gap-2">
             <Shield size={14} className="text-rose-500" />
             <span>
-              Tài khoản Quản trị viên hệ thống MeowBack. Để đổi mật khẩu cá nhân, vui lòng vào mục <strong>Cài đặt</strong>.
+              Tài khoản Quản trị viên hệ thống MeowBuy. Để đổi mật khẩu cá nhân, vui lòng vào mục <strong>Cài đặt</strong>.
             </span>
           </div>
           <div className="font-extrabold text-neutral-700">

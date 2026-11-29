@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useEffect } from "react";
-import { LogoMeowBack } from "@/components/icons/CatRibbonIcons";
+import { LogoMeowBuy } from "@/components/icons/CatRibbonIcons";
 
 const NAV_LINKS = [
   { label: "Trang chủ", href: "/" },
@@ -34,7 +34,7 @@ export function MarketingHeader({ activePath = "/" }: { activePath?: string }) {
           href="/"
           className="hover:scale-[1.02] transition-transform shrink-0"
         >
-          <LogoMeowBack />
+          <LogoMeowBuy />
         </Link>
 
         {/* ── Desktop Nav ── */}
@@ -133,7 +133,7 @@ export function MarketingHeader({ activePath = "/" }: { activePath?: string }) {
                 onClick={() => setMenuOpen(false)}
                 className="block w-full text-center bg-gradient-to-r from-primary-400 to-primary-500 text-white rounded-full px-3 py-2.5 font-bold text-[14px] shadow-cute hover:shadow-cute-lg transition-all duration-200"
               >
-                Vào ứng dụng MeowBack
+                Vào ứng dụng MeowBuy
               </Link>
             ) : (
               <Link

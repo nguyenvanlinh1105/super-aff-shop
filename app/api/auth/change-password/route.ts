@@ -37,7 +37,7 @@ export async function POST(req: NextRequest) {
 
   void sendMail({
     to: user.email,
-    subject: "Mật khẩu của bạn đã được thay đổi - MeowBack Hoàn Tiền",
+    subject: "Mật khẩu của bạn đã được thay đổi - MeowBuy Hoàn Tiền",
     html: buildPasswordChangedEmail({ fullName: user.fullName }),
   });
 

@@ -158,7 +158,7 @@ export async function notifyAdminsNewCustomerRegistration(params: {
         ? "📝 Đăng ký Form Web"
         : "📱 Hệ thống";
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://meowback.shop";
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://meowbuy.site";
 
     // 3. Soạn nội dung tin nhắn Telegram
     const messageLines = [
@@ -306,7 +306,7 @@ export async function notifyAdminsImportResult(params: {
       year: "numeric",
     }).format(now);
 
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://meowback.shop";
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://meowbuy.site";
 
     // 3. Soạn nội dung tin nhắn
     let message: string;

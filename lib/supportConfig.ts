@@ -28,7 +28,7 @@ export const SUPPORT_CONFIG: SupportChannelConfig[] = [
   },
   {
     key: "zalo",
-    label: "Zalo MeowBack",
+    label: "Zalo MeowBuy",
     handle: "Cộng đồng Zalo",
     href: "https://zalo.me/g/gr8cdnrzekv7frhradyz",
     enabled:
@@ -39,9 +39,9 @@ export const SUPPORT_CONFIG: SupportChannelConfig[] = [
   },
   {
     key: "tiktok",
-    label: "TikTok MeowBack",
-    handle: "@meowback.official",
-    href: "https://www.tiktok.com/@meowback.official",
+    label: "TikTok MeowBuy",
+    handle: "@meowbuy.official",
+    href: "https://www.tiktok.com/@meowbuy.official",
     enabled:
       process.env.NEXT_PUBLIC_SHOW_SUPPORT_TIKTOK === "true" ||
       process.env.NEXT_PUBLIC_SHOW_SUPPORT_TIKTOK === undefined, // default: true
@@ -51,17 +51,17 @@ export const SUPPORT_CONFIG: SupportChannelConfig[] = [
   {
     key: "facebook",
     label: "Facebook Fanpage",
-    handle: "Fanpage MeowBack",
-    href: "https://www.facebook.com/meowback.official",
+    handle: "Fanpage MeowBuy",
+    href: "https://www.facebook.com/meowbuy.official",
     enabled: process.env.NEXT_PUBLIC_SHOW_SUPPORT_FACEBOOK === "true", // default: false
     iconType: "facebook",
     gradient: "from-blue-600 to-indigo-700",
   },
   {
     key: "youtube",
-    label: "YouTube MeowBack",
-    handle: "@meowback.official",
-    href: "https://youtube.com/@meowback.official",
+    label: "YouTube MeowBuy",
+    handle: "@meowbuy.official",
+    href: "https://youtube.com/@meowbuy.official",
     enabled: process.env.NEXT_PUBLIC_SHOW_SUPPORT_YOUTUBE === "true", // default: false
     iconType: "youtube",
     gradient: "from-red-600 to-rose-700",
@@ -69,8 +69,8 @@ export const SUPPORT_CONFIG: SupportChannelConfig[] = [
   {
     key: "instagram",
     label: "Instagram",
-    handle: "@meowback.official",
-    href: "https://www.instagram.com/meowback.official",
+    handle: "@meowbuy.official",
+    href: "https://www.instagram.com/meowbuy.official",
     enabled: process.env.NEXT_PUBLIC_SHOW_SUPPORT_INSTAGRAM === "true", // default: false
     iconType: "instagram",
     gradient: "from-purple-600 via-pink-600 to-amber-500",
@@ -78,8 +78,8 @@ export const SUPPORT_CONFIG: SupportChannelConfig[] = [
   {
     key: "threads",
     label: "Threads",
-    handle: "@meowback.official",
-    href: "https://www.threads.com/@meowback.official",
+    handle: "@meowbuy.official",
+    href: "https://www.threads.com/@meowbuy.official",
     enabled: process.env.NEXT_PUBLIC_SHOW_SUPPORT_THREADS === "true", // default: false
     iconType: "threads",
     gradient: "from-neutral-950 to-neutral-800",

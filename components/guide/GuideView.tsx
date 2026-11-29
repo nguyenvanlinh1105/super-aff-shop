@@ -33,12 +33,12 @@ export function GuideView({ isPublic = false }: GuideViewProps) {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-5">
           <div className="flex items-center gap-3.5 sm:gap-4 min-w-0">
             <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-rose-50 via-pink-50 to-amber-50/50 border border-rose-200/70 p-1 flex items-center justify-center shadow-xs shrink-0">
-              <img src="/meow-back-mascot.png" alt="MeowBack" className="w-full h-full object-contain" />
+              <img src="/meow-back-mascot.png" alt="MeowBuy" className="w-full h-full object-contain" />
             </div>
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 flex-wrap mb-1">
                 <span className="rounded-full bg-rose-50 border border-rose-200 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-extrabold text-rose-600 uppercase tracking-wide">
-                  Cẩm nang MeowBack 📖
+                  Cẩm nang MeowBuy 📖
                 </span>
                 <span className="text-[11px] font-bold text-neutral-400 hidden sm:inline">•</span>
                 <span className="text-[11px] sm:text-[12px] font-bold text-neutral-500 hidden sm:inline">Shopee • TikTok Shop • Lazada</span>
@@ -187,7 +187,7 @@ export function GuideView({ isPublic = false }: GuideViewProps) {
                 <div className="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-white/25 backdrop-blur-md flex items-center justify-center p-1 border border-white/50 shadow-sm overflow-hidden">
                   <img
                     src="/meow-back-mascot.png"
-                    alt="MeowBack Mascot"
+                    alt="MeowBuy Mascot"
                     className="w-full h-full object-contain"
                   />
                 </div>
@@ -267,7 +267,7 @@ export function GuideView({ isPublic = false }: GuideViewProps) {
         <img src="/meowback_lucky_cat_logo.png" alt="" className="h-12 w-12 sm:h-14 sm:w-14 object-contain shrink-0" />
         <div className="flex-1 text-center sm:text-left">
           <div className="font-extrabold text-neutral-900 text-sm sm:text-base">Vẫn còn thắc mắc về cách nhận hoàn tiền?</div>
-          <div className="text-[12px] sm:text-[13px] text-neutral-500 mt-0.5">Đội ngũ hỗ trợ MeowBack luôn sẵn sàng giải đáp và hướng dẫn bạn 24/7.</div>
+          <div className="text-[12px] sm:text-[13px] text-neutral-500 mt-0.5">Đội ngũ hỗ trợ MeowBuy luôn sẵn sàng giải đáp và hướng dẫn bạn 24/7.</div>
         </div>
         {isPublic ? (
           <Link

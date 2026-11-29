@@ -1,14 +1,14 @@
 import React from "react";
 
-// ── Logo MeowBack Full (Cat Head with Pink Ribbon + Typography) ──
-export function LogoMeowBack({ className = "h-9 text-primary-500" }: { className?: string }) {
+// ── Logo MeowBuy Full (Cat Head with Pink Ribbon + Typography) ──
+export function LogoMeowBuy({ className = "h-9 text-primary-500" }: { className?: string }) {
   return (
     <div className={`inline-flex items-center gap-2.5 font-sans ${className}`} suppressHydrationWarning>
       {/* Lucky Cat (Mèo Thần Tài) icon logo */}
       <div className="relative flex items-center justify-center w-10 h-10 rounded-2xl bg-gradient-to-br from-primary-400 to-primary-500 text-white shadow-cute overflow-hidden p-0.5 shrink-0" suppressHydrationWarning>
         <img
           src="/meow-back-mascot.png"
-          alt="MeowBack Lucky Cat Logo"
+          alt="MeowBuy Lucky Cat Logo"
           className="w-full h-full object-cover rounded-xl"
         />
       </div>
@@ -16,11 +16,11 @@ export function LogoMeowBack({ className = "h-9 text-primary-500" }: { className
       <div className="flex flex-col leading-none">
         <div className="flex items-center gap-1">
           <span className="font-extrabold text-xl tracking-tight text-neutral-900">
-            Meow<span className="text-primary-500">Back</span>
+            Meow<span className="text-primary-500">Buy</span>
           </span>
         </div>
         <span className="text-[10px] font-medium text-neutral-500 tracking-wider uppercase">
-          Nơ Mèo Hoàn Tiền
+          Mua Sắm Hoàn Tiền
         </span>
       </div>
     </div>

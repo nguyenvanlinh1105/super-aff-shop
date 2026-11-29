@@ -41,13 +41,13 @@ export default async function AdminCommunityPage() {
             </div>
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-white/80 border border-rose-200 text-[10px] font-black uppercase tracking-widest text-rose-600 shadow-xs mb-1.5">
-                <Sparkles size={12} /> MeowBack Community Hub
+                <Sparkles size={12} /> MeowBuy Community Hub
               </div>
               <h1 className="text-2xl sm:text-3xl font-extrabold leading-tight text-neutral-900 tracking-tight">
                 Cộng Đồng & Phát Thông Báo
               </h1>
               <p className="mt-1 text-xs text-neutral-600 font-medium max-w-xl">
-                Giám sát trò chuyện nhóm cộng đồng MeowBack, tương tác trực tiếp với thành viên và phát thông báo hệ thống hàng loạt.
+                Giám sát trò chuyện nhóm cộng đồng MeowBuy, tương tác trực tiếp với thành viên và phát thông báo hệ thống hàng loạt.
               </p>
             </div>
           </div>

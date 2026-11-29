@@ -52,7 +52,7 @@ export async function POST(req: NextRequest) {
 
   void sendMail({
     to: user.email,
-    subject: "Đặt lại mật khẩu - MeowBack Hoàn Tiền",
+    subject: "Đặt lại mật khẩu - MeowBuy Hoàn Tiền",
     html: buildPasswordResetEmail({
       fullName: user.fullName,
       resetUrl,

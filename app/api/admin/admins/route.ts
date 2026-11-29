@@ -100,12 +100,12 @@ export async function POST(req: NextRequest) {
     });
 
     // Gửi email cấp tài khoản admin tới địa chỉ email của người nhận
-    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://meowback.shop";
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://meowbuy.site";
     const loginUrl = `${appUrl}/login`;
 
     sendMail({
       to: cleanEmail,
-      subject: `🛡️ [MeowBack] Tài khoản Quản trị viên (Admin) của bạn đã được khởi tạo`,
+      subject: `🛡️ [MeowBuy] Tài khoản Quản trị viên (Admin) của bạn đã được khởi tạo`,
       html: buildAdminAccountCreatedEmail({
         adminName: newAdmin.fullName,
         adminEmail: cleanEmail,

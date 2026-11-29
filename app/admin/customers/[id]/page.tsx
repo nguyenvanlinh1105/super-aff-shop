@@ -100,7 +100,7 @@ export default async function CustomerDetailPage({ params }: { params: { id: str
               {/* Avatar */}
               <div className="relative shrink-0">
                 <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white p-1.5 shadow-md shadow-rose-500/10 border-2 border-rose-200/80 overflow-hidden flex items-center justify-center">
-                  <img src="/logo-200.png" alt="MeowBack" className="w-full h-full object-contain rounded-xl" />
+                  <img src="/logo-200.png" alt="MeowBuy" className="w-full h-full object-contain rounded-xl" />
                 </div>
                 <div
                   className={`absolute -bottom-1 -right-1 w-5 h-5 rounded-full border-2 border-white shadow-xs ${

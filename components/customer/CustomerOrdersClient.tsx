@@ -202,7 +202,7 @@ export function CustomerOrdersClient({ orders, totalPages, currentPage, counts }
         {orders.length === 0 ? (
           <div className="flex h-full min-h-[220px] flex-col items-center justify-center py-8">
             <div className="w-10 h-10 rounded-xl bg-neutral-100 p-1 border border-neutral-200/80 shadow-2xs flex items-center justify-center overflow-hidden shrink-0 mb-2">
-              <img src="/logo-200.png" alt="MeowBack" className="w-full h-full object-contain rounded-lg" />
+              <img src="/logo-200.png" alt="MeowBuy" className="w-full h-full object-contain rounded-lg" />
             </div>
             <div className="text-xs font-semibold text-neutral-400">Chưa có đơn hàng nào</div>
           </div>
@@ -290,7 +290,7 @@ export function CustomerOrdersClient({ orders, totalPages, currentPage, counts }
 
                       {o.sourceType === "referral" && (
                         <div className="mt-1 max-w-[280px] text-[11px] leading-snug text-purple-500/90 font-medium">
-                          Không phải đơn bạn mua — đây là tiền thưởng vì bạn đã giới thiệu người này cho MeowBack. Xem chi tiết tại mục "Mời bạn".
+                          Không phải đơn bạn mua — đây là tiền thưởng vì bạn đã giới thiệu người này cho MeowBuy. Xem chi tiết tại mục "Mời bạn".
                         </div>
                       )}
 

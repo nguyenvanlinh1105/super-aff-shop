@@ -174,7 +174,7 @@ export function buildConvertLinkPromptMessage(): string {
 
 export function buildTelegramHelpMessage(): string {
   return [
-    "👋 <b>Chào mừng đến với bot MeowBack Hoàn Tiền!</b>",
+    "👋 <b>Chào mừng đến với bot MeowBuy Hoàn Tiền!</b>",
     "",
     "Gửi link Shopee, bot sẽ đổi sang link hoàn tiền ngay lập tức.",
     "",
@@ -229,7 +229,7 @@ export function buildUnsupportedPlatformMessage(rawUrl: string): string {
 export function buildTikTokDisabledOnTelegramMessage(): string {
   return [
     "🙁 Bot hiện <b>chưa hỗ trợ đổi link TikTok Shop</b> qua Telegram.",
-    "Vui lòng dùng website meowback.shop để đổi link TikTok, hoặc gửi link Shopee vào đây nhé.",
+    "Vui lòng dùng website meowbuy.site để đổi link TikTok, hoặc gửi link Shopee vào đây nhé.",
   ].join("\n");
 }
 
@@ -720,7 +720,7 @@ export async function editTelegramMessageMedia(params: {
 }
 
 // Đổi tên hiển thị thật của bot trên Telegram (tên trong header chat, danh
-// bạ...). Lưu ý: @username của bot (vd @meowback_bot) KHÔNG
+// bạ...). Lưu ý: @username của bot (vd @meowbuy_bot) KHÔNG
 // đổi được qua API — chỉ đổi được qua lệnh /setusername trong chat @BotFather.
 export async function setBotDisplayName(name: string): Promise<{ ok: boolean; error?: string }> {
   const token = process.env.TELEGRAM_BOT_TOKEN;

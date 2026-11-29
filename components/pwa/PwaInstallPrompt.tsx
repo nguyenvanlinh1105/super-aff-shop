@@ -85,7 +85,7 @@ export function PwaInstallGuideModal({
               />
               <div>
                 <h3 className="text-[15px] font-black text-neutral-900 leading-tight">
-                  Cài đặt MeowBack
+                  Cài đặt MeowBuy
                 </h3>
                 <p className="text-[11px] font-semibold text-neutral-500">
                   Dùng mượt như app thật, không tốn bộ nhớ
@@ -309,11 +309,11 @@ export function PwaInstallBanner() {
       <div className="mb-4 sm:mb-6 flex items-center justify-between gap-2.5 sm:gap-3.5 rounded-2xl sm:rounded-3xl border border-primary-200/90 bg-gradient-to-r from-primary-50/90 via-pink-50/50 to-white p-3 sm:p-4 shadow-cute">
         <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
           <div className="flex h-10 w-10 sm:h-12 sm:w-12 shrink-0 items-center justify-center rounded-2xl bg-white shadow-cute border border-primary-200/80 p-1">
-            <img src={versionedAsset("/meowback_lucky_cat_logo.png")} alt="MeowBack" className="h-full w-full object-contain rounded-xl" />
+            <img src={versionedAsset("/meowback_lucky_cat_logo.png")} alt="MeowBuy" className="h-full w-full object-contain rounded-xl" />
           </div>
           <div className="min-w-0 flex-1">
             <h3 className="text-[13px] sm:text-[15px] font-extrabold text-neutral-900 leading-snug">
-              Cài đặt ứng dụng MeowBack
+              Cài đặt ứng dụng MeowBuy
             </h3>
             <p className="mt-0.5 text-[11px] sm:text-[12.5px] text-neutral-500 font-medium leading-relaxed line-clamp-2">
               Cài lên điện thoại (iPhone &amp; Android) để mở nhanh hơn, dùng mượt mà như app thật.
@@ -387,18 +387,18 @@ export function PwaInstallSettingsCard() {
           <img src={versionedAsset("/meowback_lucky_cat_logo.png")} alt="" className="h-8 w-8 rounded-xl object-cover" />
         </div>
         <div>
-          <h2 className="text-lg sm:text-xl font-black text-neutral-900 tracking-tight">Cài đặt ứng dụng MeowBack</h2>
+          <h2 className="text-lg sm:text-xl font-black text-neutral-900 tracking-tight">Cài đặt ứng dụng MeowBuy</h2>
           <p className="text-xs sm:text-sm text-neutral-500 font-medium">Trải nghiệm mượt mà như app gốc ngay trên màn hình chính</p>
         </div>
       </div>
       {installed ? (
         <div className="rounded-2xl bg-emerald-50 border border-emerald-200 p-4 text-[13px] font-bold text-emerald-800 flex items-center gap-2">
-          <span>🎉</span> Bạn đã cài đặt ứng dụng MeowBack lên thiết bị này rồi!
+          <span>🎉</span> Bạn đã cài đặt ứng dụng MeowBuy lên thiết bị này rồi!
         </div>
       ) : (
         <div className="flex flex-col gap-4">
           <p className="text-[13.5px] leading-relaxed text-neutral-600 font-medium">
-            Cài đặt MeowBack lên điện thoại (hỗ trợ cả <strong>iPhone</strong> &amp; <strong>Android</strong>) giúp bạn mở ứng dụng nhanh chóng chỉ với 1 chạm, nhận thông báo tiền hoàn và mua sắm tiện lợi hơn.
+            Cài đặt MeowBuy lên điện thoại (hỗ trợ cả <strong>iPhone</strong> &amp; <strong>Android</strong>) giúp bạn mở ứng dụng nhanh chóng chỉ với 1 chạm, nhận thông báo tiền hoàn và mua sắm tiện lợi hơn.
           </p>
 
           <div className="pt-1">
@@ -469,11 +469,11 @@ export function PwaInstallHorizontalCard() {
       <div className="flex items-center justify-between gap-3 sm:gap-4 rounded-3xl border border-primary-100/90 bg-white p-3.5 sm:p-5 shadow-cute hover:shadow-cute-lg hover:border-primary-300 transition-all">
         <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
           <div className="flex h-11 w-11 sm:h-13 sm:w-13 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-400 to-primary-500 shadow-cute ring-2 ring-white p-1">
-            <img src={versionedAsset("/meowback_lucky_cat_logo.png")} alt="MeowBack" className="h-full w-full object-contain rounded-xl" />
+            <img src={versionedAsset("/meowback_lucky_cat_logo.png")} alt="MeowBuy" className="h-full w-full object-contain rounded-xl" />
           </div>
           <div className="min-w-0 flex-1">
             <h3 className="text-[14px] sm:text-[15px] font-extrabold text-neutral-900 tracking-tight leading-snug">
-              Cài đặt ứng dụng MeowBack
+              Cài đặt ứng dụng MeowBuy
             </h3>
             <p className="mt-0.5 text-[11.5px] sm:text-[12.5px] text-neutral-500 font-medium leading-relaxed line-clamp-2">
               Cài lên điện thoại (iPhone &amp; Android) để mở nhanh hơn, dùng mượt mà như app thật.

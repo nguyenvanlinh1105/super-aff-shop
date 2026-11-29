@@ -26,7 +26,7 @@ const TIPS = [
     icon: ShoppingCart,
     iconColor: "text-rose-500 bg-rose-50",
     title: "Xoá sản phẩm khỏi giỏ hàng trước",
-    desc: "Xoá sản phẩm khỏi giỏ trước khi bấm link chuyển đổi từ MeowBack, sau đó thêm lại vào giỏ và mua ngay.",
+    desc: "Xoá sản phẩm khỏi giỏ trước khi bấm link chuyển đổi từ MeowBuy, sau đó thêm lại vào giỏ và mua ngay.",
   },
   {
     num: 2,
@@ -68,7 +68,7 @@ const TIPS = [
     icon: CheckCircle2,
     iconColor: "text-primary-600 bg-primary-50",
     title: "Vào nhóm Zalo hoặc mục Đơn hàng kiểm tra",
-    desc: "Sau 5–15 phút (tối đa vài giờ), hãy vào mục Đơn hàng trên MeowBack hoặc nhóm Zalo để kiểm tra đơn đã ghi nhận.",
+    desc: "Sau 5–15 phút (tối đa vài giờ), hãy vào mục Đơn hàng trên MeowBuy hoặc nhóm Zalo để kiểm tra đơn đã ghi nhận.",
   },
 ];
 

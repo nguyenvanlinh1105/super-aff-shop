@@ -56,12 +56,12 @@ export default async function AdminQuickLinkPage() {
         <div className="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-6 flex-wrap">
           <div className="flex items-center gap-5">
             <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-gradient-to-br from-primary-400 via-rose-500 to-pink-600 text-white flex items-center justify-center shadow-lg shadow-rose-500/20 shrink-0 border border-white/50 overflow-hidden p-1">
-              <img src="/meow-back-quick-link.png" alt="MeowBack Quick Link" className="w-full h-full object-contain rounded-2xl" />
+              <img src="/meow-back-quick-link.png" alt="MeowBuy Quick Link" className="w-full h-full object-contain rounded-2xl" />
             </div>
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-rose-200/80 text-[11px] font-black uppercase tracking-widest text-rose-600 shadow-xs mb-2">
                 <Zap size={13} className="text-amber-500 fill-amber-500" />
-                MeowBack Link Engine
+                MeowBuy Link Engine
               </div>
               <h1 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold leading-tight text-neutral-900 tracking-tight">
                 Tạo Link Affiliate Siêu Tốc ⚡

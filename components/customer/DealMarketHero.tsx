@@ -93,7 +93,7 @@ export function DealMarketHero({ activeCount }: { activeCount: number }) {
             <div className="relative w-full sm:w-[260px] lg:w-[290px] h-[100px] sm:h-[125px] rounded-2xl sm:rounded-[22px] overflow-hidden shadow-cute border-2 border-white group">
               <img
                 src="/meowback_market_spree.jpg"
-                alt="MeowBack Săn Deal"
+                alt="MeowBuy Săn Deal"
                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-3">

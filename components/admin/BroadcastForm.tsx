@@ -9,37 +9,37 @@ import { CustomSelect } from "@/components/ui/CustomSelect";
 const PRESET_TEMPLATES = [
   {
     title: "⚡ Shopee Flash Sale 12H rồi sen ơi! 🐾",
-    message: "Đừng mua vội! Mở MeowBack lấy link để được hoàn thêm tới 15% tiền ăn trưa/cà phê nhé 🎀",
+    message: "Đừng mua vội! Mở MeowBuy lấy link để được hoàn thêm tới 15% tiền ăn trưa/cà phê nhé 🎀",
     link: "/app/deals",
   },
   {
     title: "🔥 Đang xem Live chốt đơn hả bạn? ⚡",
-    message: "Chỉ mất 5 giây qua MeowBack là có thêm tiền hoàn về ví rút về tài khoản ngân hàng rồi 💸",
+    message: "Chỉ mất 5 giây qua MeowBuy là có thêm tiền hoàn về ví rút về tài khoản ngân hàng rồi 💸",
     link: "/app",
   },
   {
-    title: "🌙 0H Bão Sale Shopee đừng quên MeowBack ⏰",
-    message: "Áp mã giảm của sàn xong, nhớ qua MeowBack để nhận hoàn tiền kép. Tiết kiệm tối đa nha! 🐾",
+    title: "🌙 0H Bão Sale Shopee đừng quên MeowBuy ⏰",
+    message: "Áp mã giảm của sàn xong, nhớ qua MeowBuy để nhận hoàn tiền kép. Tiết kiệm tối đa nha! 🐾",
     link: "/app",
   },
   {
     title: "🎁 Lương Đã Về Ví — Tự Thưởng Thôi! 💰",
-    message: "Mua sắm tẹt ga trên Shopee & TikTok, MeowBack lo hoàn tiền tới 200k cho bạn hôm nay!",
+    message: "Mua sắm tẹt ga trên Shopee & TikTok, MeowBuy lo hoàn tiền tới 200k cho bạn hôm nay!",
     link: "/app/deals",
   },
   {
     title: "🏆 Đua Top Giới Thiệu — Nhận Ngay +50.000đ Vào Ví",
-    message: "Bùng nổ đường đua tháng này! Top các thành viên giới thiệu bạn bè nhiều nhất sẽ được cộng ngay +50.000đ trực tiếp vào ví MeowBack. Rủ rê hội bạn cùng mua sắm hoàn tiền để giật giải ngay hôm nay!",
+    message: "Bùng nổ đường đua tháng này! Top các thành viên giới thiệu bạn bè nhiều nhất sẽ được cộng ngay +50.000đ trực tiếp vào ví MeowBuy. Rủ rê hội bạn cùng mua sắm hoàn tiền để giật giải ngay hôm nay!",
     link: "/app/referral",
   },
   {
     title: "⚡ Siêu Flash Sale Hoàn Tiền X2",
-    message: "Duy nhất hôm nay! Mua sắm mọi đơn Shopee & TikTok Shop qua MeowBack để nhận gấp đôi hoa hồng hoàn về ví. Số lượng có hạn, chốt đơn ngay!",
+    message: "Duy nhất hôm nay! Mua sắm mọi đơn Shopee & TikTok Shop qua MeowBuy để nhận gấp đôi hoa hồng hoàn về ví. Số lượng có hạn, chốt đơn ngay!",
     link: "/app/deals",
   },
   {
     title: "🎁 Thưởng Nạp Ví Thành Viên Mới 50.000đ",
-    message: "Chúc mừng bạn gia nhập MeowBack! Hoàn thành đơn hàng đầu tiên ngay hôm nay để nhận thêm thưởng 50k vào ví, rút trực tiếp về ngân hàng.",
+    message: "Chúc mừng bạn gia nhập MeowBuy! Hoàn thành đơn hàng đầu tiên ngay hôm nay để nhận thêm thưởng 50k vào ví, rút trực tiếp về ngân hàng.",
     link: "/app/wallet",
   },
   {
@@ -49,7 +49,7 @@ const PRESET_TEMPLATES = [
   },
   {
     title: "🔧 Thông Báo Bảo Trì Hệ Thống",
-    message: "MeowBack sẽ tiến hành nâng cấp hạ tầng đối soát vào 02:00 sáng mai (dự kiến 30 phút). Các giao dịch chốt đơn trong thời gian này vẫn được tự động ghi nhận bình thường.",
+    message: "MeowBuy sẽ tiến hành nâng cấp hạ tầng đối soát vào 02:00 sáng mai (dự kiến 30 phút). Các giao dịch chốt đơn trong thời gian này vẫn được tự động ghi nhận bình thường.",
     link: "/app",
   },
 ];
@@ -155,7 +155,7 @@ export function BroadcastForm() {
             Phát Thông Báo Hệ Thống
           </h2>
           <p className="text-xs text-neutral-500 font-medium truncate">
-            Gửi thông báo tức thì tới toàn bộ người dùng MeowBack
+            Gửi thông báo tức thì tới toàn bộ người dùng MeowBuy
           </p>
         </div>
       </div>
@@ -282,7 +282,7 @@ export function BroadcastForm() {
             <span className="flex items-center gap-1.5 text-rose-400">
               <Smartphone size={14} /> Live Phone Preview
             </span>
-            <span>MeowBack App Notification</span>
+            <span>MeowBuy App Notification</span>
           </div>
 
           <div className="mt-2 p-3.5 rounded-2xl bg-neutral-800/90 border border-neutral-700/60 shadow-lg flex items-start gap-3 animate-in fade-in">

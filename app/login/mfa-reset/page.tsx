@@ -4,7 +4,7 @@ import { useState, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { Lock, ShieldOff, CheckCircle2, ArrowRight, Loader2, ArrowLeft } from "lucide-react";
-import { LogoMeowBack } from "@/components/icons/CatRibbonIcons";
+import { LogoMeowBuy } from "@/components/icons/CatRibbonIcons";
 
 function MfaResetContent() {
   const searchParams = useSearchParams();
@@ -57,7 +57,7 @@ function MfaResetContent() {
       <div className="w-full max-w-[420px] mx-auto relative z-10">
         <div className="mb-8 text-center">
           <Link href="/" className="inline-block mb-4">
-            <LogoMeowBack />
+            <LogoMeowBuy />
           </Link>
           <h1 className="text-[24px] font-extrabold text-neutral-900 tracking-tight">
             Khôi phục Xác thực 2 bước (2MFA)

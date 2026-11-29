@@ -264,7 +264,7 @@ export function RegisterForm() {
             >
               Chính sách bảo mật
             </Link>{" "}
-            của MeowBack 🐾
+            của MeowBuy 🐾
           </p>
         </div>
       )}
@@ -363,7 +363,7 @@ export function RegisterForm() {
                 >
                   Điều khoản sử dụng
                 </Link>{" "}
-                của MeowBack 🐾
+                của MeowBuy 🐾
               </span>
             </label>
             {errors.agreePolicy && (
