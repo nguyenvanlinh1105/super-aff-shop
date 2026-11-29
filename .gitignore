@@ -33,3 +33,5 @@ plan_market_meowback/
 *.docx
 Docs/
 docs/
+/*.csv
+/*.sql
